@@ -1,7 +1,19 @@
+import { AboutTeaser } from '../sections/AboutTeaser';
+import { Architecture } from '../sections/Architecture';
+import { ClosingCta } from '../sections/ClosingCta';
+import { Ecosystem } from '../sections/Ecosystem';
+import { Hero } from '../sections/Hero';
+import { Philosophy } from '../sections/Philosophy';
+
 export function HomePage() {
   return (
-    <section className="mx-auto max-w-content px-6 py-24">
-      <h1 className="text-4xl font-semibold text-fg">JAFARI</h1>
-    </section>
+    <>
+      <Hero />
+      <Ecosystem />
+      <Philosophy />
+      <Architecture />
+      <AboutTeaser />
+      <ClosingCta />
+    </>
   );
 }

@@ -1,3 +1,241 @@
 @import '@jafari/design-system/styles.css';
 
 @source './';
+
+/*
+ * jafari.tech — site-local styles. Motif: the grid and the module (BRAND_BOOK §11).
+ * Colours come from tokens only. Motion animates transform and opacity only and
+ * exists only under `prefers-reduced-motion: no-preference`; the resting state of
+ * every element is its final state, so reduced motion simply shows the drawing.
+ */
+
+@layer components {
+  /* The construction grid: 1px hairlines on a 20px pitch (24 cells = one 480px plate). */
+  .site-grid {
+    --site-grid-line: color-mix(in srgb, var(--jf-text) 5%, transparent);
+    background-image:
+      linear-gradient(to right, var(--site-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--site-grid-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: -1px -1px;
+  }
+  [data-theme='light'] .site-grid {
+    --site-grid-line: color-mix(in srgb, var(--jf-text) 6%, transparent);
+  }
+
+  /* Fades: the grid never sits behind body text. */
+  .site-grid-fade-center {
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, transparent 100%);
+  }
+  .site-grid-fade-right {
+    mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.6) 25%, transparent 55%);
+  }
+  .site-grid-fade-band {
+    mask-image: radial-gradient(ellipse 60% 120% at 100% 50%, #000 10%, transparent 80%);
+  }
+
+  /* ---------------------------------------------------------------- hero -- */
+  .hero-figure .hf-anim {
+    transform-box: fill-box;
+  }
+
+  /* ------------------------------------------------------- architecture -- */
+  /*
+   * The diagram is the brand node plus two lists (products, planned services).
+   * Below lg: a vertical tree on a left spine. From lg: products in four columns
+   * hanging from a bus, planned services hanging from a dashed bus below them.
+   * Lines are decorative pseudo-elements; the lists carry the meaning.
+   */
+  .arch {
+    --arch-line: var(--jf-border-strong);
+    --arch-gap: 16px;
+    --arch-drop: 28px;
+    --arch-x: 20px;
+  }
+  .arch-root {
+    position: relative;
+  }
+  .arch-root::after {
+    content: '';
+    position: absolute;
+    left: var(--arch-x);
+    top: 100%;
+    height: var(--arch-drop);
+    border-left: 1px solid var(--arch-line);
+  }
+  .arch-list {
+    position: relative;
+  }
+  .arch-list[data-products] {
+    margin-top: var(--arch-drop);
+  }
+  .arch-list > li {
+    position: relative;
+    padding-left: calc(var(--arch-x) * 2);
+  }
+  .arch-list > li + li {
+    padding-top: 12px;
+  }
+  .arch-list > li::before {
+    content: '';
+    position: absolute;
+    left: var(--arch-x);
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--arch-line);
+  }
+  .arch-list > li:last-child::before {
+    bottom: auto;
+    height: calc(50% + 6px);
+  }
+  .arch-node {
+    position: relative;
+  }
+  .arch-list > li > .arch-node::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--arch-x));
+    top: 50%;
+    width: var(--arch-x);
+    border-top: 1px solid var(--arch-line);
+  }
+  .arch-list[data-planned] > li::before {
+    border-left-style: dashed;
+  }
+  .arch-list[data-planned] > li > .arch-node::before {
+    border-top-style: dashed;
+  }
+
+  @media (min-width: 1024px) {
+    .arch-root {
+      margin-inline: auto;
+    }
+    .arch-root::after {
+      left: 50%;
+    }
+    .arch-list {
+      display: grid;
+      grid-template-columns: repeat(var(--arch-cols, 4), minmax(0, 1fr));
+      gap: var(--arch-gap);
+      padding-top: var(--arch-drop);
+    }
+    /* The bus always spans the four product columns, centre to centre. */
+    .arch-list::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: calc((100% - 3 * var(--arch-gap)) / 8);
+      right: calc((100% - 3 * var(--arch-gap)) / 8);
+      border-top: 1px solid var(--arch-line);
+    }
+    .arch-list[data-planned] {
+      margin-top: var(--arch-drop);
+    }
+    .arch-list[data-planned]::before {
+      border-top-style: dashed;
+    }
+    .arch-list > li,
+    .arch-list > li + li {
+      padding-left: 0;
+      padding-top: 0;
+    }
+    .arch-list > li::before,
+    .arch-list > li:last-child::before {
+      left: 50%;
+      top: calc(-1 * var(--arch-drop));
+      bottom: auto;
+      height: var(--arch-drop);
+    }
+    .arch-node {
+      height: 100%;
+    }
+    .arch-list > li > .arch-node::before {
+      display: none;
+    }
+    /* Each product drops a dashed line towards the planned tier. */
+    .arch-list[data-products] > li > .arch-node::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      height: var(--arch-drop);
+      border-left: 1px dashed var(--arch-line);
+    }
+  }
+
+  /* The travelling module is only ever seen while it moves. */
+  .hero-figure .hf-signal {
+    opacity: 0;
+  }
+}
+
+/* Hero construction drawing: built once, in sequence, then still. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-figure .hf-fade {
+    animation: hf-fade var(--jf-duration-slower) var(--jf-ease-standard) both;
+  }
+  .hero-figure .hf-pop {
+    transform-origin: center;
+    animation: hf-pop var(--jf-duration-slow) var(--jf-ease-standard) both;
+  }
+  .hero-figure .hf-draw-x {
+    animation: hf-draw-x var(--jf-duration-slow) var(--jf-ease-standard) both;
+  }
+  .hero-figure .hf-draw-y {
+    animation: hf-draw-y var(--jf-duration-slow) var(--jf-ease-standard) both;
+  }
+  .hero-figure .hf-signal {
+    animation: hf-signal var(--jf-duration-slower) var(--jf-ease-standard) both;
+  }
+  .hero-figure .hf-settle {
+    animation: hf-settle var(--jf-duration-base) var(--jf-ease-standard) both;
+  }
+}
+
+@keyframes hf-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hf-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes hf-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes hf-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes hf-settle {
+  from {
+    opacity: 0;
+    transform: translate(0, -3px);
+  }
+}
+/* A module travels from the core to a product along its path, then hands over. */
+@keyframes hf-signal {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--hf-cx), var(--hf-cy));
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--hf-ex), var(--hf-ey));
+  }
+}

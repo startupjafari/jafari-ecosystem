@@ -27,6 +27,7 @@ export {
   // Navigation and actions
   ArrowDown,
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
@@ -43,6 +44,7 @@ export {
   Menu,
   Minus,
   Pause,
+  Pin,
   Play,
   Plus,
   RefreshCw,
@@ -65,9 +67,6 @@ export {
   // Files and data
   Archive,
   Binary,
-  ScrollText,
-  UserCog,
-  Users,
   Braces,
   Database,
   File,
@@ -77,7 +76,9 @@ export {
   FolderOpen,
   Hash,
   Image,
+  History,
   Inbox,
+  ScrollText,
   Table,
   Tag,
   // Infrastructure and compute
@@ -115,6 +116,7 @@ export {
   KeyRound,
   Lock,
   Shield,
+  ShieldAlert,
   ShieldCheck,
   // Charts and measurement
   Activity,
@@ -138,6 +140,7 @@ export {
   Columns2,
   Eye,
   Globe,
+  House,
   Languages,
   LayoutGrid,
   Laptop,
@@ -148,10 +151,14 @@ export {
   Smartphone,
   Sparkles,
   Split,
+  Star,
   Type,
   Zap,
   Accessibility,
   Rocket,
+  // People
+  UserCog,
+  Users,
   // Familiar aliases for icons Lucide 1.x renamed
   TriangleAlert as AlertTriangle,
   CircleCheck as CheckCircle2,

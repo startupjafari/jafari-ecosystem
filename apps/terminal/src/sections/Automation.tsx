@@ -15,8 +15,7 @@ import {
   TabsList,
   TabsTrigger,
 } from '@jafari/design-system';
-import { ChevronDown, Lock, Search, Server, TriangleAlert } from '@jafari/icons';
-import { StarGlyph } from '../components/glyphs';
+import { ChevronDown, Lock, Search, Server, Star, TriangleAlert } from '@jafari/icons';
 import { FakeButton, PreviewPanel } from '../components/PreviewPanel';
 import { EXIT_CODES } from '../content/facts';
 
@@ -43,7 +42,7 @@ function SnippetsPreview() {
           <div className="rounded-sm bg-accent-soft px-2 py-1.5">
             <p className="flex items-center gap-1.5 text-xs font-medium text-fg">
               Restart service
-              <StarGlyph className="size-3 text-fg-secondary" />
+              <Star className="size-3 text-fg-secondary" />
               <span className="sr-only">(favourite)</span>
               <span className="ml-auto font-mono text-[10.5px] font-normal text-fg-secondary">
                 #nginx #systemd

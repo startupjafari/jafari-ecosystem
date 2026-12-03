@@ -7,14 +7,15 @@ import {
   LayoutGrid,
   Network,
   Plus,
+  House,
   Search,
   Server,
   Settings,
   SquareTerminal,
+  Star,
   X,
 } from '@jafari/icons';
 import { useId, type CSSProperties, type ReactNode } from 'react';
-import { HouseGlyph, StarGlyph } from '../../components/glyphs';
 import { VERSION } from '../../content/facts';
 import { CHIP_BOX, ChipBody } from './chips';
 import { METRICS, type ChipId } from './metrics';
@@ -113,7 +114,7 @@ function Sidebar() {
         >
           All servers
         </Row>
-        <Row icon={<StarGlyph />}>Favourites</Row>
+        <Row icon={<Star />}>Favourites</Row>
         <SectionHead>Groups</SectionHead>
         <Row icon={<Folder />} iconColor={GROUP.production}>
           Production
@@ -193,7 +194,7 @@ function TabBar() {
   return (
     <div className="flex h-10 shrink-0 items-stretch border-b border-border bg-bg-subtle">
       <div className="grid w-10 shrink-0 place-items-center text-fg-secondary">
-        <HouseGlyph className="size-3.5" />
+        <House className="size-3.5" />
       </div>
       <span className="h-6 w-px shrink-0 self-center bg-border" />
       <div className="flex min-w-0 flex-1 items-stretch overflow-hidden">
