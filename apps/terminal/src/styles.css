@@ -1,3 +1,40 @@
 @import '@jafari/design-system/styles.css';
 
 @source './';
+
+/*
+ * terminal.jafari.tech — site-local styles (everything else is Tailwind).
+ * Motif (brand book §11): the prompt and the cursor. The block cursor is the
+ * one accent in the hero; the faint grid sits only around the window preview.
+ */
+
+/* Faint 1 px grid behind the hero window, faded out with a mask (≤ 5 %). */
+.hero-grid {
+  --grid-line: color-mix(in srgb, var(--jf-text) 5%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 30%, black 20%, transparent 75%);
+}
+[data-theme='light'] .hero-grid {
+  --grid-line: color-mix(in srgb, var(--jf-text) 6%, transparent);
+}
+
+/* Block cursor: 530 ms on / off, a few cycles, then steady (brand book §10.5). */
+@keyframes term-cursor-blink {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term-cursor {
+    animation: term-cursor-blink 1060ms step-end 6;
+  }
+}
