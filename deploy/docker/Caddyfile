@@ -18,7 +18,7 @@
 
 (jafari_headers) {
 	header {
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-sKImBI2czKs4pf3KFcBLNIJah9eT5/GfXLrschZodPY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-JbmAGT/FiKIy1pJjqdicpk7HyINp5tYQ51Ze9S4de5U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		# Browsers honour HSTS only over HTTPS, i.e. once the TLS proxy passes this through.
 		Strict-Transport-Security "max-age=86400"
 		X-Content-Type-Options "nosniff"

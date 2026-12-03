@@ -153,7 +153,7 @@ The same headers are set by every option ([Caddy](deploy/caddy/Caddyfile),
 
 ```
 default-src 'self';
-script-src 'self' 'sha256-sKImBI2czKs4pf3KFcBLNIJah9eT5/GfXLrschZodPY=';
+script-src 'self' 'sha256-JbmAGT/FiKIy1pJjqdicpk7HyINp5tYQ51Ze9S4de5U=';
 style-src 'self' 'unsafe-inline';
 img-src 'self' data: blob:;
 font-src 'self';

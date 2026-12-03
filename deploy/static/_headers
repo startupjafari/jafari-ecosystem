@@ -11,7 +11,7 @@
 # ("public, max-age=0, must-revalidate").
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-sKImBI2czKs4pf3KFcBLNIJah9eT5/GfXLrschZodPY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-JbmAGT/FiKIy1pJjqdicpk7HyINp5tYQ51Ze9S4de5U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=86400
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
