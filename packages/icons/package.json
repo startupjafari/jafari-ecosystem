@@ -15,6 +15,7 @@
     "react": ">=19"
   },
   "dependencies": {
-    "@jafari/shared-utils": "workspace:*"
+    "@jafari/shared-utils": "workspace:*",
+    "lucide-react": "1.66.0"
   }
 }
