@@ -3,11 +3,14 @@
  * Mirror of src/index.ts — keep both in sync (a unit test compares them).
  *
  * Theme:  <html data-theme="dark|light">   (dark is the default)
+ *         data-theme may also be set on any element to force a theme for its
+ *         subtree (e.g. a light window preview on a dark page).
  * Accent: data-accent="brand|charts|storage|nano|terminal" on <html> or any element.
  *         The element and its subtree get --jf-accent, --jf-accent-hover,
- *         --jf-accent-fg, --jf-accent-text and --jf-accent-soft.
+ *         --jf-accent-fg, --jf-accent-text, --jf-accent-soft and --jf-accent-soft-text.
  */
 
+/* ------------------------------------------------------------------ dark -- */
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
@@ -27,27 +30,53 @@
   --jf-warning: #f2b84b;
   --jf-danger: #ff6b6b;
   --jf-info: #6ca8ff;
+  --jf-success-text: #35c99a;
+  --jf-warning-text: #f2b84b;
+  --jf-danger-text: #ff6b6b;
+  --jf-info-text: #6ca8ff;
+
+  --jf-overlay: rgba(3, 5, 9, 0.72);
+  --jf-control-border: #66748a;
 
   --jf-brand: #6ca8ff;
   --jf-brand-hover: #8abbff;
   --jf-brand-fg: #080b12;
   --jf-brand-text: #6ca8ff;
+  --jf-brand-soft-text: #6ca8ff;
   --jf-charts: #438fff;
   --jf-charts-hover: #64a3ff;
   --jf-charts-fg: #080b12;
   --jf-charts-text: #6ca8ff;
+  --jf-charts-soft-text: #6ca8ff;
   --jf-storage: #35c99a;
   --jf-storage-hover: #52d6ac;
   --jf-storage-fg: #080b12;
   --jf-storage-text: #35c99a;
+  --jf-storage-soft-text: #35c99a;
   --jf-nano: #a77aff;
   --jf-nano-hover: #b994ff;
   --jf-nano-fg: #080b12;
   --jf-nano-text: #b48eff;
+  --jf-nano-soft-text: #b48eff;
   --jf-terminal: #f39a4a;
   --jf-terminal-hover: #f6ae6b;
   --jf-terminal-fg: #080b12;
   --jf-terminal-text: #f39a4a;
+  --jf-terminal-soft-text: #f39a4a;
+
+  --jf-syntax-plain: #dce3ee;
+  --jf-syntax-comment: #7f8b9f;
+  --jf-syntax-keyword: #ff8cbf;
+  --jf-syntax-string: #7eddb0;
+  --jf-syntax-number: #f5b86a;
+  --jf-syntax-function: #8db8ff;
+  --jf-syntax-type: #6cd0e6;
+  --jf-syntax-property: #b9c6da;
+  --jf-syntax-punctuation: #8995a8;
+  --jf-syntax-operator: #a7b3c6;
+  --jf-syntax-tag: #6cd0e6;
+  --jf-syntax-attr: #c3a6ff;
+  --jf-syntax-variable: #c3a6ff;
 
   --jf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --jf-shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
@@ -57,6 +86,7 @@
   --jf-soft-mix: 14%;
 }
 
+/* ----------------------------------------------------------------- light -- */
 [data-theme='light'] {
   color-scheme: light;
 
@@ -75,27 +105,53 @@
   --jf-warning: #9a5b00;
   --jf-danger: #c42b2b;
   --jf-info: #1a66d9;
+  --jf-success-text: #096a4e;
+  --jf-warning-text: #8a5100;
+  --jf-danger-text: #b02424;
+  --jf-info-text: #1658be;
+
+  --jf-overlay: rgba(11, 18, 32, 0.36);
+  --jf-control-border: #7d879a;
 
   --jf-brand: #2563eb;
   --jf-brand-hover: #1d4fc4;
   --jf-brand-fg: #ffffff;
   --jf-brand-text: #1a66d9;
+  --jf-brand-soft-text: #1d4fc4;
   --jf-charts: #1a66d9;
   --jf-charts-hover: #1554b5;
   --jf-charts-fg: #ffffff;
   --jf-charts-text: #1a66d9;
+  --jf-charts-soft-text: #1554b5;
   --jf-storage: #0b7a5a;
   --jf-storage-hover: #09664b;
   --jf-storage-fg: #ffffff;
   --jf-storage-text: #0b7a5a;
+  --jf-storage-soft-text: #09664b;
   --jf-nano: #6e3fdb;
   --jf-nano-hover: #5b30c0;
   --jf-nano-fg: #ffffff;
   --jf-nano-text: #6e3fdb;
+  --jf-nano-soft-text: #5b30c0;
   --jf-terminal: #a8520f;
   --jf-terminal-hover: #8c440c;
   --jf-terminal-fg: #ffffff;
   --jf-terminal-text: #a8520f;
+  --jf-terminal-soft-text: #8c440c;
+
+  --jf-syntax-plain: #182233;
+  --jf-syntax-comment: #5b6577;
+  --jf-syntax-keyword: #b4235f;
+  --jf-syntax-string: #0a7150;
+  --jf-syntax-number: #975900;
+  --jf-syntax-function: #1a5fcc;
+  --jf-syntax-type: #0b6a85;
+  --jf-syntax-property: #364256;
+  --jf-syntax-punctuation: #4b5667;
+  --jf-syntax-operator: #4b5667;
+  --jf-syntax-tag: #0b6a85;
+  --jf-syntax-attr: #6e3fdb;
+  --jf-syntax-variable: #6e3fdb;
 
   --jf-shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
   --jf-shadow-md: 0 8px 24px -8px rgba(11, 18, 32, 0.12);
@@ -104,44 +160,94 @@
   --jf-soft-mix: 10%;
 }
 
+/* ---------------------------------------------------------------- accent -- */
+/*
+ * Custom properties that reference other custom properties are resolved on the
+ * element that declares them. The :where(... [data-theme]) selectors re-declare
+ * the accent on every nested element that forces a theme, so a light preview
+ * inside a dark page gets the light accent values. :where() keeps their
+ * specificity at zero: an explicit data-accent on the same element always wins.
+ */
 :root,
-[data-accent='brand'] {
+[data-accent='brand'],
+:where([data-accent='brand'] [data-theme]) {
   --jf-accent: var(--jf-brand);
   --jf-accent-hover: var(--jf-brand-hover);
   --jf-accent-fg: var(--jf-brand-fg);
   --jf-accent-text: var(--jf-brand-text);
+  --jf-accent-soft-text: var(--jf-brand-soft-text);
 }
-[data-accent='charts'] {
+[data-accent='charts'],
+:where([data-accent='charts'] [data-theme]) {
   --jf-accent: var(--jf-charts);
   --jf-accent-hover: var(--jf-charts-hover);
   --jf-accent-fg: var(--jf-charts-fg);
   --jf-accent-text: var(--jf-charts-text);
+  --jf-accent-soft-text: var(--jf-charts-soft-text);
 }
-[data-accent='storage'] {
+[data-accent='storage'],
+:where([data-accent='storage'] [data-theme]) {
   --jf-accent: var(--jf-storage);
   --jf-accent-hover: var(--jf-storage-hover);
   --jf-accent-fg: var(--jf-storage-fg);
   --jf-accent-text: var(--jf-storage-text);
+  --jf-accent-soft-text: var(--jf-storage-soft-text);
 }
-[data-accent='nano'] {
+[data-accent='nano'],
+:where([data-accent='nano'] [data-theme]) {
   --jf-accent: var(--jf-nano);
   --jf-accent-hover: var(--jf-nano-hover);
   --jf-accent-fg: var(--jf-nano-fg);
   --jf-accent-text: var(--jf-nano-text);
+  --jf-accent-soft-text: var(--jf-nano-soft-text);
 }
-[data-accent='terminal'] {
+[data-accent='terminal'],
+:where([data-accent='terminal'] [data-theme]) {
   --jf-accent: var(--jf-terminal);
   --jf-accent-hover: var(--jf-terminal-hover);
   --jf-accent-fg: var(--jf-terminal-fg);
   --jf-accent-text: var(--jf-terminal-text);
+  --jf-accent-soft-text: var(--jf-terminal-soft-text);
 }
 
+/* --------------------------------------------- derived (theme + accent) -- */
+/* Re-declared wherever the theme or accent can change, for the reason above. */
 :root,
+[data-theme],
 [data-accent] {
   /* Tinted fill for badges, selected rows, soft highlights. */
   --jf-accent-soft: color-mix(in srgb, var(--jf-accent) var(--jf-soft-mix), transparent);
+  --jf-success-soft: color-mix(in srgb, var(--jf-success) var(--jf-soft-mix), transparent);
+  --jf-warning-soft: color-mix(in srgb, var(--jf-warning) var(--jf-soft-mix), transparent);
+  --jf-danger-soft: color-mix(in srgb, var(--jf-danger) var(--jf-soft-mix), transparent);
+  --jf-info-soft: color-mix(in srgb, var(--jf-info) var(--jf-soft-mix), transparent);
+
+  /* Semantic fills. */
+  --jf-code-bg: var(--jf-bg-subtle);
+
+  /* Gradients (see `gradient` in index.ts). */
+  --jf-gradient-hairline: linear-gradient(
+    90deg,
+    transparent,
+    var(--jf-border-strong) 20%,
+    var(--jf-border-strong) 80%,
+    transparent
+  );
+  --jf-gradient-accent-hairline: linear-gradient(
+    90deg,
+    transparent,
+    var(--jf-accent) 50%,
+    transparent
+  );
+  --jf-gradient-accent-glow: radial-gradient(
+    60% 50% at 50% 0%,
+    color-mix(in srgb, var(--jf-accent) 12%, transparent),
+    transparent 70%
+  );
+  --jf-gradient-surface: linear-gradient(180deg, var(--jf-surface), var(--jf-bg-subtle));
 }
 
+/* ------------------------------------------------------ theme-independent -- */
 :root {
   --jf-font-sans:
     'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -149,6 +255,52 @@
   --jf-font-mono:
     'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
     'Liberation Mono', monospace;
+
+  /* Type scale: size / line-height / tracking / weight (see typeScale). */
+  --jf-text-display: clamp(2.5rem, 1.75rem + 3.2vw, 4rem);
+  --jf-leading-display: 1.04;
+  --jf-tracking-display: -0.035em;
+  --jf-weight-display: 600;
+  --jf-text-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3rem);
+  --jf-leading-h1: 1.08;
+  --jf-tracking-h1: -0.03em;
+  --jf-weight-h1: 600;
+  --jf-text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+  --jf-leading-h2: 1.14;
+  --jf-tracking-h2: -0.025em;
+  --jf-weight-h2: 600;
+  --jf-text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --jf-leading-h3: 1.3;
+  --jf-tracking-h3: -0.015em;
+  --jf-weight-h3: 600;
+  --jf-text-h4: 1.125rem;
+  --jf-leading-h4: 1.4;
+  --jf-tracking-h4: -0.01em;
+  --jf-weight-h4: 600;
+  --jf-text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --jf-leading-lead: 1.6;
+  --jf-tracking-lead: -0.005em;
+  --jf-weight-lead: 400;
+  --jf-text-body: 1rem;
+  --jf-leading-body: 1.65;
+  --jf-tracking-body: 0em;
+  --jf-weight-body: 400;
+  --jf-text-small: 0.875rem;
+  --jf-leading-small: 1.55;
+  --jf-tracking-small: 0em;
+  --jf-weight-small: 400;
+  --jf-text-caption: 0.75rem;
+  --jf-leading-caption: 1.45;
+  --jf-tracking-caption: 0.005em;
+  --jf-weight-caption: 400;
+  --jf-text-code: 0.8125rem;
+  --jf-leading-code: 1.7;
+  --jf-tracking-code: 0em;
+  --jf-weight-code: 400;
+  --jf-text-eyebrow: 0.75rem;
+  --jf-leading-eyebrow: 1.3;
+  --jf-tracking-eyebrow: 0.08em;
+  --jf-weight-eyebrow: 500;
 
   --jf-radius-xs: 4px;
   --jf-radius-sm: 6px;
@@ -162,6 +314,10 @@
   --jf-prose: 68ch;
   --jf-header-height: 64px;
   --jf-subnav-height: 48px;
+  --jf-gutter: clamp(1.25rem, 0.75rem + 2vw, 2rem);
+  --jf-section-sm: clamp(3rem, 2.25rem + 3vw, 5rem);
+  --jf-section-md: clamp(4rem, 2.75rem + 5vw, 7rem);
+  --jf-section-lg: clamp(5rem, 3.25rem + 7vw, 9rem);
 
   --jf-duration-instant: 80ms;
   --jf-duration-fast: 150ms;

@@ -22,6 +22,88 @@
 @theme {
   --color-*: initial;
   --font-*: initial;
+
+  /* Motion: enter/exit animations for overlays. Durations come from tokens,
+     which collapse to 0ms under prefers-reduced-motion. */
+  --animate-jf-fade-in: jf-fade-in var(--jf-duration-base) var(--jf-ease-standard) both;
+  --animate-jf-fade-out: jf-fade-out var(--jf-duration-fast) var(--jf-ease-exit) both;
+  --animate-jf-dialog-in: jf-dialog-in var(--jf-duration-base) var(--jf-ease-standard) both;
+  --animate-jf-dialog-out: jf-dialog-out var(--jf-duration-fast) var(--jf-ease-exit) both;
+  --animate-jf-pop-in: jf-pop-in var(--jf-duration-fast) var(--jf-ease-standard) both;
+  --animate-jf-pop-out: jf-pop-out var(--jf-duration-instant) var(--jf-ease-exit) both;
+  --animate-jf-toast-in: jf-toast-in var(--jf-duration-base) var(--jf-ease-standard) both;
+  --animate-jf-toast-out: jf-toast-out var(--jf-duration-fast) var(--jf-ease-exit) both;
+  --animate-jf-toast-swipe-out: jf-toast-swipe-out var(--jf-duration-fast) var(--jf-ease-exit) both;
+  --animate-jf-shimmer: jf-shimmer 1.6s linear infinite;
+  --animate-jf-spin: jf-spin 0.7s linear infinite;
+
+  @keyframes jf-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes jf-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes jf-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  @keyframes jf-dialog-out {
+    to {
+      opacity: 0;
+      transform: translateY(2px) scale(0.99);
+    }
+  }
+  @keyframes jf-pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes jf-pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes jf-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes jf-toast-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes jf-toast-swipe-out {
+    from {
+      transform: translateX(var(--radix-toast-swipe-end-x));
+    }
+    to {
+      opacity: 0;
+      transform: translateX(calc(var(--radix-toast-swipe-end-x) + 24px));
+    }
+  }
+  @keyframes jf-shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  @keyframes jf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 @theme inline {
@@ -40,17 +122,29 @@
   --color-fg-tertiary: var(--jf-text-tertiary);
   --color-border: var(--jf-border);
   --color-border-strong: var(--jf-border-strong);
+  --color-control-border: var(--jf-control-border);
   --color-focus-ring: var(--jf-focus-ring);
+  --color-overlay: var(--jf-overlay);
+  --color-code-bg: var(--jf-code-bg);
   --color-success: var(--jf-success);
   --color-warning: var(--jf-warning);
   --color-danger: var(--jf-danger);
   --color-info: var(--jf-info);
+  --color-success-soft: var(--jf-success-soft);
+  --color-warning-soft: var(--jf-warning-soft);
+  --color-danger-soft: var(--jf-danger-soft);
+  --color-info-soft: var(--jf-info-soft);
+  --color-success-text: var(--jf-success-text);
+  --color-warning-text: var(--jf-warning-text);
+  --color-danger-text: var(--jf-danger-text);
+  --color-info-text: var(--jf-info-text);
 
   --color-accent: var(--jf-accent);
   --color-accent-hover: var(--jf-accent-hover);
   --color-accent-fg: var(--jf-accent-fg);
   --color-accent-text: var(--jf-accent-text);
   --color-accent-soft: var(--jf-accent-soft);
+  --color-accent-soft-text: var(--jf-accent-soft-text);
 
   --color-brand: var(--jf-brand);
   --color-charts: var(--jf-charts);
@@ -65,6 +159,40 @@
   --font-sans: var(--jf-font-sans);
   --font-mono: var(--jf-font-mono);
 
+  /* Semantic type scale: text-display, text-h1 … text-caption, text-code. */
+  --text-display: var(--jf-text-display);
+  --text-display--line-height: var(--jf-leading-display);
+  --text-display--letter-spacing: var(--jf-tracking-display);
+  --text-display--font-weight: var(--jf-weight-display);
+  --text-h1: var(--jf-text-h1);
+  --text-h1--line-height: var(--jf-leading-h1);
+  --text-h1--letter-spacing: var(--jf-tracking-h1);
+  --text-h1--font-weight: var(--jf-weight-h1);
+  --text-h2: var(--jf-text-h2);
+  --text-h2--line-height: var(--jf-leading-h2);
+  --text-h2--letter-spacing: var(--jf-tracking-h2);
+  --text-h2--font-weight: var(--jf-weight-h2);
+  --text-h3: var(--jf-text-h3);
+  --text-h3--line-height: var(--jf-leading-h3);
+  --text-h3--letter-spacing: var(--jf-tracking-h3);
+  --text-h3--font-weight: var(--jf-weight-h3);
+  --text-h4: var(--jf-text-h4);
+  --text-h4--line-height: var(--jf-leading-h4);
+  --text-h4--letter-spacing: var(--jf-tracking-h4);
+  --text-h4--font-weight: var(--jf-weight-h4);
+  --text-lead: var(--jf-text-lead);
+  --text-lead--line-height: var(--jf-leading-lead);
+  --text-lead--letter-spacing: var(--jf-tracking-lead);
+  --text-body: var(--jf-text-body);
+  --text-body--line-height: var(--jf-leading-body);
+  --text-small: var(--jf-text-small);
+  --text-small--line-height: var(--jf-leading-small);
+  --text-caption: var(--jf-text-caption);
+  --text-caption--line-height: var(--jf-leading-caption);
+  --text-caption--letter-spacing: var(--jf-tracking-caption);
+  --text-code: var(--jf-text-code);
+  --text-code--line-height: var(--jf-leading-code);
+
   --radius-xs: var(--jf-radius-xs);
   --radius-sm: var(--jf-radius-sm);
   --radius-md: var(--jf-radius-md);
@@ -74,6 +202,7 @@
   --shadow-sm: var(--jf-shadow-sm);
   --shadow-md: var(--jf-shadow-md);
   --shadow-lg: var(--jf-shadow-lg);
+  --shadow-edge: var(--jf-edge-highlight);
 
   --ease-standard: var(--jf-ease-standard);
   --ease-emphasized: var(--jf-ease-emphasized);
@@ -84,6 +213,63 @@
   --container-prose: var(--jf-prose);
 }
 
+/* ------------------------------------------------------------- utilities -- */
+
+/* Overline / eyebrow label above section titles. Colour is left to the caller. */
+@utility eyebrow {
+  font-family: var(--jf-font-mono);
+  font-size: var(--jf-text-eyebrow);
+  line-height: var(--jf-leading-eyebrow);
+  letter-spacing: var(--jf-tracking-eyebrow);
+  font-weight: var(--jf-weight-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Tabular, lining numerals for figures that line up (stats, tables, versions). */
+@utility tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Gradients (tokens: --jf-gradient-*). Applied as background-image. */
+@utility gradient-hairline {
+  background-image: var(--jf-gradient-hairline);
+}
+@utility gradient-accent-hairline {
+  background-image: var(--jf-gradient-accent-hairline);
+}
+@utility gradient-accent-glow {
+  background-image: var(--jf-gradient-accent-glow);
+}
+@utility gradient-surface {
+  background-image: var(--jf-gradient-surface);
+}
+
+/* Standard interactive transition driven by motion tokens (0ms under reduced motion). */
+@utility transition-jf {
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+    box-shadow, opacity, transform, translate, scale;
+  transition-duration: var(--jf-duration-fast);
+  transition-timing-function: var(--jf-ease-standard);
+}
+
+/* Section vertical rhythm. */
+@utility section-y-sm {
+  padding-block: var(--jf-section-sm);
+}
+@utility section-y-md {
+  padding-block: var(--jf-section-md);
+}
+@utility section-y-lg {
+  padding-block: var(--jf-section-lg);
+}
+
+/* Horizontal page gutter used by Container. */
+@utility px-gutter {
+  padding-inline: var(--jf-gutter);
+}
+
+/* ------------------------------------------------------------------ base -- */
 @layer base {
   html {
     background: var(--jf-bg);
@@ -93,6 +279,9 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--jf-header-height) + var(--jf-subnav-height) + 16px);
+    scrollbar-color: var(--jf-border-strong) transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -102,7 +291,21 @@
   body {
     min-height: 100dvh;
     overflow-x: clip;
+    font-size: var(--jf-text-body);
+    line-height: 1.5;
     font-feature-settings: 'ss01', 'cv11';
+  }
+  /* Elements that force a theme also reset the text colour for their subtree. */
+  [data-theme] {
+    color: var(--jf-text);
+  }
+  /* Hairline borders by default (Tailwind v4 defaults to currentColor). */
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--jf-border);
   }
   ::selection {
     background: color-mix(in srgb, var(--jf-accent) 35%, transparent);
@@ -111,10 +314,204 @@
     outline: 2px solid var(--jf-accent);
     outline-offset: 2px;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
   code,
   kbd,
   pre,
   samp {
     font-family: var(--jf-font-mono);
+  }
+  hr {
+    border-color: var(--jf-border);
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------ components -- */
+@layer components {
+  /*
+   * Long-form text (legal pages, release notes, docs excerpts).
+   * Usage: <article class="prose-jf">…</article>. Children styles use :where()
+   * so utilities on individual elements still win.
+   */
+  .prose-jf {
+    max-width: var(--jf-prose);
+    color: var(--jf-text-secondary);
+    font-size: var(--jf-text-body);
+    line-height: 1.7;
+  }
+  .prose-jf :where(h1, h2, h3, h4) {
+    color: var(--jf-text);
+    font-weight: 600;
+    scroll-margin-top: calc(var(--jf-header-height) + var(--jf-subnav-height) + 16px);
+  }
+  .prose-jf :where(h1) {
+    font-size: var(--jf-text-h1);
+    line-height: var(--jf-leading-h1);
+    letter-spacing: var(--jf-tracking-h1);
+    margin: 0 0 0.75em;
+  }
+  .prose-jf :where(h2) {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 2.25em 0 0.75em;
+  }
+  .prose-jf :where(h3) {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin: 1.75em 0 0.5em;
+  }
+  .prose-jf :where(h4) {
+    font-size: 1rem;
+    margin: 1.5em 0 0.5em;
+  }
+  .prose-jf :where(h1, h2, h3, h4):first-child {
+    margin-top: 0;
+  }
+  .prose-jf :where(p, ul, ol, pre, blockquote, table, figure) {
+    margin: 0 0 1.15em;
+  }
+  .prose-jf :where(ul, ol) {
+    padding-left: 1.25em;
+  }
+  .prose-jf :where(ul) {
+    list-style: disc;
+  }
+  .prose-jf :where(ol) {
+    list-style: decimal;
+  }
+  .prose-jf :where(li) {
+    margin: 0.35em 0;
+    padding-left: 0.25em;
+  }
+  .prose-jf :where(li)::marker {
+    color: var(--jf-text-tertiary);
+  }
+  .prose-jf :where(strong, b) {
+    color: var(--jf-text);
+    font-weight: 600;
+  }
+  .prose-jf :where(a) {
+    color: var(--jf-accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--jf-accent-text) 40%, transparent);
+    transition: text-decoration-color var(--jf-duration-fast) var(--jf-ease-standard);
+  }
+  .prose-jf :where(a):hover {
+    text-decoration-color: currentColor;
+  }
+  .prose-jf :where(code):not(:where(pre code)) {
+    font-size: 0.875em;
+    color: var(--jf-text);
+    background: var(--jf-bg-subtle);
+    border: 1px solid var(--jf-border);
+    border-radius: var(--jf-radius-xs);
+    padding: 0.1em 0.35em;
+  }
+  .prose-jf :where(pre) {
+    font-size: var(--jf-text-code);
+    line-height: var(--jf-leading-code);
+    color: var(--jf-syntax-plain);
+    background: var(--jf-code-bg);
+    border: 1px solid var(--jf-border);
+    border-radius: var(--jf-radius-lg);
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+  }
+  .prose-jf :where(blockquote) {
+    border-left: 2px solid var(--jf-border-strong);
+    padding-left: 1em;
+    color: var(--jf-text-secondary);
+  }
+  .prose-jf :where(hr) {
+    margin: 2.5em 0;
+    border: 0;
+    height: 1px;
+    background: var(--jf-border);
+  }
+  .prose-jf :where(table) {
+    width: 100%;
+    font-size: var(--jf-text-small);
+    border-collapse: collapse;
+  }
+  .prose-jf :where(th) {
+    color: var(--jf-text);
+    font-weight: 500;
+    text-align: left;
+  }
+  .prose-jf :where(th, td) {
+    border-bottom: 1px solid var(--jf-border);
+    padding: 0.5em 0.75em 0.5em 0;
+  }
+  .prose-jf > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Syntax highlighting (CodeBlock). Token classes come from lib/highlight.ts. */
+  .jf-code {
+    color: var(--jf-syntax-plain);
+  }
+  .jf-code .tok-comment {
+    color: var(--jf-syntax-comment);
+    font-style: italic;
+  }
+  .jf-code .tok-keyword {
+    color: var(--jf-syntax-keyword);
+  }
+  .jf-code .tok-string {
+    color: var(--jf-syntax-string);
+  }
+  .jf-code .tok-number,
+  .jf-code .tok-constant {
+    color: var(--jf-syntax-number);
+  }
+  .jf-code .tok-function {
+    color: var(--jf-syntax-function);
+  }
+  .jf-code .tok-type {
+    color: var(--jf-syntax-type);
+  }
+  .jf-code .tok-property {
+    color: var(--jf-syntax-property);
+  }
+  .jf-code .tok-punctuation {
+    color: var(--jf-syntax-punctuation);
+  }
+  .jf-code .tok-operator {
+    color: var(--jf-syntax-operator);
+  }
+  .jf-code .tok-tag {
+    color: var(--jf-syntax-tag);
+  }
+  .jf-code .tok-attr {
+    color: var(--jf-syntax-attr);
+  }
+  .jf-code .tok-variable {
+    color: var(--jf-syntax-variable);
+  }
+  .jf-code .tok-prompt {
+    color: var(--jf-syntax-comment);
+    user-select: none;
+  }
+  .jf-code .tok-heading {
+    color: var(--jf-syntax-keyword);
+    font-weight: 600;
   }
 }

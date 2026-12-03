@@ -14,6 +14,8 @@ export default defineConfig({
       ],
     },
   ],
+  // Internal docs app (not deployed publicly): one bundle with every component is fine.
+  build: { chunkSizeWarningLimit: 900 },
   server: { port: 5310, strictPort: true, host: '127.0.0.1' },
   preview: { port: 5310, strictPort: true, host: '127.0.0.1' },
 });
