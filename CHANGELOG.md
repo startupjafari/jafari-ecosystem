@@ -37,8 +37,12 @@ Initial JAFARI ecosystem web platform.
   everything respects `prefers-reduced-motion`.
 - **Product content from verified briefs** (`documentation/products/*.md`): live demos with the
   real `@startupjafari/charts@0.1.0`; labelled interface previews for Storage, Nano and Terminal.
+- **Performance**: every page is static HTML; initial JS 129–190 KB gzip per site (budget 200 KB);
+  Geist Latin subsets are preloaded and a metric-matched `Geist Fallback` face keeps font swaps
+  from shifting the layout.
 - **Tests**: Vitest unit and component tests; Playwright suites against the static build (smoke,
-  links, navigation, responsive, accessibility with axe, SEO, performance, visual).
+  links, navigation, responsive at nine widths, accessibility with axe in both themes, SEO,
+  performance budgets, visual baselines). Prettier check added to CI and `pnpm check`.
 - **Delivery**: GitHub Actions CI (lint, typecheck, unit tests, production build, e2e on
   Chromium, CSP-hash check), Dependabot, a disabled deploy workflow example; deployment
   examples for Caddy, nginx, static hosts and a non-root container image (`deploy/`);

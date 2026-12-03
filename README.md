@@ -50,7 +50,7 @@ pnpm install
 pnpm dev                        # every app at once: sites on 5300–5304, design-system docs on 5310
 pnpm dev:charts                 # one site (also dev:main, dev:storage, dev:nano, dev:terminal, dev:design)
 
-pnpm build                      # production build of every app → apps/<site>/dist (links to https://*.jafari.tech)
+pnpm build                      # production build of the five sites → apps/<site>/dist (links to https://*.jafari.tech)
 pnpm preview                    # serve the built sites on http://localhost:5300–5304 (clean URLs, 404 page)
 ```
 
@@ -86,7 +86,8 @@ for the contracts between them.
 | ---------------------------------- | ------------------------------------------------------------------------------- |
 | `pnpm dev`                         | All apps in dev mode (5300–5304, 5310)                                          |
 | `pnpm dev:<site>`                  | One app: `main`, `charts`, `storage`, `nano`, `terminal`, `design`              |
-| `pnpm build`                       | Production build of every app (client + SSR + prerender)                        |
+| `pnpm build`                       | Production build of the five sites (client + SSR + prerender)                   |
+| `pnpm build:all`                   | `build` plus the internal design-system docs app                                |
 | `pnpm build:local`                 | Same with cross-site links to `localhost:5300–5304` (for local preview and e2e) |
 | `pnpm preview`                     | Static server for the built sites, behaving like production hosting             |
 | `pnpm lint` / `lint:fix`           | ESLint (zero warnings allowed) / with autofix                                   |
@@ -95,7 +96,7 @@ for the contracts between them.
 | `pnpm test` / `test:watch`         | Unit and component tests (Vitest)                                               |
 | `pnpm test:e2e`                    | Playwright suites against the built sites (run `pnpm build:local` first)        |
 | `pnpm test:visual`                 | Visual screenshot comparison (`test:visual:update` refreshes baselines)         |
-| `pnpm check`                       | lint + typecheck + unit tests + production build                                |
+| `pnpm check`                       | lint + format check + typecheck + unit tests + `build:all`                      |
 | `node scripts/csp-hash.mjs [site]` | Prints the CSP `'sha256-…'` source of the inline theme script of a build        |
 
 ## Documentation

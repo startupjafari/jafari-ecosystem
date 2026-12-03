@@ -173,10 +173,22 @@ The type scale lives in `typeScale` in TypeScript. In CSS the variables are `--j
 
 The font families are:
 
-- `--jf-font-sans`: Geist Variable, then system UI fonts.
+- `--jf-font-sans`: Geist Variable, then `Geist Fallback`, then system UI fonts.
 - `--jf-font-mono`: Geist Mono Variable, then system monospace fonts.
 
 Both are loaded from `@fontsource-variable/*`, so no third-party font requests are made.
+
+Font loading is tuned against layout shift (CLS):
+
+- Every built page preloads the Latin subsets of Geist Sans and Geist Mono
+  (`jafariFontPreload` in `packages/shared-config/src/vite.ts`), so on a normal connection the
+  first paint already uses Geist.
+- `Geist Fallback` (`packages/design-system/src/styles.css`) is local Arial (or a
+  metric-compatible clone: Liberation Sans, Arimo, Helvetica, Nimbus Sans) scaled with
+  `size-adjust` and `ascent/descent-override` to Geist's metrics, so text set in the fallback
+  takes the same room when the web font is late.
+- Rows of buttons or badges that sit right on their wrap point at phone widths must not depend on
+  the font: stack them below `sm` instead (see the main and Nano heroes).
 
 `fontSize` (`xs` 0.75rem … `display` 4rem) and `fontWeight` (400, 500, 600, 700) remain for raw values.
 
