@@ -29,8 +29,8 @@ export const SITE_IDS: readonly SiteId[] = ['main', 'charts', 'storage', 'nano',
 export type LinkMode = 'production' | 'local';
 
 export function linkMode(): LinkMode {
-  const env = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env;
-  return env?.VITE_JAFARI_LINKS === 'local' ? 'local' : 'production';
+  // Written as a literal `import.meta.env.…` so both Vite (define) and Vitest (stubEnv) can set it.
+  return import.meta.env?.VITE_JAFARI_LINKS === 'local' ? 'local' : 'production';
 }
 
 export function productionOrigin(site: SiteId): string {

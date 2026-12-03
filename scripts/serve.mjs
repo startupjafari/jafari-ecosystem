@@ -69,9 +69,9 @@ function serve(site, port) {
       res.writeHead(403).end('Forbidden');
       return;
     }
-    const candidates = extname(pathname)
-      ? [target]
-      : [join(target, 'index.html'), `${target.replace(/[\\/]$/, '')}.html`];
+    // Same resolution as the nginx/Caddy configs in deploy/: the file itself, or
+    // <path>/index.html for clean URLs; everything else is a 404 with 404.html.
+    const candidates = extname(pathname) ? [target] : [join(target, 'index.html')];
     for (const file of candidates) {
       if (await isFile(file)) {
         send(res, file);

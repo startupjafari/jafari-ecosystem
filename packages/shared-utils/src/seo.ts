@@ -40,8 +40,6 @@ export function safeJson(value: unknown): string {
 export interface HeadOptions {
   site: SiteId;
   siteName: string;
-  /** Theme colour for the browser UI (dark background). */
-  themeColor?: string;
 }
 
 /** Renders the per-page <head> tags. Inserted at build time by the prerenderer. */

@@ -18,7 +18,7 @@
     "dev:nano": "pnpm --filter @jafari/site-nano dev",
     "dev:terminal": "pnpm --filter @jafari/site-terminal dev",
     "dev:design": "pnpm --filter @jafari/design-system-docs dev",
-    "build": "pnpm -r --filter './apps/*' run build",
+    "build": "pnpm -r --filter './apps/*' --filter '!@jafari/design-system-docs' run build",
     "build:local": "JAFARI_LINKS=local pnpm build",
     "preview": "node scripts/serve.mjs",
     "typecheck": "tsc -p tsconfig.json && pnpm -r run typecheck",
@@ -31,8 +31,14 @@
     "test:e2e": "playwright test --grep-invert @visual",
     "test:visual": "playwright test --grep @visual",
     "test:visual:update": "playwright test --grep @visual --update-snapshots",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
-    "brand:assets": "node scripts/brand/render-assets.mjs"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build:all",
+    "brand:assets": "node scripts/brand/render-assets.mjs",
+    "build:design": "pnpm --filter @jafari/design-system-docs build",
+    "build:all": "pnpm build && pnpm build:design",
+    "test:unit": "vitest run tests/unit",
+    "test:smoke": "playwright test smoke.spec.ts --project=desktop",
+    "test:a11y": "playwright test a11y.spec.ts",
+    "test:perf": "playwright test performance.spec.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
