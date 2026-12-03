@@ -1,0 +1,86 @@
+# Caddy configuration baked into the container image (deploy/docker/Dockerfile).
+#
+# The container serves plain HTTP on :8080 as a non-root user and routes by Host header.
+# TLS is terminated in front of it (a load balancer, a host-level Caddy/nginx, a PaaS edge).
+# For a single VPS without such a proxy, use deploy/caddy/Caddyfile on the host instead.
+#
+# JAFARI_DOMAIN changes the base domain, e.g. JAFARI_DOMAIN=localhost serves
+# http://localhost:8080, http://charts.localhost:8080, … for a local check in a browser.
+{
+	admin off
+	auto_https off
+	persist_config off
+	# Trust X-Forwarded-* only from private networks (the TLS proxy in front).
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(jafari_headers) {
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-sKImBI2czKs4pf3KFcBLNIJah9eT5/GfXLrschZodPY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		# Browsers honour HSTS only over HTTPS, i.e. once the TLS proxy passes this through.
+		Strict-Transport-Security "max-age=86400"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+		X-Frame-Options "DENY"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+}
+
+(jafari_site) {
+	root * /srv/jafari/{args[0]}
+	encode zstd gzip
+	import jafari_headers
+	# Hashed build output never changes; everything else (HTML, sitemap, icons) revalidates.
+	@immutable path /assets/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@revalidate not path /assets/*
+	header @revalidate Cache-Control "no-cache"
+
+	@trailing path_regexp trailing ^(.+)/$
+	redir @trailing {re.trailing.1}{?query} 301
+
+	try_files {path} {path}/index.html
+	file_server
+
+	# Error responses do not keep the headers above, so set them again.
+	handle_errors 404 {
+		import jafari_headers
+		header Cache-Control "no-cache"
+		rewrite * /404.html
+		file_server
+	}
+}
+
+http://{$JAFARI_DOMAIN:jafari.tech}:8080 {
+	import jafari_site main
+}
+
+http://www.{$JAFARI_DOMAIN:jafari.tech}:8080 {
+	redir https://{$JAFARI_DOMAIN:jafari.tech}{uri} 301
+}
+
+http://charts.{$JAFARI_DOMAIN:jafari.tech}:8080 {
+	import jafari_site charts
+}
+
+http://storage.{$JAFARI_DOMAIN:jafari.tech}:8080 {
+	import jafari_site storage
+}
+
+http://nano.{$JAFARI_DOMAIN:jafari.tech}:8080 {
+	import jafari_site nano
+}
+
+http://terminal.{$JAFARI_DOMAIN:jafari.tech}:8080 {
+	import jafari_site terminal
+}
+
+# Health check and unknown hosts.
+http://:8080 {
+	respond /healthz "ok" 200
+	respond "Unknown host" 421
+}

@@ -34,7 +34,10 @@ const origin = `https://${site.domain}`;
 const written = [];
 for (const route of routes) {
   const { html, head } = await render(route.path);
-  const page = template.replace('<!--app-head-->', head).replace('<!--app-html-->', html);
+  // Function replacers: rendered markup may contain `$&`, `$'` etc. (code samples).
+  const page = template
+    .replace('<!--app-head-->', () => head)
+    .replace('<!--app-html-->', () => html);
   const file =
     route.path === '/'
       ? 'index.html'

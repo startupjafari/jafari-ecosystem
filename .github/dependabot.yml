@@ -1,0 +1,46 @@
+version: 2
+updates:
+  # pnpm workspace (Dependabot's npm ecosystem reads pnpm-lock.yaml).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # The first matching group wins: React moves as one unit, the rest of the tooling in one PR.
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      tooling:
+        dependency-type: development
+        update-types: [minor, patch]
+    ignore:
+      # The site demos use exactly the published Charts release named in the product brief;
+      # bump it by hand together with documentation/products/charts.md.
+      - dependency-name: '@startupjafari/charts'
+
+  # Workflow actions are pinned by commit SHA; Dependabot updates the SHA and version comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+
+  # Base images of deploy/docker/Dockerfile.
+  - package-ecosystem: docker
+    directory: /deploy/docker
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      # Stay on the Node 24 LTS line used everywhere else (.nvmrc); move majors deliberately.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']

@@ -1,0 +1,17 @@
+# Used automatically by BuildKit for deploy/docker/Dockerfile (paths relative to the build
+# context, i.e. the repository root).
+.git
+.github
+**/node_modules
+**/dist
+**/dist-ssr
+**/.vite
+**/*.tsbuildinfo
+coverage
+test-results
+playwright-report
+blob-report
+tests/e2e/__screenshots__
+.env
+.env.*
+**/.DS_Store

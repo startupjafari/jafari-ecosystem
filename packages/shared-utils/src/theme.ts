@@ -2,9 +2,10 @@
  * Theme preference shared by every JAFARI site.
  *
  * - `system` (default) follows prefers-color-scheme.
- * - The choice is stored in localStorage and, on *.jafari.tech, in a
- *   first-party cookie scoped to `.jafari.tech`, so it carries over between
- *   subdomains. The cookie holds only "light" or "dark" and nothing else.
+ * - The choice is stored in localStorage and in a first-party cookie (scoped to
+ *   `.jafari.tech` on the real domains) so it carries over between subdomains.
+ *   The cookie holds only "light" or "dark" and takes precedence over
+ *   localStorage, which only knows this origin's last choice.
  */
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
@@ -25,14 +26,17 @@ function readCookie(name: string): string | null {
 
 export function getThemePreference(): ThemePreference {
   if (typeof window === 'undefined') return 'system';
+  // The shared cookie wins: on *.jafari.tech it holds the latest choice made on
+  // any subdomain, while localStorage only knows this origin's last choice.
+  const cookie = readCookie(THEME_COOKIE);
+  if (isThemePreference(cookie)) return cookie;
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (isThemePreference(stored)) return stored;
   } catch {
-    // Storage can be unavailable (privacy mode); fall through to the cookie.
+    // Storage can be unavailable (privacy mode).
   }
-  const cookie = readCookie(THEME_COOKIE);
-  return isThemePreference(cookie) ? cookie : 'system';
+  return 'system';
 }
 
 export function resolveTheme(preference: ThemePreference): ResolvedTheme {
@@ -72,4 +76,4 @@ export function setThemePreference(preference: ThemePreference): ResolvedTheme {
  * Inline, render-blocking script for <head>: sets data-theme before first paint
  * so there is no flash of the wrong theme. Kept tiny and dependency-free.
  */
-export const THEME_BOOT_SCRIPT = `(function(){try{var d=document.documentElement,p=null;try{p=localStorage.getItem('${THEME_STORAGE_KEY}')}catch(e){}if(p!=='light'&&p!=='dark'){var m=document.cookie.match(/(?:^|; )${THEME_COOKIE}=(light|dark)/);p=m?m[1]:null}if(p!=='light'&&p!=='dark'){p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=p}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{var d=document.documentElement,p=null,m=document.cookie.match(/(?:^|; )${THEME_COOKIE}=(light|dark)/);if(m){p=m[1]}else{try{p=localStorage.getItem('${THEME_STORAGE_KEY}')}catch(e){}}if(p!=='light'&&p!=='dark'){p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=p}catch(e){}})();`;

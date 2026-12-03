@@ -8,18 +8,18 @@ websites. The products themselves live in their own repositories and are **not**
 
 ## 1. Decisions
 
-| # | Decision | Why |
-|---|---|---|
-| A1 | New pnpm monorepo `jafari-ecosystem` next to the product repos | The four products are independent repos with their own release cycles. Their websites and the shared brand need one place; the products must not be rewritten for a marketing refresh. |
-| A2 | Same toolchain as the product repos: pnpm 12, Node 24, React 19, Vite 8, Tailwind CSS 4, TypeScript 5.9, Vitest 5, Playwright 1.64, ESLint 10 | Do not impose a new framework; anyone who works on Charts or Terminal already knows this stack. |
-| A3 | Each site is a **multi-page static site**: Vite client build + SSR build + a prerender step that writes real HTML for every route | Marketing sites need full HTML for SEO and fast first paint; static files deploy anywhere (one bucket/CDN per domain); no server runtime to operate. React hydrates the page for interactivity. No client router: pages are separate documents. |
-| A4 | Five independent deployment targets, one per domain | Each subdomain can be deployed, cached and rolled back on its own (DEPLOYMENT.md). Apps never share a runtime. |
-| A5 | Internal workspace packages are **source-only** (`exports` point at `.ts/.tsx`) | No build step for packages; Vite compiles them inside each app; types flow without declaration builds. If a package must be consumed outside this repo later, add a build and publish it (see CONTRIBUTING.md). |
-| A6 | Tokens are the only colour source: Tailwind's default palette is removed | Prevents ad-hoc colours; product identity comes from `data-accent`. |
-| A7 | Product demos use the **real** products where they can run in a browser (Charts → `@startupjafari/charts@0.1.0` from npm). Products that are native/server software (Storage, Nano, Terminal) get **faithful, clearly labelled interface previews** built from their documented UI and real CLI/API transcripts | The brief forbids fake functionality; nothing claims to upload, connect or compute. |
-| A8 | Cross-site links resolve through one registry (`@jafari/shared-utils`) with two modes: `production` (https://\*.jafari.tech) and `local` (localhost ports) | One build flag (`JAFARI_LINKS=local`) lets the five sites link to each other on one machine and in e2e tests; canonical URLs are always production. |
-| A9 | Theme preference shared across subdomains via a first-party cookie on `.jafari.tech` (plus localStorage) | Switching theme on jafari.tech carries over to charts.jafari.tech. The cookie stores only `light`/`dark`. |
-| A10 | Motion without an animation library (CSS + IntersectionObserver) | Small bundles; `prefers-reduced-motion` respected centrally. |
+| #   | Decision                                                                                                                                                                                                                                                                                                        | Why                                                                                                                                                                                                                                             |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1  | New pnpm monorepo `jafari-ecosystem` next to the product repos                                                                                                                                                                                                                                                  | The four products are independent repos with their own release cycles. Their websites and the shared brand need one place; the products must not be rewritten for a marketing refresh.                                                          |
+| A2  | Same toolchain as the product repos: pnpm 12, Node 24, React 19, Vite 8, Tailwind CSS 4, TypeScript 5.9, Vitest 5, Playwright 1.64, ESLint 10                                                                                                                                                                   | Do not impose a new framework; anyone who works on Charts or Terminal already knows this stack.                                                                                                                                                 |
+| A3  | Each site is a **multi-page static site**: Vite client build + SSR build + a prerender step that writes real HTML for every route                                                                                                                                                                               | Marketing sites need full HTML for SEO and fast first paint; static files deploy anywhere (one bucket/CDN per domain); no server runtime to operate. React hydrates the page for interactivity. No client router: pages are separate documents. |
+| A4  | Five independent deployment targets, one per domain                                                                                                                                                                                                                                                             | Each subdomain can be deployed, cached and rolled back on its own (DEPLOYMENT.md). Apps never share a runtime.                                                                                                                                  |
+| A5  | Internal workspace packages are **source-only** (`exports` point at `.ts/.tsx`)                                                                                                                                                                                                                                 | No build step for packages; Vite compiles them inside each app; types flow without declaration builds. If a package must be consumed outside this repo later, add a build and publish it (see CONTRIBUTING.md).                                 |
+| A6  | Tokens are the only colour source: Tailwind's default palette is removed                                                                                                                                                                                                                                        | Prevents ad-hoc colours; product identity comes from `data-accent`.                                                                                                                                                                             |
+| A7  | Product demos use the **real** products where they can run in a browser (Charts → `@startupjafari/charts@0.1.0` from npm). Products that are native/server software (Storage, Nano, Terminal) get **faithful, clearly labelled interface previews** built from their documented UI and real CLI/API transcripts | The brief forbids fake functionality; nothing claims to upload, connect or compute.                                                                                                                                                             |
+| A8  | Cross-site links resolve through one registry (`@jafari/shared-utils`) with two modes: `production` (https://\*.jafari.tech) and `local` (localhost ports)                                                                                                                                                      | One build flag (`JAFARI_LINKS=local`) lets the five sites link to each other on one machine and in e2e tests; canonical URLs are always production.                                                                                             |
+| A9  | Theme preference shared across subdomains via a first-party cookie on `.jafari.tech` (plus localStorage)                                                                                                                                                                                                        | Switching theme on jafari.tech carries over to charts.jafari.tech. The cookie stores only `light`/`dark`.                                                                                                                                       |
+| A10 | Motion without an animation library (CSS + IntersectionObserver)                                                                                                                                                                                                                                                | Small bundles; `prefers-reduced-motion` respected centrally.                                                                                                                                                                                    |
 
 ## 2. Layout
 
@@ -72,6 +72,7 @@ Build: `vite build` → `vite build --ssr src/entry-server.tsx --outDir dist-ssr
 `dist/sitemap.xml`, `dist/robots.txt`. Output is plain static files.
 
 Rules for page code:
+
 - **SSR-safe**: no `window`/`document` during render; browser-only work goes in effects.
 - **Deterministic render**: no `Math.random()`/`Date.now()` in render output (hydration must match).
 - Internal links between pages are plain `<a href>`; links to other sites use `siteUrl(site, path)`.
@@ -79,8 +80,9 @@ Rules for page code:
 ## 4. Contracts
 
 ### 4.1 Tokens (`@jafari/design-tokens`)
+
 - CSS custom properties `--jf-*` (see `tokens.css`): `bg, bg-subtle, surface, surface-elevated, surface-hover,
-  text, text-secondary, text-tertiary, border, border-strong, success, warning, danger, info`, product colours
+text, text-secondary, text-tertiary, border, border-strong, success, warning, danger, info`, product colours
   `--jf-<brand|charts|storage|nano|terminal>[-hover|-fg|-text]`, radii, motion, z-index, layout widths.
 - `<html data-theme="dark|light">` switches theme; `data-accent="brand|charts|storage|nano|terminal"` on any
   element sets `--jf-accent`, `--jf-accent-hover`, `--jf-accent-fg`, `--jf-accent-text`, `--jf-accent-soft`.
@@ -91,6 +93,7 @@ Rules for page code:
   `max-w-content` (1200px), `max-w-wide` (1360px), `max-w-prose`. Variants `light:` / `dark:`.
 
 ### 4.2 Registry (`@jafari/shared-utils`)
+
 - `PRODUCTS`, `productList()`, `PRODUCT_IDS`, `PLATFORM_SERVICES` (Account, Docs, Status — **planned, never linked**).
 - `SITES`, `siteUrl(site, path)`, `canonicalUrl(site, path)`, `linkMode()`.
 - `PageMeta`, `renderHead(meta, { site, siteName })`.
@@ -98,29 +101,32 @@ Rules for page code:
 - `matchRoute`, `normalizePath`, `RouteDef`.
 
 ### 4.3 Design system (`@jafari/design-system`)
+
 - `cn()`, `Button` / `buttonClasses(variant, size)` (`primary | secondary | ghost | link`, `sm | md | lg`, `asChild`).
 - Components (see DESIGN_SYSTEM.md for the full list and props).
 - Chrome: `SiteShell({ site, subnav?, children })` = skip link + `SiteHeader` + optional `ProductSubnav` +
   `<main id="main">` + `SiteFooter`. Pages render **sections only** (no `<main>` of their own).
 
 ### 4.4 Icons (`@jafari/icons`)
+
 `JafariLogo`, `JafariMark`, `ProductMark({ product })`, `ProductLockup({ product })`, plus the UI icon set.
 
 ### 4.5 Motion (`@jafari/animations`)
+
 `Reveal`, `useReducedMotion`, `useInView`, motion tokens; `motion.css` utilities. Everything is a no-op under
 `prefers-reduced-motion: reduce`.
 
 ## 5. Ownership while building (parallel tracks)
 
-| Track | Owns (may write) |
-|---|---|
-| Lead / integration | root configs, `packages/shared-utils`, `packages/shared-config`, `scripts/serve.mjs`, `ARCHITECTURE.md`, `PROJECT_DISCOVERY.md`, `IMPLEMENTATION_PLAN.md`, git |
-| Brand | `BRAND_BOOK.md`, `documentation/brand/**`, `packages/icons/**`, `apps/*/public/**` brand assets, `scripts/brand/**` |
-| Design system | `packages/design-tokens/**`, `packages/design-system/src/{components,lib,styles.css,index.ts}`, `apps/design-system/**`, `DESIGN_SYSTEM.md`, `documentation/design-system/**` |
-| Navigation & motion | `packages/animations/**`, `packages/design-system/src/chrome/**` |
-| Site: main / charts / storage / nano / terminal | `apps/<site>/src/**` only |
-| QA | `tests/**`, `playwright.config.ts`, `TESTING.md` |
-| Docs & delivery | `DEPLOYMENT.md`, `deploy/**`, `.github/**`, `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md` |
+| Track                                           | Owns (may write)                                                                                                                                                              |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lead / integration                              | root configs, `packages/shared-utils`, `packages/shared-config`, `scripts/serve.mjs`, `ARCHITECTURE.md`, `PROJECT_DISCOVERY.md`, `IMPLEMENTATION_PLAN.md`, git                |
+| Brand                                           | `BRAND_BOOK.md`, `documentation/brand/**`, `packages/icons/**`, `apps/*/public/**` brand assets, `scripts/brand/**`                                                           |
+| Design system                                   | `packages/design-tokens/**`, `packages/design-system/src/{components,lib,styles.css,index.ts}`, `apps/design-system/**`, `DESIGN_SYSTEM.md`, `documentation/design-system/**` |
+| Navigation & motion                             | `packages/animations/**`, `packages/design-system/src/chrome/**`                                                                                                              |
+| Site: main / charts / storage / nano / terminal | `apps/<site>/src/**` only                                                                                                                                                     |
+| QA                                              | `tests/**`, `playwright.config.ts`, `TESTING.md`                                                                                                                              |
+| Docs & delivery                                 | `DEPLOYMENT.md`, `deploy/**`, `.github/**`, `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`                                                                                    |
 
 Shared rules: no `pnpm add/install` by tracks (the lead installs dependencies); no git commands except
 read-only ones; never edit another track's files — report the need instead.
@@ -136,4 +142,4 @@ read-only ones; never edit another track's files — report the need instead.
 5. No made-up contact addresses, customers, testimonials, certifications or security guarantees.
 6. Licences: Charts MIT, Storage Apache-2.0; Nano and Terminal have **no licence yet** (source-available, all
    rights reserved) — never call them open source.
-7. Account / Docs / Status are shown as *planned* and are never linked.
+7. Account / Docs / Status are shown as _planned_ and are never linked.

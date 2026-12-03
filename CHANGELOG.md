@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to this repository are documented here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the platform follows
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Websites are deployed per site; this
+log versions the repository as a whole.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-03
+
+Initial JAFARI ecosystem web platform.
+
+### Added
+
+- **Monorepo** `jafari-ecosystem` (pnpm 12 workspaces, Node 24, React 19, Vite 8, Tailwind CSS 4,
+  TypeScript 5.9) — the same toolchain as the product repositories.
+- **Five static, prerendered websites**, each an independent deployment target:
+  `jafari.tech` (`apps/main`), `charts.jafari.tech`, `storage.jafari.tech`, `nano.jafari.tech` and
+  `terminal.jafari.tech` (`apps/<product>`). Every route is written as real HTML
+  (`<route>/index.html`, clean URLs) plus `404.html`, `sitemap.xml` and `robots.txt`.
+- **Site pipeline** (`@jafari/shared-config`): shared Vite site factory, SSR build and static
+  prerenderer; no-flash theme boot script injected into every page.
+- **Cross-site link registry** (`@jafari/shared-utils`): product registry with honest release
+  stages, site URLs with `production` and `local` link modes (`pnpm build:local`), SEO head
+  rendering (canonical, Open Graph, Twitter, JSON-LD), shared theme preference (localStorage + a
+  `.jafari.tech` cookie holding only `light`/`dark`), route matching.
+- **Design tokens** (`@jafari/design-tokens`): `--jf-*` custom properties for dark and light
+  themes, product accents via `data-accent` (brand, charts, storage, nano, terminal); Tailwind's
+  default palette removed.
+- **Design system** (`@jafari/design-system`): React components and the global site chrome —
+  header, products menu, mobile navigation, product sub-navigation, footer, theme toggle, skip
+  link — plus an internal living-docs app (`apps/design-system`, not deployed).
+- **Brand assets** (`@jafari/icons`): JAFARI logo, monogram, product marks and lockups, UI icon
+  set; favicons and social images per site.
+- **Motion** (`@jafari/animations`): motion tokens, `Reveal`, reduced-motion hooks, CSS utilities;
+  everything respects `prefers-reduced-motion`.
+- **Product content from verified briefs** (`documentation/products/*.md`): live demos with the
+  real `@startupjafari/charts@0.1.0`; labelled interface previews for Storage, Nano and Terminal.
+- **Tests**: Vitest unit and component tests; Playwright suites against the static build (smoke,
+  links, navigation, responsive, accessibility with axe, SEO, performance, visual).
+- **Delivery**: GitHub Actions CI (lint, typecheck, unit tests, production build, e2e on
+  Chromium, CSP-hash check), Dependabot, a disabled deploy workflow example; deployment
+  examples for Caddy, nginx, static hosts and a non-root container image (`deploy/`);
+  `scripts/serve.mjs` static preview and `scripts/csp-hash.mjs`.
+- **Documentation**: README, ARCHITECTURE, PROJECT_DISCOVERY, IMPLEMENTATION_PLAN, BRAND_BOOK,
+  DESIGN_SYSTEM, TESTING, DEPLOYMENT, CONTRIBUTING.
+
+### Notes
+
+- Nothing is deployed: DNS, TLS certificates and hosting for `*.jafari.tech` are not set up, and the
+  repository has no GitHub remote yet (DEPLOYMENT.md lists the external setup).
+- Account, Docs and Status (`account.`, `docs.`, `status.jafari.tech`) are reserved as planned
+  services and are not linked.
+- Product repositories were not modified. Product versions shown: Charts 0.1.0 (npm, MIT),
+  Storage 0.2.0 (Apache-2.0), Nano 0.1.0-dev (no release, no licence yet), Terminal 0.1.0
+  (pre-release, not published, no licence yet).
+- No analytics, tracking, backend or secrets are included.
+
+<!-- Add version compare links here once the GitHub remote exists (it has not been created yet). -->

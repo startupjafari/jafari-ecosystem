@@ -1,0 +1,23 @@
+# Response headers for one JAFARI site on Netlify or Cloudflare (Pages / Workers static assets).
+# The same file works for all five sites. It must be inside the published folder, so copy it
+# after the build:  cp deploy/static/_headers apps/<site>/dist/_headers
+# (it is not placed in apps/*/public because those folders hold brand assets only).
+#
+# The CSP hash allows the inline theme boot script; recompute it after changing
+# THEME_BOOT_SCRIPT with `node scripts/csp-hash.mjs` (CI checks that this file is current).
+#
+# Cache-Control is set ONLY for /assets/*: both hosts merge headers from every matching rule
+# (duplicate names are joined with commas), and their default for HTML already revalidates
+# ("public, max-age=0, must-revalidate").
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-sKImBI2czKs4pf3KFcBLNIJah9eT5/GfXLrschZodPY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=86400
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
