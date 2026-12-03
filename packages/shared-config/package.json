@@ -1,0 +1,24 @@
+{
+  "name": "@jafari/shared-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared build configuration: Vite site factory, static prerendering (HTML per route, sitemap, robots), TypeScript presets.",
+  "exports": {
+    "./vite": "./src/vite.ts",
+    "./prerender": "./src/prerender.mjs",
+    "./tsconfig.app.json": "./tsconfig.app.json"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jafari/design-tokens": "workspace:*",
+    "@jafari/shared-utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "vite": ">=8",
+    "@vitejs/plugin-react": ">=6",
+    "@tailwindcss/vite": ">=4"
+  }
+}

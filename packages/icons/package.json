@@ -1,0 +1,20 @@
+{
+  "name": "@jafari/icons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JAFARI logo, monogram, product marks and the curated UI icon set.",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "dependencies": {
+    "@jafari/shared-utils": "workspace:*"
+  }
+}

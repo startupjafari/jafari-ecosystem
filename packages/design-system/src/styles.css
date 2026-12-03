@@ -1,0 +1,120 @@
+/*
+ * JAFARI design system stylesheet. Every site imports exactly this file:
+ *   @import '@jafari/design-system/styles.css';
+ *
+ * It loads Tailwind v4, the design tokens, the fonts and the motion system,
+ * maps tokens to Tailwind theme names, and scans the shared packages for classes.
+ * Tailwind's default palette is removed on purpose: only token colours exist.
+ */
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@jafari/design-tokens/tokens.css';
+@import '@jafari/animations/motion.css';
+
+@source './';
+@source '../../icons/src';
+@source '../../animations/src';
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+}
+
+@theme inline {
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-bg: var(--jf-bg);
+  --color-bg-subtle: var(--jf-bg-subtle);
+  --color-surface: var(--jf-surface);
+  --color-surface-elevated: var(--jf-surface-elevated);
+  --color-surface-hover: var(--jf-surface-hover);
+  --color-fg: var(--jf-text);
+  --color-fg-secondary: var(--jf-text-secondary);
+  --color-fg-tertiary: var(--jf-text-tertiary);
+  --color-border: var(--jf-border);
+  --color-border-strong: var(--jf-border-strong);
+  --color-focus-ring: var(--jf-focus-ring);
+  --color-success: var(--jf-success);
+  --color-warning: var(--jf-warning);
+  --color-danger: var(--jf-danger);
+  --color-info: var(--jf-info);
+
+  --color-accent: var(--jf-accent);
+  --color-accent-hover: var(--jf-accent-hover);
+  --color-accent-fg: var(--jf-accent-fg);
+  --color-accent-text: var(--jf-accent-text);
+  --color-accent-soft: var(--jf-accent-soft);
+
+  --color-brand: var(--jf-brand);
+  --color-charts: var(--jf-charts);
+  --color-storage: var(--jf-storage);
+  --color-nano: var(--jf-nano);
+  --color-terminal: var(--jf-terminal);
+  --color-charts-text: var(--jf-charts-text);
+  --color-storage-text: var(--jf-storage-text);
+  --color-nano-text: var(--jf-nano-text);
+  --color-terminal-text: var(--jf-terminal-text);
+
+  --font-sans: var(--jf-font-sans);
+  --font-mono: var(--jf-font-mono);
+
+  --radius-xs: var(--jf-radius-xs);
+  --radius-sm: var(--jf-radius-sm);
+  --radius-md: var(--jf-radius-md);
+  --radius-lg: var(--jf-radius-lg);
+  --radius-xl: var(--jf-radius-xl);
+
+  --shadow-sm: var(--jf-shadow-sm);
+  --shadow-md: var(--jf-shadow-md);
+  --shadow-lg: var(--jf-shadow-lg);
+
+  --ease-standard: var(--jf-ease-standard);
+  --ease-emphasized: var(--jf-ease-emphasized);
+  --ease-exit: var(--jf-ease-exit);
+
+  --container-content: var(--jf-container);
+  --container-wide: var(--jf-container-wide);
+  --container-prose: var(--jf-prose);
+}
+
+@layer base {
+  html {
+    background: var(--jf-bg);
+    color: var(--jf-text);
+    font-family: var(--jf-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--jf-header-height) + var(--jf-subnav-height) + 16px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--jf-accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--jf-accent);
+    outline-offset: 2px;
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--jf-font-mono);
+  }
+}

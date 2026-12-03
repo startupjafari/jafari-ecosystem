@@ -1,0 +1,190 @@
+/*
+ * JAFARI design tokens as CSS custom properties.
+ * Mirror of src/index.ts — keep both in sync (a unit test compares them).
+ *
+ * Theme:  <html data-theme="dark|light">   (dark is the default)
+ * Accent: data-accent="brand|charts|storage|nano|terminal" on <html> or any element.
+ *         The element and its subtree get --jf-accent, --jf-accent-hover,
+ *         --jf-accent-fg, --jf-accent-text and --jf-accent-soft.
+ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --jf-bg: #080b12;
+  --jf-bg-subtle: #0d121c;
+  --jf-surface: #131b29;
+  --jf-surface-elevated: #192436;
+  --jf-surface-hover: #1e2a3e;
+  --jf-text: #f4f7fc;
+  --jf-text-secondary: #8995a8;
+  --jf-text-tertiary: #7f8b9f;
+  --jf-border: #202b3a;
+  --jf-border-strong: #2c3a4e;
+  --jf-focus-ring: rgba(108, 168, 255, 0.35);
+  --jf-success: #35c99a;
+  --jf-warning: #f2b84b;
+  --jf-danger: #ff6b6b;
+  --jf-info: #6ca8ff;
+
+  --jf-brand: #6ca8ff;
+  --jf-brand-hover: #8abbff;
+  --jf-brand-fg: #080b12;
+  --jf-brand-text: #6ca8ff;
+  --jf-charts: #438fff;
+  --jf-charts-hover: #64a3ff;
+  --jf-charts-fg: #080b12;
+  --jf-charts-text: #6ca8ff;
+  --jf-storage: #35c99a;
+  --jf-storage-hover: #52d6ac;
+  --jf-storage-fg: #080b12;
+  --jf-storage-text: #35c99a;
+  --jf-nano: #a77aff;
+  --jf-nano-hover: #b994ff;
+  --jf-nano-fg: #080b12;
+  --jf-nano-text: #b48eff;
+  --jf-terminal: #f39a4a;
+  --jf-terminal-hover: #f6ae6b;
+  --jf-terminal-fg: #080b12;
+  --jf-terminal-text: #f39a4a;
+
+  --jf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --jf-shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --jf-shadow-lg: 0 24px 64px -16px rgba(0, 0, 0, 0.7);
+  /* Hairline highlight on the top edge of raised surfaces in the dark theme. */
+  --jf-edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --jf-soft-mix: 14%;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --jf-bg: #fafbfd;
+  --jf-bg-subtle: #f2f5f9;
+  --jf-surface: #ffffff;
+  --jf-surface-elevated: #ffffff;
+  --jf-surface-hover: #eef2f7;
+  --jf-text: #0b1220;
+  --jf-text-secondary: #4b5667;
+  --jf-text-tertiary: #5b6577;
+  --jf-border: #e2e7ef;
+  --jf-border-strong: #cdd5e1;
+  --jf-focus-ring: rgba(37, 99, 235, 0.28);
+  --jf-success: #0b7a5a;
+  --jf-warning: #9a5b00;
+  --jf-danger: #c42b2b;
+  --jf-info: #1a66d9;
+
+  --jf-brand: #2563eb;
+  --jf-brand-hover: #1d4fc4;
+  --jf-brand-fg: #ffffff;
+  --jf-brand-text: #1a66d9;
+  --jf-charts: #1a66d9;
+  --jf-charts-hover: #1554b5;
+  --jf-charts-fg: #ffffff;
+  --jf-charts-text: #1a66d9;
+  --jf-storage: #0b7a5a;
+  --jf-storage-hover: #09664b;
+  --jf-storage-fg: #ffffff;
+  --jf-storage-text: #0b7a5a;
+  --jf-nano: #6e3fdb;
+  --jf-nano-hover: #5b30c0;
+  --jf-nano-fg: #ffffff;
+  --jf-nano-text: #6e3fdb;
+  --jf-terminal: #a8520f;
+  --jf-terminal-hover: #8c440c;
+  --jf-terminal-fg: #ffffff;
+  --jf-terminal-text: #a8520f;
+
+  --jf-shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+  --jf-shadow-md: 0 8px 24px -8px rgba(11, 18, 32, 0.12);
+  --jf-shadow-lg: 0 24px 64px -16px rgba(11, 18, 32, 0.18);
+  --jf-edge-highlight: inset 0 0 0 transparent;
+  --jf-soft-mix: 10%;
+}
+
+:root,
+[data-accent='brand'] {
+  --jf-accent: var(--jf-brand);
+  --jf-accent-hover: var(--jf-brand-hover);
+  --jf-accent-fg: var(--jf-brand-fg);
+  --jf-accent-text: var(--jf-brand-text);
+}
+[data-accent='charts'] {
+  --jf-accent: var(--jf-charts);
+  --jf-accent-hover: var(--jf-charts-hover);
+  --jf-accent-fg: var(--jf-charts-fg);
+  --jf-accent-text: var(--jf-charts-text);
+}
+[data-accent='storage'] {
+  --jf-accent: var(--jf-storage);
+  --jf-accent-hover: var(--jf-storage-hover);
+  --jf-accent-fg: var(--jf-storage-fg);
+  --jf-accent-text: var(--jf-storage-text);
+}
+[data-accent='nano'] {
+  --jf-accent: var(--jf-nano);
+  --jf-accent-hover: var(--jf-nano-hover);
+  --jf-accent-fg: var(--jf-nano-fg);
+  --jf-accent-text: var(--jf-nano-text);
+}
+[data-accent='terminal'] {
+  --jf-accent: var(--jf-terminal);
+  --jf-accent-hover: var(--jf-terminal-hover);
+  --jf-accent-fg: var(--jf-terminal-fg);
+  --jf-accent-text: var(--jf-terminal-text);
+}
+
+:root,
+[data-accent] {
+  /* Tinted fill for badges, selected rows, soft highlights. */
+  --jf-accent-soft: color-mix(in srgb, var(--jf-accent) var(--jf-soft-mix), transparent);
+}
+
+:root {
+  --jf-font-sans:
+    'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --jf-font-mono:
+    'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  --jf-radius-xs: 4px;
+  --jf-radius-sm: 6px;
+  --jf-radius-md: 8px;
+  --jf-radius-lg: 12px;
+  --jf-radius-xl: 16px;
+  --jf-radius-full: 9999px;
+
+  --jf-container: 1200px;
+  --jf-container-wide: 1360px;
+  --jf-prose: 68ch;
+  --jf-header-height: 64px;
+  --jf-subnav-height: 48px;
+
+  --jf-duration-instant: 80ms;
+  --jf-duration-fast: 150ms;
+  --jf-duration-base: 220ms;
+  --jf-duration-slow: 360ms;
+  --jf-duration-slower: 600ms;
+  --jf-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --jf-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+  --jf-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --jf-z-sticky: 40;
+  --jf-z-header: 50;
+  --jf-z-overlay: 60;
+  --jf-z-dialog: 70;
+  --jf-z-toast: 80;
+  --jf-z-tooltip: 90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --jf-duration-fast: 0ms;
+    --jf-duration-base: 0ms;
+    --jf-duration-slow: 0ms;
+    --jf-duration-slower: 0ms;
+  }
+}

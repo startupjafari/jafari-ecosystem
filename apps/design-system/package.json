@@ -1,0 +1,22 @@
+{
+  "name": "@jafari/design-system-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Living documentation and demo pages of the JAFARI design system (internal).",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jafari/animations": "workspace:*",
+    "@jafari/design-system": "workspace:*",
+    "@jafari/design-tokens": "workspace:*",
+    "@jafari/icons": "workspace:*",
+    "@jafari/shared-utils": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

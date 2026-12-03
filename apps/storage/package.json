@@ -1,0 +1,24 @@
+{
+  "name": "@jafari/site-storage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner && vite build --configLoader runner --ssr src/entry-server.tsx --outDir dist-ssr && node ../../packages/shared-config/src/prerender.mjs",
+    "preview": "node ../../scripts/serve.mjs storage",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jafari/animations": "workspace:*",
+    "@jafari/design-system": "workspace:*",
+    "@jafari/design-tokens": "workspace:*",
+    "@jafari/icons": "workspace:*",
+    "@jafari/shared-utils": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@jafari/shared-config": "workspace:*"
+  }
+}

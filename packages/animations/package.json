@@ -1,0 +1,23 @@
+{
+  "name": "@jafari/animations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JAFARI motion system: easing/duration tokens, reduced-motion aware hooks and reveal primitives. No animation library.",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./motion.css": "./src/motion.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "dependencies": {
+    "@jafari/design-tokens": "workspace:*"
+  }
+}

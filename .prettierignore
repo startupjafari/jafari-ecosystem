@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+dist
+dist-ssr
+coverage
+test-results
+playwright-report
+tests/e2e/__screenshots__

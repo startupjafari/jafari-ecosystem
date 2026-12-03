@@ -1,0 +1,17 @@
+{
+  "name": "@jafari/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JAFARI design tokens: colors, product accents, typography, spacing, radii, shadows, motion. TypeScript source of truth plus CSS custom properties.",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
