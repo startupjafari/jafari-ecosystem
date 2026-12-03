@@ -64,7 +64,8 @@ export function Hero() {
       <div aria-hidden="true" className="nano-hero-grid pointer-events-none absolute inset-0" />
       <Container className="relative grid grid-cols-1 items-center gap-12 pt-12 pb-14 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-20">
         <div className="flex flex-col gap-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Stacked below sm on purpose: at ~390 px the badges sit on their wrap point, so a font swap would rewrap them (layout shift). */}
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             <StatusBadge
               stage={NANO.status.stage}
               label="In development"

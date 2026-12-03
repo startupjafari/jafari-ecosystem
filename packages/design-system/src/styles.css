@@ -12,6 +12,49 @@
 @import '@jafari/design-tokens/tokens.css';
 @import '@jafari/animations/motion.css';
 
+/*
+ * Metric-matched fallback for Geist Sans. Until the web font arrives, text is set in
+ * Arial (or a metric-compatible clone) scaled to Geist's advance widths and vertical
+ * metrics, so lines do not rewrap when Geist swaps in (layout shift / CLS).
+ * Measured in Chromium against Geist Variable 1.x: width ratio 1.026 at 400, 1.052
+ * at 500, 1.0 at 600+ (vs the bold face); ascent 1.005 em, descent 0.295 em.
+ * Overrides are divided by size-adjust because the browser applies both.
+ */
+@font-face {
+  font-family: 'Geist Fallback';
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'),
+    local('Arimo'), local('Helvetica'), local('Nimbus Sans'), local('NimbusSans-Regular');
+  font-weight: 100 450;
+  size-adjust: 102.6%;
+  ascent-override: 97.95%;
+  descent-override: 28.75%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'),
+    local('Arimo'), local('Helvetica'), local('Nimbus Sans'), local('NimbusSans-Regular');
+  font-weight: 451 549;
+  size-adjust: 105.2%;
+  ascent-override: 95.53%;
+  descent-override: 28.04%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+    local('LiberationSans-Bold'), local('Arimo Bold'), local('Helvetica Bold'),
+    local('Nimbus Sans Bold'), local('NimbusSans-Bold');
+  font-weight: 550 900;
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
 @source './';
 @source '../../icons/src';
 @source '../../animations/src';

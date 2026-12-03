@@ -18,7 +18,8 @@ export function Hero() {
             A collection of tools and technologies designed to make complex systems simpler, faster
             and more accessible.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          {/* Stacked below sm on purpose: at ~390 px the row sits on its wrap point, so a font swap would rewrap it (layout shift). */}
+          <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button asChild size="lg" data-cta="primary">
               <a href="#products">
                 Explore products
