@@ -65,6 +65,9 @@ export {
   // Files and data
   Archive,
   Binary,
+  ScrollText,
+  UserCog,
+  Users,
   Braces,
   Database,
   File,

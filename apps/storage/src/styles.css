@@ -1,3 +1,43 @@
 @import '@jafari/design-system/styles.css';
 
 @source './';
+
+/*
+ * Site-local styles for storage.jafari.tech. Colours come only from tokens.
+ */
+
+/* Hero: a faint 1 px construction grid (≤ 5 % of the text colour), faded out
+   towards the text column so it never sits behind body copy. */
+.storage-hero-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--jf-text) 4.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--jf-text) 4.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 48% 70% at 76% 46%, #000 30%, transparent 100%);
+}
+
+/* Hero: the object's blocks settle in once, one after another (≤ 600 ms in
+   total). The final state is the rendered state; nothing happens under
+   reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .storage-blocks > li {
+    animation: storage-block-in var(--jf-duration-slow) var(--jf-ease-standard) both;
+    animation-delay: calc(var(--i, 0) * 20ms);
+  }
+}
+
+@keyframes storage-block-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+}
