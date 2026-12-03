@@ -1,3 +1,148 @@
 @import '@jafari/design-system/styles.css';
+/*
+ * JAFARI Charts stylesheet, imported once into the site CSS (the strict-CSP path):
+ * the charts are rendered with <ChartProvider injectStyles={false}>, so no chart
+ * emits its own <style> element.
+ */
+@import '@startupjafari/charts/styles.css';
 
 @source './';
+
+/*
+ * Chart palette for the JAFARI theme (see src/charts/theme.ts). The chart theme
+ * references these variables, so every chart follows <html data-theme> (and any
+ * element that forces a theme) without per-chart CSS.
+ *
+ * Series order: Charts blue first, then green, violet, orange, cyan, red, sky,
+ * pink. Validated as a categorical palette for both surfaces (OKLCH lightness
+ * band, chroma floor, adjacent-pair colour-vision separation ΔE ≥ 13, ≥ 3:1 on
+ * the surface).
+ */
+:root,
+[data-theme='dark'] {
+  --jfc-series-1: #438fff;
+  --jfc-series-2: #20a37c;
+  --jfc-series-3: #9b6bff;
+  --jfc-series-4: #d9782e;
+  --jfc-series-5: #1898b5;
+  --jfc-series-6: #e8554f;
+  --jfc-series-7: #6e9bf0;
+  --jfc-series-8: #e0559b;
+  --jfc-grid: #1c2636;
+  --jfc-track: #1e2a3e;
+  --jfc-on-fill: #080b12;
+}
+
+[data-theme='light'] {
+  --jfc-series-1: #1a66d9;
+  --jfc-series-2: #0b7a5a;
+  --jfc-series-3: #6e3fdb;
+  --jfc-series-4: #b35a12;
+  --jfc-series-5: #0a7ea3;
+  --jfc-series-6: #c42b2b;
+  --jfc-series-7: #4f86ea;
+  --jfc-series-8: #c2307a;
+  --jfc-grid: #edf1f6;
+  --jfc-track: #e8edf4;
+  --jfc-on-fill: #ffffff;
+}
+
+/* Charts inside a card take the card's surface for marker rings and exports. */
+.chart-surface {
+  --jfc-bg: var(--jf-surface);
+}
+.chart-surface-subtle {
+  --jfc-bg: var(--jf-bg-subtle);
+}
+
+/*
+ * Server HTML renders charts at their initial width; clip until the browser
+ * measures the real width so nothing overflows before hydration.
+ */
+.chart-slot {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Faint engineering grid behind the hero, faded out with a mask (≤ 5% ink). */
+.hero-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--jf-text) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--jf-text) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%);
+}
+[data-theme='light'] .hero-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--jf-text) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--jf-text) 6%, transparent) 1px,
+      transparent 1px
+    );
+}
+
+/* Native range input in the token colours (playground height). */
+.range-input {
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+.range-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--jf-border-strong);
+}
+.range-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--jf-border-strong);
+}
+.range-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  border: 2px solid var(--jf-bg);
+  background: var(--jf-accent);
+  box-shadow: 0 0 0 1px var(--jf-accent);
+}
+.range-input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--jf-bg);
+  background: var(--jf-accent);
+}
+.range-input:focus-visible {
+  outline: 2px solid var(--jf-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/*
+ * WCAG 2.2 target size (2.5.8). Legend items are toggle buttons about 21 px tall;
+ * when a legend wraps, the rows sit 4 px apart. A 24 px minimum height (the
+ * library's -2 px block margins keep the layout unchanged) gives every button
+ * a full target.
+ */
+.jc-legend-item {
+  min-height: 24px;
+}

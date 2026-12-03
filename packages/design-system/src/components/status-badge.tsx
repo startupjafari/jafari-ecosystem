@@ -25,9 +25,7 @@ export function StatusBadge({ stage, label, version, children, ...props }: Statu
     <Badge variant={STAGE_VARIANT[stage]} dot data-stage={stage} {...props}>
       {children ?? label ?? stageLabel(stage)}
       {version ? (
-        <span className="font-mono">
-          {version.startsWith('v') ? version : `v${version}`}
-        </span>
+        <span className="font-mono">{version.startsWith('v') ? version : `v${version}`}</span>
       ) : null}
     </Badge>
   );
