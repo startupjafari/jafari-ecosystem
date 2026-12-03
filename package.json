@@ -31,7 +31,7 @@
     "test:e2e": "playwright test --grep-invert @visual",
     "test:visual": "playwright test --grep @visual",
     "test:visual:update": "playwright test --grep @visual --update-snapshots",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build:all",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build:all",
     "brand:assets": "node scripts/brand/render-assets.mjs",
     "build:design": "pnpm --filter @jafari/design-system-docs build",
     "build:all": "pnpm build && pnpm build:design",
