@@ -7,7 +7,10 @@ import { Footer } from './layout/Footer';
 import { NotFound } from './layout/NotFound';
 import { Home } from './pages/Home';
 import { ProductPage } from './pages/Product';
-import { About, Docs, Engineering, Legal } from './pages/Editorial';
+import { Legal } from './pages/Editorial';
+import { About } from './pages/About';
+import { Engineering } from './pages/Engineering';
+import { Docs } from './pages/Docs';
 export interface AppProps {
   locale: Locale;
   page: string;

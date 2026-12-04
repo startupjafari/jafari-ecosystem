@@ -1,20 +1,18 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Code2, ExternalLink, Globe2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { MARKS } from '../../../../packages/icons/src/geometry';
-import { meta, type Copy } from '../content';
-import { href, ids, type Locale, type ProductId } from '../routing';
-import { Mark } from '../Logo';
-import { Code, Section } from '../components';
+import { type Copy } from '../content';
+import { type Locale, type ProductId } from '../routing';
 import { external, org } from '../layout/Accent';
-import { SplitText, useReducedMotion } from '../motion';
+import { SplitText } from '../motion';
 import { editorial, type EditorialCopy } from '../copy/editorial';
 
-const name = (id: ProductId) => id[0]!.toUpperCase() + id.slice(1);
-const pad = (n: number) => String(n).padStart(2, '0');
-const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties;
+export const name = (id: ProductId) => id[0]!.toUpperCase() + id.slice(1);
+export const pad = (n: number) => String(n).padStart(2, '0');
+export const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties;
 
 /** Hint for assistive technology after a link that opens in a new tab. */
-function NewTab({ c }: { c: EditorialCopy }) {
+export function NewTab({ c }: { c: EditorialCopy }) {
   return <span className="sr-only"> {c.newTab}</span>;
 }
 
@@ -102,8 +100,11 @@ export function PageHero({
   lead,
   meta: metaLine,
   className = '',
+  art,
   children,
 }: {
+  /** Page-specific hero visual; the shared J construction drawing when omitted. */
+  art?: ReactNode;
   eyebrow: string;
   title: string;
   lead: string;
@@ -113,7 +114,7 @@ export function PageHero({
 }) {
   return (
     <section className={`page-hero ${className}`.trim()}>
-      <HeroArt />
+      {art ?? <HeroArt />}
       <div className="container page-hero-inner">
         <div className="page-hero-copy" data-vt="hero">
           <p className="eyebrow page-hero-eyebrow">
@@ -130,319 +131,6 @@ export function PageHero({
         {children}
       </div>
     </section>
-  );
-}
-
-/** A small path-and-module drawing for the large bento cell; draws itself when revealed. */
-function ModuleDiagram() {
-  return (
-    <svg className="about-diagram" viewBox="0 0 240 120" aria-hidden="true" data-reveal="draw">
-      <path d="M8 96H72V40H136V72H200" pathLength={1} />
-      {(['charts', 'storage', 'nano', 'terminal'] as const).map((id, i) => {
-        const [x, y] = (
-          [
-            [72, 96],
-            [72, 40],
-            [136, 72],
-            [200, 72],
-          ] as const
-        )[i]!;
-        return (
-          <rect
-            key={id}
-            className="about-diagram-module"
-            data-product={id}
-            x={x - 7}
-            y={y - 7}
-            width={14}
-            height={14}
-            rx={3}
-            style={{ '--i': i } as CSSProperties}
-          />
-        );
-      })}
-    </svg>
-  );
-}
-
-export function About({ locale, t }: { locale: Locale; t: Copy }) {
-  const c = editorial[locale];
-  return (
-    <div className="editorial about-page">
-      <PageHero eyebrow={t.nav.about} title={t.about.title} lead={t.about.lead} />
-
-      <Section eyebrow={c.about.storyEyebrow} title={t.about.authorTitle} className="about-story">
-        <div className="about-story-grid">
-          <aside className="about-author" data-reveal="scale" data-spotlight>
-            <div className="about-monogram" aria-hidden="true">
-              <span>MJ</span>
-              <i />
-            </div>
-            <p className="about-author-name">{t.about.author}</p>
-            <p className="about-author-role mono">{c.about.role}</p>
-            <a className="text-link" href={org} {...external}>
-              github.com/startupjafari
-              <ArrowUpRight size={15} aria-hidden="true" />
-              <NewTab c={c} />
-            </a>
-          </aside>
-          <div className="about-story-body">
-            <p className="about-statement" data-reveal>
-              {t.about.body}
-            </p>
-            <p className="about-manifesto" data-reveal="mask" style={delay(80)}>
-              {t.home.manifesto}
-            </p>
-            <div className="about-approach" data-reveal style={delay(120)}>
-              <h3>{t.about.approach}</h3>
-              <p>{t.about.approachBody}</p>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <Section eyebrow={c.about.valuesEyebrow} title={c.about.valuesTitle} className="about-values">
-        <ul className="about-bento" data-reveal-stagger>
-          {t.home.principles.map(([title, body], i) => (
-            <li key={title} className="bento-cell" data-spotlight>
-              <span className="bento-index mono" aria-hidden="true">
-                {pad(i + 1)}
-              </span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-              {i === 0 && <ModuleDiagram />}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section eyebrow={c.about.familyEyebrow} title={t.about.facts} className="about-family">
-        <div className="ecosystem-hairline" aria-hidden="true" />
-        <ul className="family-grid" data-reveal-stagger>
-          {ids.map((id) => (
-            <li key={id}>
-              <a
-                className="family-card"
-                href={href(locale, `products/${id}`)}
-                data-product={id}
-                data-spotlight
-              >
-                <span className="family-top">
-                  <span className="family-mark">
-                    <Mark product={id} size={30} />
-                  </span>
-                  <ArrowRight className="family-arrow" size={18} aria-hidden="true" />
-                </span>
-                <h3>JAFARI {name(id)}</h3>
-                <span className="family-category mono">{t.products[id].category}</span>
-                <span className="family-summary">{t.products[id].summary}</span>
-                <span className="family-meta">
-                  <span className="stage-pill">{t.products[id].stage}</span>
-                  <span className="mono">v{meta[id].version}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section
-        eyebrow={c.about.contactEyebrow}
-        title={t.about.contact}
-        lead={t.about.contactBody}
-        className="about-contact"
-      >
-        <ul className="closing-products about-issues" data-reveal-stagger>
-          {ids.map((id) => (
-            <li key={id}>
-              <a href={meta[id].repo + '/issues'} data-product={id} data-spotlight {...external}>
-                <Mark product={id} size={22} />
-                {name(id)}
-                <ExternalLink size={13} aria-hidden="true" />
-                <NewTab c={c} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    </div>
-  );
-}
-
-/** Which product each recorded measurement belongs to, and where its source is. */
-const evidence: { product: ProductId; source: string }[] = [
-  { product: 'charts', source: meta.charts.repo + '/blob/main/benchmarks/size.json' },
-  {
-    product: 'terminal',
-    source: meta.terminal.repo + '/blob/main/docs/testing/benchmarks/2026-11-30-phase3-ssh.md',
-  },
-  { product: 'nano', source: meta.nano.repo + '/blob/main/docs/REPORT.md' },
-];
-
-export function Engineering({ locale, t }: { locale: Locale; t: Copy }) {
-  const c = editorial[locale];
-  const reduced = useReducedMotion();
-  const stepIds = t.engineering.principles.map((_, i) => `principle-${i + 1}`);
-  // The step crossing the middle of the viewport is the current one; the rail fills up to it.
-  const active = useScrollSpy(stepIds, { line: 0.55, enabled: !reduced });
-  return (
-    <div className="editorial engineering-page">
-      <PageHero eyebrow={t.nav.engineering} title={t.engineering.title} lead={t.engineering.lead} />
-
-      <Section
-        eyebrow={c.engineering.principlesEyebrow}
-        title={t.home.principleTitle}
-        className="eng-principles"
-      >
-        <div className="eng-track" data-spy={active === null ? undefined : ''}>
-          <ol className="eng-steps">
-            {t.engineering.principles.map(([title, body], i) => (
-              <li
-                key={title}
-                id={stepIds[i]}
-                className="eng-step"
-                data-state={
-                  active === null
-                    ? undefined
-                    : i === active
-                      ? 'active'
-                      : i < active
-                        ? 'done'
-                        : 'next'
-                }
-              >
-                <span className="eng-marker" aria-hidden="true">
-                  <span className="mono">{pad(i + 1)}</span>
-                </span>
-                <div className="eng-step-body" data-reveal>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Section>
-
-      <Section
-        eyebrow={c.engineering.evidenceEyebrow}
-        title={t.engineering.evidence}
-        lead={t.engineering.evidenceLead}
-        className="eng-evidence"
-      >
-        <ul className="evidence-grid" data-reveal-stagger>
-          {t.engineering.benchmarks.map(([value, label, note], i) => {
-            const e = evidence[i]!;
-            return (
-              <li key={value} className="evidence-card" data-product={e.product} data-spotlight>
-                <span className="evidence-product">
-                  <Mark product={e.product} size={20} />
-                  {name(e.product)}
-                </span>
-                <strong className="evidence-value">{value}</strong>
-                <h3>{label}</h3>
-                <p className="evidence-note">
-                  <span className="mono">{c.engineering.conditions}</span>
-                  {note}
-                </p>
-                <a className="text-link" href={e.source} {...external}>
-                  {t.ui.openSource}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                  <NewTab c={c} />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-    </div>
-  );
-}
-
-export function Docs({ locale, t }: { locale: Locale; t: Copy }) {
-  const c = editorial[locale];
-  return (
-    <div className="editorial docs-page">
-      <PageHero eyebrow={t.nav.docs} title={t.docs.title} lead={t.docs.lead}>
-        <nav className="docs-jump" aria-label={c.docs.jump}>
-          {ids.map((id) => (
-            <a key={id} href={`#docs-${id}`} data-product={id}>
-              <Mark product={id} size={18} />
-              {name(id)}
-            </a>
-          ))}
-        </nav>
-      </PageHero>
-
-      <Section eyebrow={c.docs.eyebrow} title={t.docs.choose} className="docs-hub">
-        <p className="docs-note" data-reveal>
-          <Globe2 size={18} aria-hidden="true" />
-          <span>{t.docs.sourceLanguage}</span>
-        </p>
-        <div className="docs-grid">
-          {ids.map((id) => {
-            const note = c.docs.notes[id];
-            const upstream: [string, string][] = [
-              [t.docs.first, meta[id].repo + '#readme'],
-              [t.docs.api, meta[id].docs],
-              [t.docs.troubleshoot, meta[id].repo + '/issues'],
-            ];
-            return (
-              <article
-                key={id}
-                id={`docs-${id}`}
-                className="docs-card"
-                data-product={id}
-                data-spotlight
-                data-reveal
-              >
-                <header className="docs-card-head">
-                  <span className="docs-card-mark">
-                    <Mark product={id} size={26} />
-                  </span>
-                  <h3>JAFARI {name(id)}</h3>
-                  <span className="docs-card-release">
-                    <span className="stage-pill">{t.products[id].stage}</span>
-                    <span className="mono">v{meta[id].version}</span>
-                  </span>
-                </header>
-                <p className="docs-card-summary">{t.products[id].summary}</p>
-                {note && <p className="docs-card-note">{note}</p>}
-                <div className="docs-quick">
-                  <p className="docs-quick-label mono">{c.docs.quickStart}</p>
-                  <Code code={meta[id].command} t={t} />
-                </div>
-                <ul className="docs-links">
-                  <li>
-                    <a href={href(locale, `products/${id}`) + '#get-started'}>
-                      <Code2 size={17} aria-hidden="true" />
-                      <span>
-                        {t.docs.install}
-                        <small>{c.docs.overview}</small>
-                      </span>
-                      <ArrowRight className="docs-link-icon" size={16} aria-hidden="true" />
-                    </a>
-                  </li>
-                  {upstream.map(([label, url]) => (
-                    <li key={label}>
-                      <a href={url} {...external}>
-                        <ExternalLink size={16} aria-hidden="true" />
-                        <span>
-                          {label}
-                          <small>{t.docs.external}</small>
-                        </span>
-                        <ArrowUpRight className="docs-link-icon" size={16} aria-hidden="true" />
-                        <NewTab c={c} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
-      </Section>
-    </div>
   );
 }
 
