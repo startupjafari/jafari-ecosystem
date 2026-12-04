@@ -337,8 +337,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
-        specifier: 1.66.0
-        version: 1.66.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: 1.85.0
+        version: 1.85.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -512,8 +512,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1
       lucide-react:
-        specifier: 1.66.0
-        version: 1.66.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: 1.85.0
+        version: 1.85.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: '>=19'
         version: 19.3.1
@@ -532,8 +532,8 @@ importers:
         specifier: workspace:*
         version: link:../shared-utils
       lucide-react:
-        specifier: 1.66.0
-        version: 1.66.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: 1.85.0
+        version: 1.85.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: '>=19'
         version: 19.3.1
@@ -548,13 +548,13 @@ importers:
         version: link:../shared-utils
       '@tailwindcss/vite':
         specifier: '>=4'
-        version: 4.3.4(vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0))
+        version: 4.3.4(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))
       '@vitejs/plugin-react':
         specifier: '>=6'
-        version: 6.3.0(vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0))
+        version: 6.3.0(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))
       vite:
         specifier: '>=8'
-        version: 8.4.1(@types/node@24.19.4)(jiti@2.7.0)
+        version: 8.4.0(@types/node@24.19.4)(jiti@2.7.0)
 
   packages/shared-utils:
     dependencies:
@@ -1968,8 +1968,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.66.0:
-    resolution: {integrity: sha512-8zjbi/Us+ETXqfBwmXF/FHrWGIqOdE6zT1yUdRJLQVoptomSkB0zdFWVIM667t9K8djWDaXdkBkqi2qVTuDNiw==}
+  lucide-react@1.85.0:
+    resolution: {integrity: sha512-LKMsNNmDCJnnx/sPm5A4HrOXN/x/+nxfxwaud7s2Z7RX7mukpJyyySCH10bO0PIDQvQofMOIoBzd6q7CxMxGiQ==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -2274,6 +2274,49 @@ packages:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
+        optional: true
+
+  vite@8.4.0:
+    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      '@types/node': ^20.19.0 || >=22.12.0
+      '@vitejs/devtools': ^0.7.1 || ^0.8.0
+      esbuild: ^0.27.0 || ^0.28.0
+      jiti: '>=1.21.0'
+      less: ^4.0.0
+      sass: ^1.70.0
+      sass-embedded: ^1.70.0
+      stylus: '>=0.54.8'
+      sugarss: ^5.0.0
+      terser: ^5.16.0
+      tsx: ^4.8.1
+      yaml: ^2.4.2
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+      '@vitejs/devtools':
+        optional: true
+      esbuild:
+        optional: true
+      jiti:
+        optional: true
+      less:
+        optional: true
+      sass:
+        optional: true
+      sass-embedded:
+        optional: true
+      stylus:
+        optional: true
+      sugarss:
+        optional: true
+      terser:
+        optional: true
+      tsx:
+        optional: true
+      yaml:
         optional: true
 
   vite@8.4.1:
@@ -3133,6 +3176,13 @@ snapshots:
       '@tailwindcss/oxide-win32-arm64-msvc': 4.3.4
       '@tailwindcss/oxide-win32-x64-msvc': 4.3.4
 
+  '@tailwindcss/vite@4.3.4(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))':
+    dependencies:
+      '@tailwindcss/node': 4.3.4
+      '@tailwindcss/oxide': 4.3.4
+      tailwindcss: 4.3.4
+      vite: 8.4.0(@types/node@24.19.4)(jiti@2.7.0)
+
   '@tailwindcss/vite@4.3.4(vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0))':
     dependencies:
       '@tailwindcss/node': 4.3.4
@@ -3298,6 +3348,11 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.74.0
       eslint-visitor-keys: 5.0.1
+
+  '@vitejs/plugin-react@6.3.0(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))':
+    dependencies:
+      '@rolldown/pluginutils': 1.1.1
+      vite: 8.4.0(@types/node@24.19.4)(jiti@2.7.0)
 
   '@vitejs/plugin-react@6.3.0(vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0))':
     dependencies:
@@ -3739,7 +3794,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.66.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.85.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -4008,6 +4063,19 @@ snapshots:
       tslib: 2.9.1
     optionalDependencies:
       '@types/react': 19.3.3
+
+  vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0):
+    dependencies:
+      lightningcss: 1.33.0
+      picomatch: 4.0.7
+      postcss: 8.5.34
+      rolldown: 1.3.4
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 24.19.4
+      fsevents: 2.3.3
+      jiti: 2.7.0
+      napi-windows-process-start-time: 0.1.0
 
   vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0):
     dependencies:
