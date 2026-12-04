@@ -1,0 +1,50 @@
+/* Design tokens: colour, accent, type, space, radius, elevation and motion custom properties. */
+:root {
+  color-scheme: dark;
+  --bg: #080c12;
+  --surface: #101721;
+  --surface-2: #17202c;
+  --text: #f1f5fb;
+  --muted: #a0aec0;
+  --subtle: #78879c;
+  --line: #253142;
+  --accent: #8ab4ff;
+  --charts: #8ab4ff;
+  --storage: #5addb5;
+  --nano: #bd9aff;
+  --terminal: #ffb977;
+  --on-accent: #0b1522;
+  --header: rgb(8 12 18 / 0.88);
+  --radius: 18px;
+  --shadow: 0 25px 70px rgb(0 0 0 / 0.18);
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f9fc;
+  --surface: #fff;
+  --surface-2: #edf2f8;
+  --text: #111c2c;
+  --muted: #53627a;
+  --subtle: #68768a;
+  --line: #d3ddea;
+  --accent: #205acf;
+  --charts: #205acf;
+  --storage: #08765c;
+  --nano: #7443c6;
+  --terminal: #a34d0b;
+  --on-accent: #fff;
+  --header: rgb(247 249 252 / 0.9);
+  --shadow: 0 20px 65px rgb(29 50 83 / 0.08);
+}
+[data-product='charts'] {
+  --accent: var(--charts);
+}
+[data-product='storage'] {
+  --accent: var(--storage);
+}
+[data-product='nano'] {
+  --accent: var(--nano);
+}
+[data-product='terminal'] {
+  --accent: var(--terminal);
+}

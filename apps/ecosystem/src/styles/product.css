@@ -1,0 +1,353 @@
+/* Product pages: hero, demo frame, features, workflow, technical details, get started, next products. */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 42px;
+}
+.feature-grid h3 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+.feature-grid p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.product-hero {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.product-hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 100% 10%,
+    color-mix(in srgb, var(--accent) 7%, transparent),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+.back-link {
+  display: inline-block;
+  min-height: 44px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 25px;
+}
+.back-link:hover {
+  color: var(--accent);
+}
+.product-hero-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 64px;
+  padding: 30px 0 70px;
+  align-items: center;
+  position: relative;
+}
+.product-heading {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+.release-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.release-line .mono {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.product-hero h1 {
+  margin-top: 24px;
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  max-width: 620px;
+}
+.availability {
+  font-family: 'Geist Mono Variable', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 22px;
+}
+.product-demo-frame {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+.demo-frame-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.demo-frame-label > .tiny-square {
+  margin-right: 3px;
+  width: 5px;
+  height: 5px;
+}
+.demo-frame-label > span:last-child {
+  margin-left: auto;
+  font-size: 0.7rem;
+}
+.product-section-links {
+  display: flex;
+  gap: 32px;
+  overflow: auto;
+  position: relative;
+}
+.product-section-links a {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 16px 0 20px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.product-section-links a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.feature-number {
+  display: block;
+  color: var(--accent);
+  font-family: 'Geist Mono Variable', monospace;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-bottom: 32px;
+}
+.workflow-section {
+  background: var(--surface);
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+}
+.workflow-grid article {
+  position: relative;
+}
+.step-number {
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--accent);
+  font-family: 'Geist Mono Variable', monospace;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-bottom: 24px;
+  background: var(--bg);
+}
+.workflow-grid h3 {
+  margin-bottom: 14px;
+}
+.workflow-grid p {
+  font-size: 0.95rem;
+}
+.technical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 64px;
+}
+.technical-grid dl {
+  margin: 0;
+}
+.technical-grid dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  font-size: 0.9rem;
+}
+.technical-grid dt {
+  color: var(--muted);
+}
+.technical-grid dd {
+  margin: 0;
+}
+.start-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 64px;
+  align-items: start;
+}
+.start-grid .button {
+  margin-top: 25px;
+}
+.product-next {
+  padding: 65px 0;
+}
+.product-next h2 {
+  font-size: 1.5rem;
+}
+@media (min-width: 1000px) and (max-width: 1250px) {
+  .product-hero-grid {
+    gap: 35px;
+  }
+}
+@media (max-width: 999px) {
+  .feature-grid {
+    gap: 28px;
+  }
+  .product-hero-grid {
+    gap: 30px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .product-hero h1 {
+    font-size: 2.7rem;
+  }
+  .product-hero .hero-lead {
+    font-size: 1rem;
+  }
+  .product-hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+  }
+  .product-hero .hero-actions .button {
+    font-size: 0.8rem;
+  }
+  .product-demo-frame .demo-frame-label {
+    padding: 10px 13px;
+  }
+  .demo-frame-label > span:last-child {
+    display: none;
+  }
+  .technical-grid,
+  .start-grid {
+    gap: 35px;
+  }
+  /* .product-label sets 0.95rem at this width in layout.css; restated so this file wins in order. */
+  .product-heading {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 700px) {
+  .feature-grid,
+  .workflow-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .back-link {
+    margin-top: 17px;
+    font-size: 0.75rem;
+  }
+  .product-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 20px 0 35px;
+  }
+  .product-heading {
+    font-size: 1rem;
+  }
+  .release-line {
+    margin-top: 20px;
+  }
+  .product-hero h1 {
+    font-size: clamp(2.4rem, 9vw, 3.7rem);
+    margin-top: 20px;
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+  }
+  .product-hero .hero-actions {
+    flex-direction: row;
+    max-width: none;
+    gap: 10px;
+  }
+  .product-hero .hero-actions .button {
+    flex: 1;
+    font-size: 0.75rem;
+    padding: 12px 8px;
+  }
+  .availability {
+    font-size: 0.7rem;
+    margin-top: 16px;
+  }
+  .product-hero .hero-lead {
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+  .product-section-links {
+    gap: 24px;
+    margin-right: -20px;
+  }
+  .product-section-links a {
+    font-size: 0.8rem;
+    padding-bottom: 16px;
+  }
+  .product-demo-frame {
+    border-radius: 12px;
+  }
+  .demo-frame-label > span:last-child {
+    display: block;
+  }
+  .feature-number {
+    margin-bottom: 20px;
+  }
+  .feature-grid h3 {
+    font-size: 1.3rem;
+  }
+  .feature-grid p {
+    font-size: 0.95rem;
+  }
+  .workflow-grid article {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 0 15px;
+  }
+  .step-number {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+    margin: 0;
+    grid-row: 1 / 3;
+  }
+  .workflow-grid h3 {
+    font-size: 1.2rem;
+    margin: 3px 0 12px;
+  }
+  .workflow-grid p {
+    grid-column: 2;
+    font-size: 0.9rem;
+  }
+  .technical-grid,
+  .start-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .technical-grid dl > div {
+    font-size: 0.85rem;
+    grid-template-columns: 1fr 1.5fr;
+  }
+  .technical-grid dd {
+    overflow-wrap: anywhere;
+  }
+  .start-grid .lead {
+    font-size: 0.95rem;
+  }
+  .product-next {
+    padding: 40px 0;
+  }
+  .product-next .closing-products {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 370px) {
+  .product-hero .hero-actions {
+    flex-direction: column;
+  }
+  .product-demo-frame .demo-frame-label > span:last-child {
+    display: none;
+  }
+}

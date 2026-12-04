@@ -1,0 +1,765 @@
+/* Interactive demos (Charts, Storage, Nano, Terminal) and the mini graphics. */
+.mini-graphic {
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  position: relative;
+  margin: 20px 0;
+  padding: 12px 10px;
+  overflow: hidden;
+}
+.mini-graphic svg {
+  width: 100%;
+  height: 100%;
+}
+.mini-blocks {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  width: 100%;
+  transform: perspective(500px) rotateX(20deg) rotateZ(-5deg);
+}
+.mini-blocks i {
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 4px;
+  transition: transform 0.3s;
+}
+.mini-nodes {
+  width: 85%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.mini-nodes:before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  background: var(--accent);
+  left: 0;
+  right: 0;
+  opacity: 0.35;
+}
+.mini-nodes > span {
+  width: 48px;
+  height: 48px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  transform: translateY(calc((var(--i) - 2) * -7px));
+  border-radius: 12px;
+}
+.mini-nodes > span:nth-child(3) {
+  width: 72px;
+  height: 72px;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.mini-nodes svg {
+  width: auto;
+  height: auto;
+}
+.mini-terminal {
+  justify-content: flex-start;
+  padding-left: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.mini-terminal pre {
+  margin: 0;
+  font-family: 'Geist Mono Variable', monospace;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.mini-terminal pre > span {
+  color: var(--accent);
+}
+.chart-demo {
+  padding: 20px;
+}
+.demo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.demo-toolbar > .mono {
+  font-size: 0.65rem;
+}
+.segments {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  gap: 2px;
+}
+.segments button {
+  padding: 6px 10px;
+  min-height: 34px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.segments button[aria-pressed='true'] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.metric > .subtle {
+  font-size: 0.8rem;
+  width: 100%;
+}
+.metric > strong {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+.chart-canvas {
+  height: 260px;
+  margin: 15px -8px 5px;
+  position: relative;
+  min-width: 0;
+}
+.range-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.range-label output {
+  font-family: 'Geist Mono Variable', monospace;
+  color: var(--text);
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 25px;
+  cursor: pointer;
+}
+.chart-demo > .fine {
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+}
+.demo-actions details {
+  font-size: 0.8rem;
+  padding: 7px 0;
+  max-width: 100%;
+}
+.demo-actions summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 15px;
+  font-size: 0.8rem;
+}
+td,
+th {
+  padding: 7px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+thead th {
+  font-weight: 600;
+}
+.chart-demo .code-block {
+  margin-top: 15px;
+}
+.storage-demo {
+  padding: 24px;
+}
+.object-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.demo-icon {
+  width: 42px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--bg);
+}
+.object-head > div {
+  min-width: 0;
+  flex: 1;
+}
+.object-head .fine {
+  font-size: 0.7rem;
+}
+.file-name {
+  display: block;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+.object-head > .mono {
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+.file-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 7px;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 3%, var(--bg));
+  cursor: pointer;
+  overflow: hidden;
+}
+.file-picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.file-picker:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.object-blocks {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+  margin: 25px 0;
+}
+.object-blocks > span {
+  aspect-ratio: 1.25;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+  color: var(--accent);
+}
+.object-blocks > span.active {
+  background: color-mix(in srgb, var(--accent) 17%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  transform: translateY(-2px);
+}
+.write-path {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0;
+  margin: 24px 0;
+}
+.write-path li {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  min-width: 0;
+}
+.write-path li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: 'Geist Mono Variable', monospace;
+  font-size: 0.75rem;
+  background: var(--surface);
+  z-index: 1;
+}
+.write-path li:after {
+  content: '';
+  position: absolute;
+  left: 60%;
+  right: -40%;
+  top: 15px;
+  height: 1px;
+  background: var(--line);
+}
+.write-path li:last-child:after {
+  display: none;
+}
+.write-path small {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.write-path li.active > span {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.demo-control {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.demo-control .button {
+  font-size: 0.8rem;
+  flex: 1;
+}
+.demo-status {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  padding: 8px 0;
+}
+.storage-demo > .fine {
+  font-size: 0.75rem;
+}
+.nano-demo {
+  padding: 22px;
+}
+.query-options {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.query-options button {
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 38px;
+  text-align: left;
+  color: var(--muted);
+}
+.query-options button.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  color: var(--text);
+}
+.nano-pipeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nano-pipeline li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  position: relative;
+}
+.pipeline-node {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  position: relative;
+  z-index: 1;
+}
+.nano-pipeline li:not(:last-child):after {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: 15px;
+  height: 24px;
+  width: 1px;
+  background: var(--line);
+}
+.nano-pipeline li.current {
+  color: var(--accent);
+}
+.nano-pipeline li.current .pipeline-node {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.nano-pipeline li.passed .pipeline-node {
+  color: var(--accent);
+}
+.pipeline-state {
+  margin-left: auto;
+  font-size: 0.7rem;
+}
+.result-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin: 15px 0;
+  min-height: 85px;
+}
+.result-box .fine {
+  font-size: 0.7rem;
+  display: block;
+}
+.result-box strong {
+  font-weight: 500;
+  display: block;
+  margin-top: 5px;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+.nano-demo > .button {
+  width: 100%;
+  font-size: 0.8rem;
+}
+.nano-demo > .fine {
+  font-size: 0.75rem;
+  margin-top: 14px;
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.terminal-bar .mono {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.terminal-bar .sample-label {
+  margin-left: auto;
+}
+.window-dots {
+  display: flex;
+  gap: 5px;
+}
+.window-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.terminal-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 10px;
+  overflow-x: auto;
+}
+.terminal-tabs button {
+  font-size: 0.7rem;
+  white-space: nowrap;
+  padding: 8px;
+  min-height: 36px;
+  color: var(--muted);
+  border-radius: 4px;
+}
+.terminal-tabs button[aria-pressed='true'] {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.terminal-screen {
+  padding: 24px 24px 28px;
+  min-height: 305px;
+  background: var(--bg);
+  font-family: 'Geist Mono Variable', monospace;
+  font-size: 0.85rem;
+  line-height: 1.9;
+  overflow: auto;
+}
+.terminal-host {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  margin-bottom: 18px;
+}
+.terminal-command {
+  color: var(--text);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  margin-bottom: 18px;
+}
+.terminal-command > span {
+  color: var(--accent);
+}
+.terminal-output {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  min-height: 110px;
+}
+.terminal-output.ready {
+  opacity: 1;
+  transform: none;
+}
+.terminal-output p {
+  font-size: 0.75rem;
+  line-height: 1.9;
+}
+.terminal-output .terminal-ok {
+  color: var(--accent);
+}
+.terminal-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.terminal-metrics > div {
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.terminal-metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+.terminal-metrics strong {
+  font-weight: 400;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.cursor-block {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: var(--accent);
+  vertical-align: middle;
+  margin-top: 12px;
+  animation: cursor-blink 1s step-end 5;
+}
+.terminal-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+  padding: 10px 15px;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+.terminal-status > .mono {
+  margin-left: auto;
+  font-size: 0.6rem;
+}
+.terminal-note {
+  padding: 15px 20px;
+  font-size: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.transfer-track {
+  height: 7px;
+  background: var(--surface-2);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.transfer-track i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  animation: transfer 0.8s ease-out both;
+}
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes transfer {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@media (max-width: 999px) {
+  .chart-demo,
+  .storage-demo,
+  .nano-demo {
+    padding: 16px;
+  }
+  .demo-toolbar > .mono {
+    display: none;
+  }
+  .chart-canvas {
+    height: 260px;
+  }
+  .segments {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .segments button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+  .terminal-screen {
+    padding: 20px 16px;
+    min-height: 340px;
+  }
+  .terminal-tabs button {
+    padding: 6px;
+  }
+  .terminal-metrics {
+    grid-template-columns: 1fr;
+  }
+  .terminal-metrics > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+  }
+  .file-name {
+    max-width: 145px;
+  }
+  .object-head > .mono {
+    font-size: 0.65rem;
+  }
+  .object-blocks {
+    gap: 4px;
+  }
+  .write-path small {
+    font-size: 0.65rem;
+  }
+  .demo-control .button {
+    font-size: 0.7rem;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .mini-graphic {
+    height: 115px;
+    margin: 17px 0;
+  }
+  .mini-blocks {
+    gap: 5px;
+  }
+  .mini-terminal pre {
+    font-size: 0.7rem;
+  }
+  .chart-demo,
+  .storage-demo,
+  .nano-demo {
+    padding: 18px;
+  }
+  .demo-toolbar > .mono {
+    display: block;
+    font-size: 0.6rem;
+  }
+  .segments {
+    width: auto;
+  }
+  .segments button {
+    padding-inline: 8px;
+  }
+  .chart-canvas {
+    margin-left: -9px;
+    margin-right: -9px;
+  }
+  .metric > strong {
+    font-size: 2.15rem;
+  }
+  .file-name {
+    max-width: 190px;
+  }
+  .object-head > .mono {
+    font-size: 0.65rem;
+  }
+  .object-blocks {
+    gap: 5px;
+  }
+  .write-path small {
+    font-size: 0.7rem;
+  }
+  .demo-control .button {
+    font-size: 0.75rem;
+  }
+  .query-options button {
+    font-size: 0.7rem;
+  }
+  .terminal-screen {
+    min-height: 300px;
+    padding: 22px 18px;
+  }
+  .terminal-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .terminal-metrics > div {
+    display: block;
+    padding: 9px 6px;
+  }
+  .terminal-metrics strong {
+    font-size: 0.65rem;
+  }
+  .terminal-tabs button {
+    font-size: 0.65rem;
+    padding: 7px 6px;
+  }
+  .terminal-status {
+    font-size: 0.6rem;
+  }
+  .terminal-note {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 370px) {
+  .object-head > .mono {
+    display: none;
+  }
+  .terminal-status > .mono {
+    display: none;
+  }
+  .demo-toolbar > .mono {
+    display: none;
+  }
+  .terminal-tabs {
+    gap: 0;
+  }
+  .terminal-tabs button {
+    font-size: 0.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-output {
+    opacity: 1;
+    transform: none;
+  }
+}

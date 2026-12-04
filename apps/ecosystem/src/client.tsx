@@ -1,7 +1,7 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
 import { browserLocale, href, langTag, parseRoute } from './routing';
-import './styles.css';
+import './styles/index.css';
 const route = parseRoute(location.pathname);
 const hasLocale = /^\/(ru|kz|en)(\/|$)/.test(location.pathname);
 if (!hasLocale && route.valid) {

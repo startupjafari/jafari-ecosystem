@@ -1,0 +1,346 @@
+/* Editorial pages: page hero, About, Engineering, Docs, Privacy and Terms. */
+.page-hero {
+  padding: 85px 0;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+.page-hero > .container {
+  position: relative;
+}
+.page-hero h1 {
+  max-width: 850px;
+  margin-top: 22px;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+.page-hero .hero-lead {
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+.page-hero-mark {
+  position: absolute;
+  right: 0;
+  top: -5px;
+  transform: rotate(-10deg);
+  color: var(--accent);
+  opacity: 0.045;
+  pointer-events: none;
+}
+.author-grid {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 80px;
+  align-items: center;
+}
+.author-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 35px;
+}
+.author-monogram {
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  margin-bottom: 30px;
+  color: var(--accent);
+}
+.author-card .text-link {
+  margin-top: 10px;
+}
+.author-grid > div:last-child > h3 {
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+.product-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.product-facts a {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 25px;
+  transition: border-color 0.2s;
+}
+.product-facts a:hover {
+  border-color: var(--accent);
+}
+.product-facts h3 {
+  margin-top: 20px;
+}
+.product-facts p {
+  margin-top: 15px;
+  font-size: 0.8rem;
+}
+.product-facts span {
+  display: block;
+  margin-top: 12px;
+  font-family: 'Geist Mono Variable', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+.engineering-principles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 60px;
+}
+.engineering-principles article {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.engineering-principles .mono {
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+.engineering-principles h3 {
+  margin: 20px 0 15px;
+}
+.evidence-section {
+  background: var(--surface);
+}
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+.evidence-grid article > strong {
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+}
+.evidence-grid h3 {
+  font-size: 1.1rem;
+  margin: 20px 0 15px;
+}
+.evidence-grid p {
+  font-size: 0.875rem;
+}
+.evidence-grid .text-link {
+  margin-top: 15px;
+  font-size: 0.8rem;
+}
+.docs-language-note {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+}
+.docs-language-note svg {
+  color: var(--accent);
+  margin-top: 3px;
+}
+.docs-products {
+  display: grid;
+  gap: 30px;
+}
+.docs-product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  padding: 35px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.docs-product h3 {
+  font-size: 1.25rem;
+}
+.docs-product > div > p {
+  font-size: 0.9rem;
+  margin-top: 20px;
+}
+.docs-product .stage-pill {
+  margin-top: 15px;
+}
+.docs-product .text-link {
+  display: flex;
+  margin-top: 15px;
+  width: max-content;
+}
+.docs-product nav {
+  display: flex;
+  flex-direction: column;
+}
+.docs-product nav > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.docs-product nav > a:hover {
+  color: var(--accent);
+}
+.docs-product nav small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 3px;
+}
+.legal-content {
+  max-width: 850px;
+  padding-top: 45px;
+  padding-bottom: 85px;
+}
+.legal-content > section {
+  margin-top: 36px;
+}
+.legal-content h2 {
+  font-size: 1.35rem;
+  margin-bottom: 15px;
+  letter-spacing: -0.02em;
+}
+.legal-content p {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.legal-content > .text-link {
+  margin-top: 40px;
+}
+@media (max-width: 999px) {
+  .product-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .docs-product {
+    gap: 35px;
+    padding: 28px;
+  }
+  .author-grid {
+    gap: 40px;
+  }
+  .page-hero {
+    padding: 65px 0;
+  }
+  .page-hero h1 {
+    max-width: 750px;
+  }
+}
+@media (max-width: 700px) {
+  .page-hero {
+    padding: 50px 0;
+  }
+  .page-hero h1 {
+    font-size: 2.7rem;
+    margin-top: 20px;
+  }
+  .page-hero-mark {
+    right: -40px;
+    top: 0;
+    opacity: 0.025;
+  }
+  .page-hero .hero-lead {
+    font-size: 1rem;
+  }
+  .author-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .author-card {
+    padding: 25px;
+  }
+  .author-monogram {
+    width: 70px;
+    height: 70px;
+    font-size: 1.6rem;
+    margin-bottom: 22px;
+  }
+  .author-grid .lead {
+    font-size: 1rem;
+  }
+  .author-grid h3 {
+    font-size: 1.35rem;
+  }
+  .author-grid p {
+    font-size: 0.95rem;
+  }
+  .product-facts {
+    gap: 12px;
+  }
+  .product-facts a {
+    padding: 20px 15px;
+  }
+  .product-facts h3 {
+    font-size: 1.2rem;
+  }
+  .product-facts p {
+    font-size: 0.7rem;
+  }
+  .product-facts span {
+    font-size: 0.6rem;
+  }
+  .engineering-principles {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .engineering-principles article {
+    padding: 25px 0;
+  }
+  .engineering-principles h3 {
+    font-size: 1.3rem;
+    margin-top: 15px;
+  }
+  .engineering-principles p {
+    font-size: 0.95rem;
+  }
+  .evidence-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .evidence-grid article {
+    border-top: 1px solid var(--line);
+    padding-top: 25px;
+  }
+  .evidence-grid article > strong {
+    font-size: 2.5rem;
+  }
+  .evidence-grid h3 {
+    margin-top: 15px;
+  }
+  .docs-language-note {
+    font-size: 0.85rem;
+    padding: 16px;
+    gap: 12px;
+  }
+  .docs-products {
+    gap: 20px;
+  }
+  .docs-product {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 23px;
+  }
+  .docs-product h3 {
+    font-size: 1.2rem;
+  }
+  .docs-product nav > a {
+    font-size: 0.9rem;
+    min-height: 60px;
+  }
+  .legal-content {
+    padding-top: 30px;
+    padding-bottom: 55px;
+  }
+  .legal-content > section {
+    margin-top: 30px;
+  }
+  .legal-content p {
+    font-size: 0.95rem;
+  }
+}
