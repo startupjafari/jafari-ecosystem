@@ -237,7 +237,6 @@ export function Header({ locale, page, t }: { locale: Locale; page: string; t: C
             </button>
             <a
               className="header-cta button"
-              data-magnetic
               data-product={product}
               href={product ? '#get-started' : href(locale) + '#products'}
             >

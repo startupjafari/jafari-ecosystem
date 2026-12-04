@@ -226,8 +226,9 @@ site-header`) stays put.
 - **Header** (`src/layout/Header.tsx`): a floating glass island (max 1180 px, 54 px, 10 px from
   the top) over a transparent sticky strip of `--header-h` (74 px). The strip has a negative
   bottom margin, so the first section of every page runs under it: first sections add
-  `var(--header-h)` to their top padding. After 8 px of scroll the island tightens (1080 px,
-  48 px, denser glass, four-colour hairline). The island carries `view-transition-name:
+  `var(--header-h)` to their top padding. After 8 px of scroll the island keeps its size and only gets denser glass, a
+  deeper shadow and the four-colour hairline. Nothing in the header moves under the pointer
+  (no magnetic pull, lift, scale or arrow nudge): hover changes colour and light only. The island carries `view-transition-name:
 site-header` (not the strip: a transition name makes an element a backdrop root and kills the
   blur). Inside: brand (and `| ◼ Product` on product pages), plain nav links with a sliding hover
   pill, "Products" opens a mega menu (four product cards with accent, stage, category and
