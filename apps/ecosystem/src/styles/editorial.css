@@ -774,10 +774,10 @@
 }
 .legal-toc-title {
   margin-bottom: var(--space-4);
-  color: var(--subtle);
-  font-size: var(--text-micro);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 .legal-toc ol {
   border-left: 1px solid var(--line);

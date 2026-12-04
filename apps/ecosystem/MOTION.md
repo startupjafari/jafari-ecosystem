@@ -221,6 +221,18 @@ site-header`) stays put.
 `.grid-texture` (masked construction grid for hero/diagram areas, never behind body text),
 `.ecosystem-hairline` (four-colour 1 px line), `.beam`, `.pulse`, `.scroll-progress`.
 
+### 4.8b Labels: eyebrow, number badge, quiet label
+
+One label system for every page (in `base.css`); do not restyle it per area:
+
+- `.eyebrow`: a glass pill above a heading. Sentence case (write copy in sentence case, never
+  ALL CAPS), sans 13 px, a glowing accent dot, a hairline border running from the accent into the
+  line colour, a light sheen that crosses once as it scrolls into view. No `■`, no mono, no
+  letter-spacing.
+- `.num-badge`: numbers of cards, steps and principles (`01`, `02`…), a mono numeral in a small
+  chip tinted with the nearest `--accent`.
+- `.label`: quiet group titles and captions (sentence case, sans, muted).
+
 ### 4.9 The shell (what areas get for free)
 
 - **Header** (`src/layout/Header.tsx`): a floating glass island (max 1180 px, 54 px, 10 px from

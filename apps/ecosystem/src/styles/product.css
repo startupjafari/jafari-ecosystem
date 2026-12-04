@@ -437,18 +437,7 @@
   grid-row: 1 / span 2;
 }
 .product-page .bento-index {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--accent-text);
-  font-size: var(--text-caption);
-}
-.product-page .bento-index::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: currentColor;
+  align-self: flex-start;
 }
 .product-page .bento-card h3 {
   margin-top: auto;
@@ -481,11 +470,10 @@
   stroke: var(--accent);
 }
 .product-page .bento-facts-title {
-  color: var(--accent-text);
-  font-size: var(--text-caption);
-  font-weight: 500;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 .product-page .bento-facts ul {
   display: grid;
@@ -580,10 +568,7 @@
   background: var(--accent);
 }
 .step-kicker {
-  color: var(--accent-text);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  display: flex;
 }
 .step-body h3 {
   margin-top: var(--space-2);
@@ -667,10 +652,10 @@
   gap: var(--space-3);
 }
 .references-title {
-  color: var(--muted);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 .references a {
   display: grid;
@@ -827,9 +812,8 @@
   border-radius: var(--radius-full);
   background: var(--accent-soft);
   color: var(--accent-text);
-  font-size: var(--text-micro);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  font-size: var(--text-caption);
+  font-weight: 500;
   white-space: nowrap;
 }
 .continue-name {

@@ -136,7 +136,7 @@ export function ProductPage({
                 data-reveal
                 style={{ '--reveal-delay': `calc(${i} * var(--stagger) * 2)` } as Style}
               >
-                <span className="bento-index mono">{String(i + 1).padStart(2, '0')}</span>
+                <span className="bento-index num-badge">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{title}</h3>
                 <p>{body}</p>
                 {i === 0 && (
@@ -163,7 +163,7 @@ export function ProductPage({
               data-reveal
               style={{ '--reveal-delay': 'calc(var(--stagger) * 6)' } as Style}
             >
-              <h3 className="bento-facts-title mono">{c.glance}</h3>
+              <h3 className="bento-facts-title">{c.glance}</h3>
               <ul>
                 {factValues[id].map((value, i) => (
                   <Fact key={i} value={value} label={c.facts[id][i]!} />
@@ -249,7 +249,7 @@ export function ProductPage({
               data-reveal
               style={{ '--reveal-delay': 'calc(var(--stagger) * 2)' } as Style}
             >
-              <p className="references-title mono">{c.references}</p>
+              <p className="references-title">{c.references}</p>
               <a href={m.repo} {...external} data-spotlight>
                 <GitBranch size={18} aria-hidden="true" />
                 <span>
@@ -494,8 +494,9 @@ function Steps({ steps, label }: { steps: [string, string][]; label: string }) {
         <li key={title} data-reveal style={{ '--reveal-delay': 'var(--stagger)' } as Style}>
           <span className="step-node" aria-hidden="true" />
           <div className="step-body">
-            <p className="step-kicker mono">
-              {label} {String(i + 1).padStart(2, '0')}
+            <p className="step-kicker">
+              <span className="sr-only">{label} </span>
+              <span className="num-badge">{String(i + 1).padStart(2, '0')}</span>
             </p>
             <h3>{title}</h3>
             <p>{body}</p>
@@ -596,9 +597,7 @@ function Continue({
               <span className="continue-top">
                 <Mark product={x} size={role === 'next' ? 44 : 32} className="continue-mark" />
                 {role !== 'other' && (
-                  <span className="continue-role mono">
-                    {role === 'next' ? c.next : c.previous}
-                  </span>
+                  <span className="continue-role">{role === 'next' ? c.next : c.previous}</span>
                 )}
               </span>
               <span className="continue-name">JAFARI {name(x)}</span>

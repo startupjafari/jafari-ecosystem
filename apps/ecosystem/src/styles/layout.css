@@ -582,15 +582,13 @@ svg[data-product] {
   white-space: nowrap;
 }
 .mega-meta {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-caption);
   color: var(--subtle);
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .mega-version {
-  text-transform: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   white-space: nowrap;
 }
 .mega-foot {
@@ -623,10 +621,8 @@ svg[data-product] {
 }
 .prefs-label {
   padding: 8px 10px 6px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--text-caption);
+  font-weight: 600;
   color: var(--subtle);
 }
 .prefs-langs {
@@ -1021,17 +1017,7 @@ html:has(.mobile-dialog[open]) {
   margin-bottom: clamp(32px, 4vw, 56px);
 }
 .section-heading > .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.section-heading > .eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: currentColor;
+  margin-bottom: 18px;
 }
 .section-heading > h2 {
   max-width: 16.3em; /* ≈ 24 Geist characters */
@@ -1275,12 +1261,10 @@ html:has(.mobile-dialog[open]) {
 }
 .footer-title {
   margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  font-weight: 500;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--subtle);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--text);
 }
 .footer-col {
   display: flex;

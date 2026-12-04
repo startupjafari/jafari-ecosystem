@@ -57,9 +57,6 @@
   align-items: center;
   max-width: 36rem;
 }
-.hero-eyebrow .tiny-square {
-  flex-shrink: 0;
-}
 .home-hero h1 {
   margin-top: var(--space-6);
   font-size: clamp(2.75rem, 1.2rem + 4.1vw, 5.25rem);
@@ -384,9 +381,10 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--subtle);
-  font-size: var(--text-micro);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0;
   line-height: 1.4;
 }
 .eco-caption {
@@ -397,8 +395,9 @@
 .eco-caption-dot {
   width: 6px;
   height: 6px;
-  border-radius: 1px;
+  border-radius: 50%;
   background: var(--eco-accent);
+  box-shadow: 0 0 8px var(--eco-accent);
 }
 .eco-hint {
   justify-content: center;
@@ -702,7 +701,6 @@
   min-width: 0;
 }
 .home-bento .bento-copy > .eyebrow {
-  font-size: var(--text-micro);
   margin-bottom: var(--space-3);
 }
 .home-bento .bento-copy h3 {
@@ -779,8 +777,7 @@
   height: 20px;
 }
 .principle-index {
-  color: var(--subtle);
-  font-size: var(--text-small);
+  font-size: 0.75rem;
 }
 .principle-list h3 {
   margin-bottom: var(--space-3);
@@ -911,20 +908,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 6vw, 96px);
   align-items: end;
-}
-.about-eyebrow,
-.closing-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.about-eyebrow::before,
-.closing-eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: currentColor;
 }
 .about-band h2 {
   margin-top: var(--space-4);

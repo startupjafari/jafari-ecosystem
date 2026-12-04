@@ -117,13 +117,7 @@ export function PageHero({
       {art ?? <HeroArt />}
       <div className="container page-hero-inner">
         <div className="page-hero-copy" data-vt="hero">
-          <p className="eyebrow page-hero-eyebrow">
-            <span className="page-hero-motif" aria-hidden="true">
-              <i />
-              <b />
-            </span>
-            {eyebrow}
-          </p>
+          <p className="eyebrow page-hero-eyebrow">{eyebrow}</p>
           <SplitText as="h1" text={title} />
           <p className="hero-lead page-hero-lead">{lead}</p>
           {metaLine && <p className="page-hero-meta mono">{metaLine}</p>}

@@ -191,7 +191,7 @@ export function EcosystemVisual({ locale, t }: { locale: Locale; t: Copy }) {
             <path className="eco-hub-module" d={jafari.module} />
           </svg>
         </div>
-        <p className="eco-caption mono" aria-hidden="true">
+        <p className="eco-caption" aria-hidden="true">
           <span className="eco-caption-dot" />
           {h.mapCaption}
         </p>
@@ -221,7 +221,7 @@ export function EcosystemVisual({ locale, t }: { locale: Locale; t: Copy }) {
           ))}
         </div>
       </div>
-      <p className="eco-hint mono" aria-hidden="true">
+      <p className="eco-hint" aria-hidden="true">
         <span className="eco-hint-mark" />
         {t.home.select}
       </p>
@@ -337,10 +337,7 @@ export function Home({ locale, t }: { locale: Locale; t: Copy }) {
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-heading" data-vt="hero">
-              <p className="eyebrow hero-eyebrow">
-                <span className="tiny-square" />
-                {t.home.eyebrow}
-              </p>
+              <p className="eyebrow hero-eyebrow">{t.home.eyebrow}</p>
               <SplitText
                 as="h1"
                 lines={t.home.headline}
@@ -397,7 +394,7 @@ export function Home({ locale, t }: { locale: Locale; t: Copy }) {
                 <span className="principle-icon" aria-hidden="true">
                   {i === 0 ? <ShieldCheck /> : i === 1 ? <Code2 /> : <Layers />}
                 </span>
-                <span className="principle-index mono" aria-hidden="true">
+                <span className="principle-index num-badge" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
               </span>
