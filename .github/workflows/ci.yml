@@ -37,9 +37,13 @@ jobs:
       - run: pnpm test
       - name: Build (production links)
         run: pnpm build
+      - name: Validate localized pages and links
+        run: node scripts/check-ecosystem.mjs
+      - name: Build retained standalone sites
+        run: pnpm build:legacy
       - name: Production build has no localhost links
         run: |
-          if grep -rl --include='*.html' 'localhost:530' apps/{main,charts,storage,nano,terminal}/dist; then
+          if grep -rl --include='*.html' 'localhost:530' dist apps/{main,charts,storage,nano,terminal}/dist; then
             echo "::error::cross-site links point at localhost — this output came from build:local"
             exit 1
           fi
@@ -56,6 +60,7 @@ jobs:
         with:
           name: sites-${{ github.sha }}
           path: |
+            dist
             apps/main/dist
             apps/charts/dist
             apps/storage/dist

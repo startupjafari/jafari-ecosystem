@@ -11,16 +11,16 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel --filter './apps/*' dev",
+    "dev": "node scripts/serve-ecosystem.mjs",
     "dev:main": "pnpm --filter @jafari/site-main dev",
     "dev:charts": "pnpm --filter @jafari/site-charts dev",
     "dev:storage": "pnpm --filter @jafari/site-storage dev",
     "dev:nano": "pnpm --filter @jafari/site-nano dev",
     "dev:terminal": "pnpm --filter @jafari/site-terminal dev",
     "dev:design": "pnpm --filter @jafari/design-system-docs dev",
-    "build": "pnpm -r --filter './apps/*' --filter '!@jafari/design-system-docs' run build",
-    "build:local": "JAFARI_LINKS=local pnpm build",
-    "preview": "node scripts/serve.mjs",
+    "build": "pnpm --filter @jafari/ecosystem build",
+    "build:local": "JAFARI_LINKS=local pnpm build:legacy",
+    "preview": "node scripts/serve-ecosystem.mjs",
     "typecheck": "tsc -p tsconfig.json && pnpm -r run typecheck",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
@@ -38,7 +38,13 @@
     "test:unit": "vitest run tests/unit",
     "test:smoke": "playwright test smoke.spec.ts --project=desktop",
     "test:a11y": "playwright test a11y.spec.ts",
-    "test:perf": "playwright test performance.spec.ts"
+    "test:perf": "playwright test performance.spec.ts",
+    "build:ecosystem": "pnpm --filter @jafari/ecosystem build",
+    "dev:ecosystem": "pnpm --filter @jafari/ecosystem dev",
+    "preview:ecosystem": "node scripts/serve-ecosystem.mjs",
+    "dev:legacy": "pnpm -r --parallel --filter './apps/*' --filter '!@jafari/ecosystem' dev",
+    "build:legacy": "pnpm -r --filter './apps/*' --filter '!@jafari/design-system-docs' --filter '!@jafari/ecosystem' run build",
+    "preview:legacy": "node scripts/serve.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

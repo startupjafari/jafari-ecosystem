@@ -148,10 +148,10 @@ function constructionSheet() {
   ];
   const labels = {
     jafari: ['Monogram', `stroke ${G.MONOGRAM_STROKE} · module ${G.MONOGRAM_STROKE}`],
-    charts: ['Charts', 'series + latest data point'],
-    storage: ['Storage', 'bucket + object'],
-    nano: ['Nano', 'hexagon cell + compute core'],
-    terminal: ['Terminal', 'prompt + block cursor'],
+    charts: ['Charts', 'J / data path'],
+    storage: ['Storage', 'J / container'],
+    nano: ['Nano', 'J / compute core'],
+    terminal: ['Terminal', 'J / command'],
   };
   ids.forEach((id, i) => {
     const x = pad + i * (cell + gap);
@@ -578,7 +578,11 @@ write(`${B}/construction.svg`, constructionSheet());
 write(`${B}/clear-space.svg`, clearSpaceSheet());
 
 // Raster assets
-const browser = await chromium.launch();
+const browser = await chromium.launch(
+  process.env.CHROMIUM_PATH
+    ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] }
+    : {},
+);
 async function shoot(html, width, height, path, selector) {
   const pg = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   await pg.setContent(html, { waitUntil: 'load' });

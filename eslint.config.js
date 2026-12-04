@@ -9,6 +9,7 @@ export default tseslint.config(
     ignores: [
       '**/dist/**',
       '**/dist-ssr/**',
+      'work/**',
       '**/coverage/**',
       '**/node_modules/**',
       'test-results/**',
