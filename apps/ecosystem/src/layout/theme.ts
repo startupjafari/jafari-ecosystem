@@ -1,8 +1,9 @@
-let themeOverride: string | undefined;
-export function setThemeOverride(value: string | undefined) {
+export type ThemePreference = 'system' | 'dark' | 'light';
+let themeOverride: ThemePreference | undefined;
+export function setThemeOverride(value: ThemePreference | undefined) {
   themeOverride = value;
 }
-export function readThemePreference() {
+export function readThemePreference(): ThemePreference {
   if (themeOverride) return themeOverride;
   try {
     const stored = localStorage.getItem('jafari-theme');
@@ -10,6 +11,9 @@ export function readThemePreference() {
   } catch {
     return 'system';
   }
+}
+export function resolveTheme(preference: ThemePreference, systemLight: boolean) {
+  return preference === 'system' ? (systemLight ? 'light' : 'dark') : preference;
 }
 export function subscribeThemePreference(listener: () => void) {
   const storageChanged = () => {
@@ -23,4 +27,4 @@ export function subscribeThemePreference(listener: () => void) {
     window.removeEventListener('jafari-theme-change', listener);
   };
 }
-export const serverThemePreference = () => 'system';
+export const serverThemePreference = (): ThemePreference => 'system';

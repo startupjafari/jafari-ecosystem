@@ -1,16 +1,30 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { locales, pages, render, seo, langTag, ORIGIN } from '../work/ecosystem-ssr/server.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
-const template = await readFile(resolve(dist, 'index.html'), 'utf8');
+const baseTemplate = await readFile(resolve(dist, 'index.html'), 'utf8');
+// Preload the Geist text faces each locale needs first (Latin everywhere, Cyrillic for RU/KZ),
+// so the web font replaces the metric-matched fallback as early as possible.
+const assets = await readdir(resolve(dist, 'assets'));
+const face = (subset) =>
+  assets.find((f) => new RegExp(`^geist-${subset}-wght-normal-.*\\.woff2$`).test(f));
+const preload = (file) =>
+  file
+    ? `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`
+    : '';
+const templateFor = (locale) =>
+  baseTemplate.replace(
+    '<!--seo-->',
+    preload(face('latin')) + (locale === 'en' ? '' : preload(face('cyrillic'))) + '<!--seo-->',
+  );
 const langHref = (l, p = '') => `/${l}/${p ? p + '/' : ''}`;
 for (const locale of locales) {
   for (const page of pages) {
     const path = resolve(dist, locale, page, 'index.html');
     await mkdir(dirname(path), { recursive: true });
-    const html = template
+    const html = templateFor(locale)
       .replace('lang="en"', `lang="${langTag[locale]}"`)
       .replace('<!--seo-->', seo(locale, page))
       .replace('<!--app-->', render(locale, page));
@@ -19,7 +33,7 @@ for (const locale of locales) {
   const path = resolve(dist, locale, '404.html');
   await writeFile(
     path,
-    template
+    templateFor(locale)
       .replace('lang="en"', `lang="${langTag[locale]}"`)
       .replace('<!--seo-->', seo(locale, '404', false))
       .replace('<!--app-->', render(locale, '404', false)),
@@ -37,7 +51,7 @@ for (const page of pages.filter(Boolean)) {
 }
 await writeFile(
   resolve(dist, '404.html'),
-  template
+  templateFor('en')
     .replace('<!--seo-->', seo('en', '404', false))
     .replace('<!--app-->', render('en', '404', false)),
 );

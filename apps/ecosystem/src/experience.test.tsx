@@ -4,19 +4,53 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { Demo } from './demos';
 import { copy } from './content';
+import { shell } from './copy/shell';
 import { locales } from './routing';
 afterEach(() => vi.useRealTimers());
 describe('ecosystem journeys', () => {
   it('persists explicit appearance changes and responds to preference changes', () => {
     const t = copy.ru;
     render(<App locale="ru" page="" />);
-    const picker = screen.getByLabelText(t.nav.theme);
-    fireEvent.change(picker, { target: { value: 'light' } });
+    const group = screen.getAllByRole('group', { name: t.nav.theme })[0]!;
+    const light = within(group).getByRole('radio', { name: t.nav.light });
+    fireEvent.click(light);
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(localStorage.getItem('jafari-theme')).toBe('light');
+    expect(light).toBeChecked();
     localStorage.removeItem('jafari-theme');
     act(() => window.dispatchEvent(new Event('storage')));
-    expect(picker).toHaveValue('system');
+    expect(within(group).getByRole('radio', { name: t.nav.system })).toBeChecked();
+  });
+
+  it('marks the current page and offers the same page in every language', () => {
+    const t = copy.kz;
+    render(<App locale="kz" page="products/nano" />);
+    const nav = screen.getAllByRole('navigation', { name: shell.kz.mainNav })[0]!;
+    expect(within(nav).getByRole('link', { name: t.nav.products })).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+    const languages = screen.getByRole('navigation', { name: t.nav.language });
+    expect(
+      within(languages)
+        .getAllByRole('link')
+        .map((a) => a.getAttribute('href')),
+    ).toEqual(['/ru/products/nano/', '/kz/products/nano/', '/en/products/nano/']);
+    expect(within(languages).getByRole('link', { name: /Қазақша/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
+
+  it('renders a localized 404 with a way back and links to every product', () => {
+    const t = copy.en;
+    render(<App locale="en" page="missing" valid={false} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(t.ui.notFound);
+    expect(screen.getByRole('link', { name: t.ui.back })).toHaveAttribute('href', '/en/');
+    const products = screen.getByRole('navigation', { name: t.ui.allProducts });
+    expect(within(products).getAllByRole('link')).toHaveLength(4);
+    const languages = screen.getByRole('navigation', { name: t.nav.language });
+    expect(within(languages).getAllByRole('link')[0]).toHaveAttribute('href', '/ru/');
   });
 
   it.each(locales)('offers a complete localized home and product navigation in %s', (locale) => {

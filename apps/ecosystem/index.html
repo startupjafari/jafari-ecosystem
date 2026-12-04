@@ -3,15 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#080c12" />
+    <meta name="theme-color" content="#07090e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!--seo-->
     <script>
       (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
         try {
           var t = localStorage.getItem('jafari-theme');
-          document.documentElement.dataset.theme =
+          d.dataset.theme =
             t === 'light' || t === 'dark'
               ? t
               : matchMedia('(prefers-color-scheme:light)').matches

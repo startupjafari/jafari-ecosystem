@@ -1,13 +1,17 @@
-import { useEffect, useSyncExternalStore } from 'react';
-import { ChevronDown, Globe2, Monitor } from 'lucide-react';
+import { useEffect, useId, useSyncExternalStore } from 'react';
+import { ChevronDown, Globe2, Monitor, Moon, Sun } from 'lucide-react';
 import type { Copy } from '../content';
 import { href, languageNames, locales, type Locale } from '../routing';
+import { transitionTheme } from '../motion';
 import {
   readThemePreference,
+  resolveTheme,
   serverThemePreference,
   setThemeOverride,
   subscribeThemePreference,
+  type ThemePreference,
 } from './theme';
+
 export function LanguagePicker({ locale, page, t }: { locale: Locale; page: string; t: Copy }) {
   return (
     <label className="language-picker">
@@ -31,11 +35,16 @@ export function LanguagePicker({ locale, page, t }: { locale: Locale; page: stri
           </option>
         ))}
       </select>
-      <ChevronDown size={12} aria-hidden="true" />
+      <ChevronDown className="language-chevron" size={13} aria-hidden="true" />
     </label>
   );
 }
+
+const themeIcons = { system: Monitor, dark: Moon, light: Sun } as const;
+
+/** Segmented System / Dark / Light control; a change reveals the new theme as a growing circle. */
 export function ThemePicker({ t }: { t: Copy }) {
+  const name = useId();
   const theme = useSyncExternalStore(
     subscribeThemePreference,
     readThemePreference,
@@ -44,35 +53,48 @@ export function ThemePicker({ t }: { t: Copy }) {
   useEffect(() => {
     const mq = matchMedia('(prefers-color-scheme: light)');
     const apply = () => {
-      document.documentElement.dataset.theme =
-        theme === 'system' ? (mq.matches ? 'light' : 'dark') : theme;
+      document.documentElement.dataset.theme = resolveTheme(theme, mq.matches);
     };
     apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
   }, [theme]);
+  const choose = (value: ThemePreference, origin: Element | null) => {
+    transitionTheme(() => {
+      setThemeOverride(value);
+      try {
+        if (value === 'system') localStorage.removeItem('jafari-theme');
+        else localStorage.setItem('jafari-theme', value);
+      } catch {
+        /* Preferences still work for this session without storage. */
+      }
+      document.documentElement.dataset.theme = resolveTheme(
+        value,
+        matchMedia('(prefers-color-scheme: light)').matches,
+      );
+      window.dispatchEvent(new Event('jafari-theme-change'));
+    }, origin);
+  };
   return (
-    <label className="theme-picker">
-      <Monitor size={17} aria-hidden="true" />
-      <span className="sr-only">{t.nav.theme}</span>
-      <select
-        value={theme}
-        onChange={(e) => {
-          const v = e.target.value;
-          setThemeOverride(v);
-          try {
-            if (v === 'system') localStorage.removeItem('jafari-theme');
-            else localStorage.setItem('jafari-theme', v);
-          } catch {
-            /* Preferences still work for this session without storage. */
-          }
-          window.dispatchEvent(new Event('jafari-theme-change'));
-        }}
-      >
-        <option value="system">{t.nav.system}</option>
-        <option value="dark">{t.nav.dark}</option>
-        <option value="light">{t.nav.light}</option>
-      </select>
-    </label>
+    <fieldset className="theme-picker" data-value={theme}>
+      <legend className="sr-only">{t.nav.theme}</legend>
+      <span className="theme-thumb" aria-hidden="true" />
+      {(['system', 'dark', 'light'] as const).map((value) => {
+        const Icon = themeIcons[value];
+        return (
+          <label key={value} className="theme-option" title={t.nav[value]}>
+            <input
+              type="radio"
+              name={name}
+              value={value}
+              checked={theme === value}
+              onChange={(e) => choose(value, e.currentTarget.parentElement)}
+            />
+            <Icon size={15} aria-hidden="true" />
+            <span className="sr-only">{t.nav[value]}</span>
+          </label>
+        );
+      })}
+    </fieldset>
   );
 }

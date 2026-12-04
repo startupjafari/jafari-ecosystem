@@ -1,17 +1,19 @@
 import type { ReactNode } from 'react';
 import { copy } from './content';
 import type { Locale, ProductId } from './routing';
-import { RevealSetup } from './components';
+import { MotionSetup } from './motion';
 import { Header } from './layout/Header';
 import { Footer } from './layout/Footer';
+import { NotFound } from './layout/NotFound';
 import { Home } from './pages/Home';
 import { ProductPage } from './pages/Product';
-import { About, Docs, Engineering, Legal, NotFound } from './pages/Editorial';
+import { About, Docs, Engineering, Legal } from './pages/Editorial';
 export interface AppProps {
   locale: Locale;
   page: string;
   valid?: boolean;
 }
+/** Thin router shell: shared header and footer around one page body. */
 export function App({ locale, page, valid = true }: AppProps) {
   const t = copy[locale];
   let body: ReactNode;
@@ -29,8 +31,8 @@ export function App({ locale, page, valid = true }: AppProps) {
       <main id="main-content" tabIndex={-1}>
         {body}
       </main>
-      <Footer locale={locale} t={t} />
-      <RevealSetup />
+      <Footer locale={locale} page={valid ? page : ''} t={t} />
+      <MotionSetup />
     </>
   );
 }

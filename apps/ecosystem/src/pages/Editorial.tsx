@@ -206,15 +206,3 @@ export function Legal({ kind, t }: { kind: 'privacy' | 'terms'; t: Copy }) {
     </>
   );
 }
-export function NotFound({ locale, t }: { locale: Locale; t: Copy }) {
-  return (
-    <section className="container not-found">
-      <Mark size={70} />
-      <h1>{t.ui.notFound}</h1>
-      <p>{t.ui.notFoundLead}</p>
-      <a className="button" href={href(locale)}>
-        {t.ui.back}
-      </a>
-    </section>
-  );
-}
