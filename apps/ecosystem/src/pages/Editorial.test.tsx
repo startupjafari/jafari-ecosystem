@@ -1,9 +1,10 @@
 import '@testing-library/jest-dom/vitest';
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
-import { copy } from '../content';
+import { copy, meta } from '../content';
 import { editorial } from '../copy/editorial';
+import { docs } from '../copy/docs';
 import { locales } from '../routing';
 
 /** A controllable IntersectionObserver: `fire()` runs every callback, as a crossing would. */
@@ -141,5 +142,74 @@ describe('documentation hub', () => {
       expect(a).toHaveAttribute('rel', 'noopener noreferrer');
       expect(a).toHaveTextContent(editorial.en.newTab);
     }
+  });
+});
+
+describe('first-run console', () => {
+  const visibleCommand = () =>
+    [...document.querySelectorAll('.docs-run-live .docs-run-line:not(.docs-run-ready)')]
+      .map((line) => line.querySelector('.docs-run-text')!.textContent)
+      .join('\n');
+
+  it('shows the first quick start in full in the server render', () => {
+    render(<App locale="en" page="docs" />);
+    const console_ = screen.getByRole('region', { name: docs.en.console });
+    const tabs = within(console_).getAllByRole('tab');
+    expect(tabs.map((tab) => tab.textContent)).toEqual(['Charts', 'Storage', 'Nano', 'Terminal']);
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+    expect(within(console_).getByRole('tabpanel')).toHaveTextContent(meta.charts.command);
+    expect(visibleCommand()).toBe(meta.charts.command);
+  });
+
+  it('switches products with the arrow keys, announces the command and stops autoplay', () => {
+    render(<App locale="kz" page="docs" />);
+    const list = screen.getByRole('tablist', { name: docs.kz.switcher });
+    const tab = (name: string) => within(list).getByRole('tab', { name });
+    expect(screen.getByRole('button', { name: docs.kz.pause })).toBeInTheDocument();
+
+    tab('Charts').focus();
+    fireEvent.keyDown(tab('Charts'), { key: 'ArrowRight' });
+    expect(tab('Storage')).toHaveAttribute('aria-selected', 'true');
+    expect(tab('Storage')).toHaveFocus();
+    expect(tab('Charts')).toHaveAttribute('tabindex', '-1');
+    const panel = screen.getByRole('tabpanel');
+    expect(panel).toHaveAttribute('aria-labelledby', tab('Storage').id);
+    expect(panel).toHaveTextContent(meta.storage.command.split('\n')[0]!);
+    const status = within(screen.getByRole('region', { name: docs.kz.console })).getByRole(
+      'status',
+    );
+    expect(status).toHaveTextContent(docs.kz.shown('JAFARI Storage'));
+    expect(status).toHaveTextContent('cargo build --release -p storage-server');
+
+    fireEvent.keyDown(tab('Storage'), { key: 'ArrowLeft' });
+    fireEvent.keyDown(tab('Charts'), { key: 'ArrowLeft' });
+    expect(tab('Terminal')).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(tab('Terminal'), { key: 'Home' });
+    expect(tab('Charts')).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(tab('Nano'));
+    expect(tab('Nano')).toHaveAttribute('aria-selected', 'true');
+    expect(document.querySelector('.docs-jump a[data-active]')).toHaveAttribute(
+      'href',
+      '#docs-nano',
+    );
+
+    // Using the console stops autoplay; the toggle now offers to resume it.
+    expect(screen.getByRole('button', { name: docs.kz.play })).toBeInTheDocument();
+  });
+
+  it('shows every chosen command at once under reduced motion', () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          matches: query.includes('reduce'),
+          media: query,
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }) as unknown as MediaQueryList,
+    );
+    render(<App locale="ru" page="docs" />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Terminal' }));
+    expect(visibleCommand()).toBe(meta.terminal.command);
+    expect(screen.queryByRole('button', { name: docs.ru.pause })).toBeNull();
   });
 });
