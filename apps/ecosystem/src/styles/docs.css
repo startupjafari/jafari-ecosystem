@@ -1,0 +1,852 @@
+/*
+ * Docs page. Loaded after editorial.css; every rule is scoped under .docs-page.
+ * Hero: the copy on the left, the first-run console on the right (below on narrow screens), and
+ * a decorative layer with one data route from each product chip to the console. Hub: the source
+ * language note, the path every card follows, and the product cards as a bento.
+ * Motion: the console types (JS, off under reduced motion), its accent morphs through a registered
+ * colour, beams loop only on screen; cards reveal with a stagger. Nothing interactive moves under
+ * the pointer: hover changes colour and light only.
+ */
+
+/* The console's colour, interpolated when the product changes. */
+@property --docs-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* ---- Hero layout ---------------------------------------------------------------------------- */
+.docs-page .docs-hero {
+  padding-block: calc(var(--header-h) + clamp(48px, 6vw, 96px)) clamp(72px, 8vw, 120px);
+}
+.docs-page .docs-hero .page-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-8);
+}
+.docs-page .docs-hero h1 {
+  max-width: 10.2em; /* ≈ 15 Geist characters */
+}
+@media (min-width: 1100px) {
+  .docs-page .docs-hero .page-hero-inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(48px, 5.5vw, 96px);
+    row-gap: var(--space-9);
+    align-items: center;
+  }
+  .docs-page .docs-hero .page-hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+  .docs-page .docs-hero .docs-jump {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+  .docs-page .docs-hero .docs-console {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .docs-page .docs-hero h1 {
+    font-size: clamp(2.75rem, 1.2rem + 2.9vw, 4.25rem);
+  }
+}
+
+/* ---- Hero art: grid and beams --------------------------------------------------------------- */
+.docs-page .docs-hero-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.docs-page .docs-hero-grid {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 52% 62% at 74% 52%, #000 15%, transparent 72%);
+}
+.docs-page .docs-beams {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.docs-page .docs-route-line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: stroke var(--dur-slow) var(--ease-standard);
+}
+.docs-page .docs-route[data-active] .docs-route-line {
+  stroke: var(--accent-edge);
+}
+.docs-page .docs-route .beam {
+  stroke-width: 1.5;
+  --beam-duration: 3.6s;
+}
+.docs-page .docs-route:not([data-active]) .beam {
+  stroke: color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.docs-page .docs-route-port {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition:
+    fill var(--dur-slow) var(--ease-standard),
+    stroke var(--dur-slow) var(--ease-standard);
+}
+.docs-page .docs-route[data-active] .docs-route-port {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .docs-page .docs-beams {
+    animation: docs-fade var(--dur-slower) var(--ease-standard) backwards;
+  }
+}
+@keyframes docs-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Hero chips ----------------------------------------------------------------------------- */
+.docs-page .docs-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.docs-page .docs-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--edge-highlight);
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  transition:
+    border-color var(--dur-base) var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+.docs-page .docs-jump a > svg {
+  color: var(--accent);
+}
+.docs-page .docs-jump a[data-active] {
+  border-color: var(--accent-edge);
+  box-shadow:
+    var(--edge-highlight),
+    0 0 0 3px var(--accent-soft),
+    0 10px 30px -12px var(--accent-glow);
+}
+.docs-page .docs-jump a:hover {
+  border-color: var(--accent-edge);
+  background: var(--accent-soft);
+}
+
+/* ---- Console -------------------------------------------------------------------------------- */
+.docs-page .docs-console {
+  --docs-accent: var(--accent);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  transition: --docs-accent var(--dur-slower) var(--ease-standard);
+}
+/* soft light behind the window, one layer per product, cross-faded */
+.docs-page .docs-console-aura {
+  position: absolute;
+  z-index: -1;
+  inset: -22% -14%;
+  pointer-events: none;
+}
+.docs-page .docs-console-aura > i {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 42% at 54% 50%, var(--accent-glow), transparent 72%),
+    radial-gradient(ellipse 22% 26% at 80% 18%, var(--accent-soft), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur-slower) var(--ease-standard);
+}
+.docs-page .docs-console-aura > i[data-active] {
+  opacity: 1;
+}
+.docs-page .docs-console-window {
+  --spotlight-size: 520px;
+  position: relative;
+  overflow: clip;
+  border: 1px solid color-mix(in oklab, var(--docs-accent) 34%, var(--line));
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--surface-2) 86%, transparent),
+    color-mix(in oklab, var(--surface) 92%, transparent) 120px
+  );
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    var(--edge-highlight),
+    var(--shadow-lg),
+    0 40px 120px -48px color-mix(in oklab, var(--docs-accent) 45%, transparent);
+}
+/* a lit hairline along the top edge in the product colour */
+.docs-page .docs-console-window > .docs-console-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--docs-accent), transparent);
+  opacity: 0.8;
+}
+.docs-page .docs-console-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 10px 10px 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.docs-page .docs-console-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.docs-page .docs-console-dots > i {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--line-strong);
+}
+.docs-page .docs-console-dots > i:first-child {
+  background: var(--docs-accent);
+  box-shadow: 0 0 10px var(--docs-accent);
+}
+/* left-aligned (like the meta in the footer), so a new product name never moves anything */
+.docs-page .docs-console-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+.docs-page .docs-console-title > svg {
+  flex: none;
+  color: var(--docs-accent);
+}
+.docs-page .docs-console-title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docs-page .docs-console-copy,
+.docs-page .docs-console-auto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+.docs-page .docs-console-copy:hover,
+.docs-page .docs-console-auto:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+.docs-page .docs-console-copy[data-state='ok'] {
+  color: var(--accent-text);
+  border-color: var(--accent-edge);
+}
+
+/* product switcher: four equal tabs and a pill that slides to the selected one */
+.docs-page .docs-console-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--space-3) var(--space-3) 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--bg) 55%, transparent);
+}
+.docs-page .docs-console-pill {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 4);
+  border: 1px solid color-mix(in oklab, var(--docs-accent) 45%, var(--line));
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--docs-accent) 16%, var(--surface));
+  box-shadow:
+    var(--edge-highlight),
+    0 6px 18px -8px color-mix(in oklab, var(--docs-accent) 60%, transparent);
+  translate: calc(var(--i, 0) * 100%) 0;
+  transition: translate var(--dur-slower) var(--ease-spring-soft);
+}
+.docs-page .docs-console-tabs [role='tab'] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+  transition: color var(--dur-base) var(--ease-standard);
+}
+.docs-page .docs-console-tabs [role='tab'] > svg {
+  flex: none;
+  color: var(--accent);
+  opacity: 0.7;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+.docs-page .docs-console-tabs [role='tab'] > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docs-page .docs-console-tabs [role='tab']:hover {
+  color: var(--text);
+}
+.docs-page .docs-console-tabs [role='tab'][aria-selected='true'] {
+  color: var(--text);
+}
+.docs-page .docs-console-tabs [role='tab'][aria-selected='true'] > svg {
+  opacity: 1;
+}
+.docs-page .docs-console-tabs [role='tab']:focus-visible {
+  outline-offset: -2px;
+}
+
+/* the command: every product's command is stacked invisibly in one cell to reserve the size */
+.docs-page .docs-console-body {
+  padding: var(--space-7) var(--space-7) var(--space-6);
+}
+.docs-page .docs-run-stack {
+  display: grid;
+}
+.docs-page .docs-run {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 2;
+  color: var(--text);
+  white-space: pre-wrap;
+  /* break anywhere: a growing word never jumps to the next line while it is typed */
+  word-break: break-all;
+}
+.docs-page .docs-run-ghost {
+  visibility: hidden;
+}
+.docs-page .docs-run-line {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+}
+.docs-page .docs-run-prompt {
+  color: var(--docs-accent);
+  user-select: none;
+}
+.docs-page .docs-run .tok-cmd {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.docs-page .docs-run .tok-flag {
+  color: var(--muted);
+}
+.docs-page .docs-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  border-radius: 1px;
+  background: var(--docs-accent);
+  box-shadow: 0 0 12px var(--docs-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* idle caret blinks; while typing it stays solid */
+  .docs-page .docs-console-window:not([data-typing]) .docs-run-live .docs-caret {
+    animation: docs-blink 1.1s steps(1, end) infinite;
+  }
+  /* the server shows the first command in full; with JS it is retyped, so hold it briefly */
+  html.js .docs-page .docs-run-live {
+    animation: docs-hold var(--dur-slower) steps(1, end) backwards;
+  }
+}
+@keyframes docs-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes docs-hold {
+  from {
+    visibility: hidden;
+  }
+}
+.docs-page .docs-console-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 10px 10px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--subtle);
+  font-size: var(--text-caption);
+}
+.docs-page .docs-console-label {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-weight: 500;
+}
+.docs-page .docs-console-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--docs-accent);
+  box-shadow: 0 0 8px var(--docs-accent);
+}
+.docs-page .docs-console-meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docs-page .docs-console-auto {
+  width: 32px;
+  padding: 0;
+}
+.docs-page .docs-console-error {
+  padding: 0 18px 12px;
+  color: var(--terminal);
+  font-size: var(--text-small);
+}
+
+/* ---- Hub: note and path --------------------------------------------------------------------- */
+.docs-page .docs-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  margin-bottom: var(--space-9);
+}
+@media (min-width: 1100px) {
+  .docs-page .docs-intro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 64px);
+  }
+}
+.docs-page .docs-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--edge-highlight);
+  font-size: var(--text-small);
+}
+.docs-page .docs-note > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent);
+}
+.docs-page .docs-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the route through the four steps; it draws with the scroll where scroll timelines exist */
+.docs-page .docs-path::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 12.5%;
+  height: 1px;
+  background: var(--ecosystem-gradient);
+  opacity: 0.7;
+  transform-origin: 0 50%;
+}
+.docs-page .docs-path > li {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+.docs-page .docs-path-node {
+  justify-self: start;
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 2px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+}
+.docs-page .docs-path-label {
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.4;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .docs-page .docs-path::before {
+      animation: docs-draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@keyframes docs-draw-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* ---- Hub: bento of documentation cards ------------------------------------------------------ */
+.docs-page .docs-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.docs-page .docs-card {
+  --spotlight-size: 560px;
+  grid-column: span 12;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface) 42%);
+  box-shadow: var(--edge-highlight), var(--shadow-sm);
+  transition:
+    border-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+@media (min-width: 760px) {
+  .docs-page .docs-card {
+    grid-column: span 6;
+  }
+}
+@media (min-width: 1100px) {
+  .docs-page .docs-card-charts,
+  .docs-page .docs-card-terminal {
+    grid-column: span 5;
+  }
+  .docs-page .docs-card-storage,
+  .docs-page .docs-card-nano {
+    grid-column: span 7;
+  }
+}
+.docs-page .docs-card:is(:hover, :focus-within) {
+  border-color: var(--accent-edge);
+  box-shadow:
+    var(--edge-highlight),
+    0 30px 80px -36px var(--accent-glow);
+}
+.docs-page .docs-card-glow {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 46% at 92% 0%, var(--accent-glow), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 0% 100%, var(--accent-soft), transparent 70%);
+  opacity: 0.7;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+.docs-page .docs-card:is(:hover, :focus-within) .docs-card-glow {
+  opacity: 1;
+}
+/* the product mark, large and cropped by the top-right corner */
+.docs-page .docs-card-art {
+  position: absolute;
+  z-index: -1;
+  top: -76px;
+  right: -84px;
+  width: clamp(250px, 56cqi, 380px);
+  pointer-events: none;
+  mask-image: linear-gradient(215deg, #000 45%, transparent 92%);
+  transition: rotate var(--dur-slower) var(--ease-out-expo);
+}
+/* wide cards: the mark fills the lower right, where the shorter content leaves room */
+@media (min-width: 1100px) {
+  .docs-page :is(.docs-card-storage, .docs-card-nano) .docs-card-art {
+    top: auto;
+    bottom: -120px;
+    right: -48px;
+    width: clamp(320px, 50cqi, 460px);
+    mask-image: linear-gradient(330deg, #000 45%, transparent 92%);
+  }
+}
+.docs-page .docs-card-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.docs-page .docs-card-art-stop {
+  stop-color: color-mix(in oklab, var(--accent) 30%, transparent);
+}
+.docs-page .docs-card-art-shape {
+  stroke: color-mix(in oklab, var(--accent) 70%, transparent);
+  stroke-width: 0.05;
+}
+.docs-page .docs-card-art-module {
+  fill: var(--accent);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 1.2px var(--accent));
+}
+/* decorative layer only: the mark turns a little toward the pointer's card */
+.docs-page .docs-card:hover .docs-card-art {
+  rotate: -4deg;
+}
+.docs-page .docs-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+}
+.docs-page .docs-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding-right: clamp(48px, 18cqi, 140px);
+}
+.docs-page .docs-card-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  box-shadow:
+    var(--edge-highlight),
+    0 8px 24px -10px var(--accent-glow);
+  color: var(--accent);
+}
+.docs-page .docs-card h3 {
+  font-size: var(--text-h3);
+  letter-spacing: -0.025em;
+}
+.docs-page .docs-card-release {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--subtle);
+  font-size: var(--text-caption);
+}
+.docs-page .docs-card-summary {
+  max-width: 36rem;
+  margin-top: var(--space-6);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.docs-page .docs-card-note {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  max-width: 36rem;
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.docs-page .docs-card-note::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  translate: 0 -2px;
+}
+.docs-page .docs-quick {
+  margin-top: var(--space-6);
+  min-width: 0;
+}
+.docs-page .docs-quick-label {
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+/* long clone URLs wrap instead of scrolling; wrapped parts hang under the line number */
+.docs-page .docs-card .code-block pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.docs-page .docs-card .code-block code[data-lines] .code-line {
+  display: block;
+  padding-left: 2.6em;
+  text-indent: -2.6em;
+}
+.docs-page .docs-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+@container (min-width: 600px) {
+  .docs-page .docs-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+.docs-page .docs-links a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.docs-page .docs-links a > svg:first-child {
+  color: var(--accent);
+}
+.docs-page .docs-links small {
+  display: block;
+  margin-top: 2px;
+  color: var(--subtle);
+  font-size: var(--text-caption);
+  font-weight: 400;
+}
+.docs-page .docs-link-icon {
+  color: var(--subtle);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.docs-page .docs-links a:hover,
+.docs-page .docs-links a:hover .docs-link-icon {
+  color: var(--accent-text);
+}
+
+/* ---- Narrow screens ------------------------------------------------------------------------- */
+@media (max-width: 1099px) {
+  .docs-page .docs-console {
+    max-width: 760px;
+  }
+}
+@media (max-width: 700px) {
+  .docs-page .docs-hero {
+    padding-bottom: var(--space-10);
+  }
+  .docs-page .docs-console-bar {
+    gap: var(--space-3);
+    padding-left: 14px;
+  }
+  .docs-page .docs-console-copy {
+    width: 32px;
+    padding: 0;
+  }
+  /* icon-only copy button; the label stays for assistive technology */
+  .docs-page .docs-console-copy-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .docs-page .docs-console-tabs {
+    margin-inline: var(--space-2);
+  }
+  .docs-page .docs-console-tabs [role='tab'] {
+    gap: 5px;
+    padding: 0 4px;
+    font-size: var(--text-caption);
+  }
+  .docs-page .docs-console-body {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+  }
+  .docs-page .docs-run {
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  .docs-page .docs-console-foot {
+    padding-left: 14px;
+  }
+  .docs-page .docs-path {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: var(--space-5);
+  }
+  .docs-page .docs-path::before {
+    display: none;
+  }
+  .docs-page .docs-note {
+    padding: var(--space-4);
+  }
+  .docs-page .docs-card-art {
+    top: -40px;
+    right: -60px;
+    width: 220px;
+  }
+  .docs-page .docs-card-release {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .docs-page .docs-jump {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .docs-page .docs-console-tech {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .docs-page .docs-console-tabs [role='tab'] > svg {
+    display: none;
+  }
+}
+
+/* without JavaScript nothing switches by itself, so there is nothing to pause */
+html:not(.js) .docs-page .docs-console-auto {
+  display: none;
+}

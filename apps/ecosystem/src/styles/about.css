@@ -1,0 +1,1267 @@
+/*
+ * About page. Loaded after editorial.css; every rule is scoped under .about-page.
+ *
+ * Choreography: the hero headline rises (shared PageHero), the family assembles in the hero
+ * visual (CSS only under html.js, so it starts at first paint), the story statement lights up
+ * word by word as it is scrolled (scroll-driven, html.js only), the principles and the contact
+ * reveal through the shared system, and the product family slides sideways in a sticky band
+ * where scroll timelines exist. Resting states are the final states: no JS, reduced motion and
+ * browsers without scroll timelines see a complete, still page.
+ * Tokens only. Loops live inside [data-loop] containers and pause off-screen.
+ */
+.about-page {
+  /* one beat of the hero assembly; every delay below is a multiple of it */
+  --beat: var(--dur-base);
+}
+.about-page
+  :is(.about-bento, .about-author-stats, .family-track, .family-progress, .contact-links) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* links never move under the pointer on this page: colour and light only */
+.about-page .text-link:hover > svg {
+  translate: none;
+}
+
+/* ---- Hero ----------------------------------------------------------------------------------- */
+.about-page .about-hero {
+  --art: clamp(360px, 40vw, 660px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--header-h) + var(--art) + clamp(72px, 9vw, 144px));
+}
+.about-page .about-hero::before {
+  inset: 0 -10% -10% 40%;
+  background:
+    radial-gradient(
+      closest-side at 62% 52%,
+      color-mix(in oklab, var(--brand) 16%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      closest-side at 30% 90%,
+      color-mix(in oklab, var(--nano) 8%, transparent),
+      transparent
+    );
+  opacity: 1;
+}
+.about-page .about-hero .page-hero-copy {
+  max-width: calc(100% - var(--art) - clamp(24px, 3vw, 64px));
+}
+.about-page .about-hero h1 {
+  max-width: 10.2em; /* ≈ 15 Geist characters */
+}
+
+/* the stage: a square of 640 × 640 user units, layered in depth */
+.about-page .about-formation {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--header-h) + (100% - var(--header-h) - var(--art)) / 2);
+  right: max(var(--gutter), calc((100% - var(--container)) / 2));
+  width: var(--art);
+  aspect-ratio: 1;
+  pointer-events: none;
+  perspective: 1400px;
+}
+.about-page .fm-stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py, 0) * -6deg)) rotateY(calc(var(--px, 0) * 8deg));
+  transition: transform var(--dur-slower) var(--ease-out);
+}
+.about-page :is(.fm-back, .fm-front, .fm-loop) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+/* depth layers; each is scaled so that at rest it lines up exactly with the tiles (z = 0) */
+.about-page .fm-back {
+  transform: translateZ(-60px) scale(1.0429);
+}
+.about-page :is(.fm-front, .fm-loop) {
+  transform: translateZ(28px) scale(0.98);
+}
+.about-page .fm-aura {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand) 18%, transparent),
+    color-mix(in oklab, var(--brand) 6%, transparent) 55%,
+    transparent
+  );
+  transform: translateZ(-120px) scale(1.086);
+}
+.about-page .fm-grid path {
+  stroke: var(--grid-line);
+  stroke-width: 1;
+}
+.about-page .fm-grid {
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 72%);
+}
+.about-page .fm-ring {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.about-page .fm-ring-dashed {
+  stroke: var(--line);
+  stroke-dasharray: 2 8;
+}
+.about-page .fm-cross {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.about-page .fm-route {
+  stroke: color-mix(in oklab, var(--accent) 55%, var(--line-strong));
+  stroke-width: 1.5;
+}
+.about-page .fm-route-side {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.about-page .fm-guide {
+  stroke: color-mix(in oklab, var(--brand) 34%, transparent);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 5;
+}
+/* the shared construction: one rectangle through the four product modules */
+.about-page .fm-dna {
+  stroke: color-mix(in oklab, var(--text) 55%, transparent);
+  stroke-width: 1;
+}
+.about-page .fm-module-ring {
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  fill: var(--accent-soft);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* tiles */
+.about-page .fm-tile {
+  position: absolute;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+}
+.about-page .fm-tile-body {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--accent-edge);
+  border-radius: 24%;
+  background: linear-gradient(150deg, var(--surface-3), var(--surface) 70%);
+  box-shadow:
+    var(--edge-highlight),
+    0 0 0 6px color-mix(in oklab, var(--accent) 6%, transparent),
+    0 28px 60px -26px var(--accent-glow),
+    var(--shadow-md);
+}
+.about-page .fm-tile-body > svg {
+  width: 64%;
+  height: auto;
+  overflow: visible;
+}
+.about-page .fm-mark-path,
+.about-page .fm-mark-module {
+  fill: var(--accent);
+}
+.about-page .fm-tile-jafari .fm-tile-body {
+  border-color: var(--line-strong);
+  border-radius: 26%;
+  box-shadow:
+    var(--edge-highlight),
+    0 0 0 8px color-mix(in oklab, var(--brand) 8%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--brand) 22%, transparent),
+    0 34px 80px -28px color-mix(in oklab, var(--brand) 55%, transparent),
+    var(--shadow-lg);
+}
+.about-page .fm-tile-jafari .fm-mark-path {
+  fill: var(--text);
+}
+.about-page .fm-tile-jafari .fm-mark-module {
+  fill: var(--brand);
+}
+.about-page .fm-tile-jafari {
+  transform: translateZ(36px) scale(0.9748);
+}
+/* the lock: a ring flashes outwards once a tile has landed (only during the entrance) */
+.about-page .fm-tile-body::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+}
+/* breathing glow behind every tile */
+.about-page .fm-glows i {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent);
+  opacity: 0.7;
+}
+.about-page .fm-glows i:first-child {
+  width: 46%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand) 26%, transparent),
+    transparent
+  );
+}
+/* idle light: hidden at rest (reduced motion, no JS); shown by the animations below */
+.about-page .fm-orbit {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2.5 97.5;
+  opacity: 0;
+}
+.about-page .fm-orbit-soft {
+  stroke: var(--brand);
+  stroke-width: 7;
+  stroke-dasharray: 4 96;
+}
+.about-page .fm-beam {
+  stroke-width: 2;
+  --beam-duration: calc(var(--dur-reveal) * 4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* entrance: hub first, then the four products fly in from depth and lock */
+  html.js .about-page .fm-aura {
+    animation: about-fade calc(var(--dur-kinetic) * 2) var(--ease-out) backwards;
+  }
+  html.js .about-page .fm-back > :is(.fm-grid, .fm-cross) {
+    animation: about-fade var(--dur-kinetic) var(--ease-out) var(--beat) backwards;
+  }
+  html.js .about-page :is(.fm-ring, .fm-route, .fm-dna) {
+    stroke-dasharray: 1;
+  }
+  html.js .about-page .fm-ring {
+    animation: jf-draw calc(var(--dur-kinetic) * 1.6) var(--ease-in-out) var(--beat) backwards;
+  }
+  html.js .about-page .fm-ring-dashed {
+    stroke-dasharray: 2 8;
+    animation: about-fade var(--dur-kinetic) var(--ease-out) calc(var(--beat) * 3) backwards;
+  }
+  html.js .about-page .fm-tile-jafari .fm-tile-body {
+    animation: about-hub calc(var(--dur-kinetic) * 1.2) var(--ease-out-expo) var(--beat) backwards;
+  }
+  html.js .about-page .fm-tile:not(.fm-tile-jafari) .fm-tile-body {
+    animation: about-fly calc(var(--dur-kinetic) * 1.5) var(--ease-out-expo)
+      calc(var(--beat) * 2 + (var(--i) - 1) * var(--dur-fast)) backwards;
+  }
+  html.js .about-page .fm-tile:not(.fm-tile-jafari) .fm-tile-body::after {
+    animation: about-lock var(--dur-slower) var(--ease-out)
+      calc(var(--beat) * 6 + (var(--i) - 1) * var(--dur-fast));
+  }
+  html.js .about-page .fm-route {
+    animation: jf-draw var(--dur-kinetic) var(--ease-in-out)
+      calc(var(--beat) * 7 + var(--i) * var(--stagger)) backwards;
+  }
+  html.js .about-page .fm-guide {
+    animation: about-fade calc(var(--dur-kinetic) * 1.4) var(--ease-out) calc(var(--beat) * 9)
+      backwards;
+  }
+  html.js .about-page .fm-dna {
+    animation: jf-draw calc(var(--dur-kinetic) * 1.4) var(--ease-in-out) calc(var(--beat) * 10)
+      backwards;
+  }
+  html.js .about-page .fm-module-ring {
+    animation:
+      about-pop var(--dur-slower) var(--ease-spring)
+        calc(var(--beat) * 13 + var(--i) * var(--stagger)) backwards,
+      about-breathe calc(var(--dur-reveal) * 5) var(--ease-in-out)
+        calc(var(--beat) * 16 + var(--i) * var(--dur-slow)) infinite alternate;
+  }
+  html.js .about-page .fm-glows i {
+    animation:
+      about-fade var(--dur-kinetic) var(--ease-out) calc(var(--beat) * 4) backwards,
+      about-breathe calc(var(--dur-reveal) * 6) var(--ease-in-out)
+        calc(var(--beat) * 10 + var(--i) * var(--dur-slower)) infinite alternate;
+  }
+  /* idle: light orbiting the shared construction, data beams from the hub */
+  html.js .about-page .fm-orbit {
+    opacity: 1;
+    animation:
+      about-fade var(--dur-slower) var(--ease-out) calc(var(--beat) * 14) backwards,
+      about-orbit calc(var(--dur-reveal) * 14) linear calc(var(--beat) * 14) infinite;
+  }
+  html.js .about-page .fm-orbit-soft {
+    opacity: 0.35;
+  }
+  html.js .about-page .fm-beam {
+    animation:
+      about-fade var(--dur-slower) var(--ease-out)
+        calc(var(--beat) * 14 + var(--i) * var(--dur-slower)) backwards,
+      jf-beam var(--beam-duration) linear calc(var(--beat) * 14 + var(--i) * var(--dur-slower))
+        infinite;
+  }
+}
+@keyframes about-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes about-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes about-hub {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0, -520px) scale(0.8);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes about-fly {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--fx) * 70%), calc(var(--fy) * 70%), -1100px)
+      rotateX(calc(var(--fy) * 34deg)) rotateY(calc(var(--fx) * -34deg));
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes about-lock {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+@keyframes about-breathe {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes about-orbit {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---- Story ---------------------------------------------------------------------------------- */
+.about-page .about-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.about-page .about-author {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-8));
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 62%);
+  box-shadow: var(--edge-highlight), var(--shadow-md);
+}
+.about-page .about-author::before,
+.about-page .about-author::after {
+  z-index: 1;
+}
+.about-page .about-author-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -45% -35% auto auto;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent);
+  pointer-events: none;
+}
+.about-page .about-author::selection {
+  background: var(--accent-soft);
+}
+.about-page .about-author-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.about-page .about-monogram {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(150deg, var(--surface-3), var(--surface-2)) padding-box,
+    var(--ecosystem-gradient) border-box;
+  box-shadow: 0 18px 40px -18px var(--accent-glow);
+  color: var(--text);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.about-page .about-monogram > i {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--surface);
+}
+.about-page .about-author-name {
+  color: var(--text);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.025em;
+}
+.about-page .about-author-role {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.about-page .about-author-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+.about-page .about-author-stats strong {
+  display: block;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.about-page .about-author-stats span {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+.about-page .about-author-marks {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+.about-page .about-author-marks > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+}
+.about-page .about-author .text-link {
+  margin-top: var(--space-5);
+  font-size: var(--text-small);
+}
+
+/* the statement: words light from muted to full while the paragraph is read */
+.about-page .about-statement {
+  max-width: 21em; /* ≈ 32 Geist characters at this size */
+  color: var(--text);
+  font-size: clamp(1.5rem, 0.95rem + 1.55vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .about-page .about-statement {
+      view-timeline: --about-statement block;
+      view-timeline-inset: 0;
+    }
+    html.js .about-page .about-word {
+      animation: about-word linear both;
+      animation-timeline: --about-statement;
+      animation-range: cover var(--a) cover var(--b);
+    }
+  }
+}
+@keyframes about-word {
+  from {
+    opacity: 0.2;
+  }
+}
+.about-page .about-manifesto {
+  position: relative;
+  margin-top: var(--space-10);
+  padding-left: var(--space-7);
+  color: var(--text);
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.about-page .about-manifesto::before {
+  content: '';
+  position: absolute;
+  inset: 0.15em auto 0.15em 0;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(var(--charts), var(--storage), var(--nano), var(--terminal));
+}
+.about-page .about-approach {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+.about-page .about-approach p {
+  max-width: 39.6em; /* ≈ 60 Geist characters */
+  margin-top: var(--space-4);
+  font-size: var(--text-lead);
+  line-height: 1.7;
+}
+
+/* ---- Principles bento ----------------------------------------------------------------------- */
+.about-page .about-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.about-page .about-principle {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(
+      120% 70% at 0% 0%,
+      color-mix(in oklab, var(--accent) 7%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(170deg, var(--surface-2), var(--surface) 55%);
+  box-shadow: var(--edge-highlight), var(--shadow-md);
+  transition:
+    border-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+.about-page .about-principle:hover {
+  border-color: var(--accent-edge);
+  box-shadow:
+    var(--edge-highlight),
+    0 30px 70px -34px var(--accent-glow),
+    var(--shadow-md);
+}
+.about-page .about-principle:first-child {
+  grid-row: span 2;
+}
+.about-page .about-principle::before,
+.about-page .about-principle::after {
+  z-index: 2;
+}
+.about-page .pr-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 188px;
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in oklab, var(--bg-subtle) 55%, transparent);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+.about-page .about-principle:first-child .pr-stage {
+  flex: 1;
+  min-height: 300px;
+}
+.about-page .pr-copy {
+  padding: clamp(24px, 2.8vw, 36px);
+}
+.about-page .pr-copy h3 {
+  max-width: 14em;
+  margin-top: var(--space-5);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  letter-spacing: -0.025em;
+}
+.about-page .pr-copy p {
+  max-width: 29em; /* ≈ 44 Geist characters */
+  margin-top: var(--space-3);
+}
+.about-page .pr-art {
+  width: min(100%, 400px);
+  height: auto;
+  overflow: visible;
+  fill: none;
+}
+.about-page .about-principle:first-child .pr-art {
+  width: min(100%, 520px);
+}
+.about-page .pr-block {
+  fill: color-mix(in oklab, var(--surface-2) 80%, transparent);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.about-page .pr-block-module {
+  fill: var(--accent);
+  opacity: 0.8;
+}
+.about-page .pr-frame {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  fill: color-mix(in oklab, var(--surface) 60%, transparent);
+}
+.about-page .pr-frame-outer {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 4 6;
+}
+.about-page .pr-line {
+  stroke: color-mix(in oklab, var(--accent) 70%, var(--line-strong));
+  stroke-width: 1.75;
+}
+.about-page .pr-beam {
+  stroke-width: 3;
+  --beam-duration: calc(var(--dur-reveal) * 5);
+}
+.about-page .pr-module {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.about-page .pr-dot {
+  fill: var(--line-strong);
+}
+.about-page .pr-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.about-page .pr-band {
+  fill: var(--accent-soft);
+}
+.about-page .pr-point {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.about-page .pr-scan {
+  stroke: color-mix(in oklab, var(--accent) 60%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0;
+}
+.about-page .pr-check {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-page .pr-mark path {
+  fill: var(--accent);
+}
+.about-page .pr-mark path:first-child {
+  opacity: 0.85;
+}
+.about-page .pr-art-system .pr-line {
+  stroke: var(--line-strong);
+}
+.about-page .pr-art-system .beam {
+  stroke: var(--text);
+}
+.about-page .pr-caption {
+  fill: var(--subtle);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready .about-page .pr-module {
+    animation: about-pulse calc(var(--dur-reveal) * 3) var(--ease-in-out) infinite;
+  }
+  html.motion-ready .about-page .pr-scan {
+    animation: about-scan calc(var(--dur-reveal) * 6) var(--ease-in-out) var(--dur-kinetic) infinite;
+  }
+  html.motion-ready .about-page .pr-mark-module {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: about-breathe calc(var(--dur-reveal) * 2) var(--ease-in-out)
+      calc(var(--i) * var(--dur-slow)) infinite alternate;
+  }
+  html.motion-ready .about-page .pr-art[data-revealed='in'] .pr-point {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: about-pop var(--dur-slower) var(--ease-spring)
+      calc(var(--dur-kinetic) + var(--i) * var(--stagger) * 2) backwards;
+  }
+}
+@keyframes about-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+@keyframes about-scan {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(332px);
+  }
+}
+
+/* ---- Product family ------------------------------------------------------------------------- */
+/* Base (no JS, reduced motion, no scroll timelines, narrow screens): a grid of large cards. */
+.about-page .about-family {
+  overflow-x: clip;
+}
+.about-page .family-sticky {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.about-page .family-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.about-page .family-head .section-heading {
+  margin-bottom: 0;
+}
+.about-page .family-progress,
+.about-page .family-rail,
+.about-page .family-glows {
+  display: none;
+}
+.about-page .family-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin: clamp(32px, 4vw, 56px) auto 0;
+}
+.about-page .family-track > li {
+  display: flex;
+}
+.about-page .family-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(24px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--accent) 8%, var(--surface)),
+    var(--surface) 55%
+  );
+  box-shadow: var(--edge-highlight), var(--shadow-md);
+  color: var(--text);
+  transition:
+    border-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+.about-page .family-card:hover {
+  border-color: var(--accent-edge);
+  box-shadow:
+    var(--edge-highlight),
+    0 34px 80px -34px var(--accent-glow),
+    var(--shadow-md);
+}
+.about-page .family-card::before,
+.about-page .family-card::after {
+  z-index: 1;
+}
+.about-page .family-card-glow {
+  position: absolute;
+  z-index: -1;
+  top: -45%;
+  right: -30%;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent);
+  pointer-events: none;
+}
+.about-page .family-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.about-page .family-mark {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, var(--surface-3), var(--surface));
+  box-shadow:
+    0 0 0 5px var(--accent-soft),
+    0 16px 36px -14px var(--accent-glow);
+}
+.about-page .family-visual {
+  display: grid;
+  place-items: center;
+  height: 118px;
+  margin-top: var(--space-6);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in oklab, var(--bg-subtle) 80%, transparent);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.about-page .family-visual .mini-graphic {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.about-page .family-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: var(--space-6);
+}
+.about-page .family-name {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.03em;
+}
+.about-page .family-category {
+  margin-top: var(--space-2);
+  color: var(--accent-text);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.about-page .family-summary {
+  margin-top: var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+.about-page .family-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.about-page .family-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--subtle);
+  font-size: var(--text-caption);
+}
+.about-page .family-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+/* Band: a sticky panel; the cards move sideways with the scroll and the light follows them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1000px) and (min-height: 680px) {
+    html.js .about-page .about-family {
+      padding-block: 0;
+    }
+    html.js .about-page .family-scroller {
+      --card-w: clamp(360px, 30vw, 460px);
+      --gap: var(--space-5);
+      /* the travel equals the overflow of the track, plus a short hold at either end */
+      height: calc(
+        100svh + 30svh + 1.6 *
+          (
+            4 * var(--card-w) + 3 * var(--gap) + 2 *
+              max(var(--gutter), (100vw - var(--container)) / 2) - 100vw
+          )
+      );
+      view-timeline: --about-family block;
+      view-timeline-inset: 0;
+    }
+    html.js .about-page .family-sticky {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100svh;
+      padding-top: var(--header-h);
+    }
+    html.js .about-page .family-progress {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    html.js .about-page .family-progress > li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 32px;
+      padding: 4px 12px 4px 8px;
+      border: 1px solid var(--accent-edge);
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: var(--text-small);
+      font-weight: 500;
+      animation: about-chip linear both;
+      animation-timeline: --about-family;
+      animation-range: contain var(--r0) contain var(--r1);
+    }
+    html.js .about-page .family-glows {
+      display: block;
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+    }
+    html.js .about-page .family-glows > i {
+      position: absolute;
+      inset: 10% 0 -10%;
+      background: radial-gradient(
+        ellipse 46% 52% at 50% 62%,
+        color-mix(in oklab, var(--accent) 22%, transparent),
+        transparent 70%
+      );
+      animation: about-glow linear both;
+      animation-timeline: --about-family;
+      animation-range: contain var(--r0) contain var(--r1);
+    }
+    html.js .about-page :is(.family-progress, .family-glows) > :nth-child(1) {
+      --r0: -33.3%;
+      --r1: 33.3%;
+    }
+    html.js .about-page :is(.family-progress, .family-glows) > :nth-child(2) {
+      --r0: 0%;
+      --r1: 66.7%;
+    }
+    html.js .about-page :is(.family-progress, .family-glows) > :nth-child(3) {
+      --r0: 33.3%;
+      --r1: 100%;
+    }
+    html.js .about-page :is(.family-progress, .family-glows) > :nth-child(4) {
+      --r0: 66.7%;
+      --r1: 133.3%;
+    }
+    html.js .about-page .family-track {
+      display: flex;
+      gap: var(--gap);
+      width: max-content;
+      margin: clamp(28px, 4svh, 48px) 0 0;
+      padding-inline: max(var(--gutter), (100cqw - var(--container)) / 2);
+      animation: about-slide linear both;
+      animation-timeline: --about-family;
+      animation-range: contain 0% contain 100%;
+    }
+    html.js .about-page .family-track > li {
+      width: var(--card-w);
+    }
+    html.js .about-page .family-rail {
+      display: block;
+      width: min(var(--container), 100% - 2 * var(--gutter));
+      height: 1px;
+      margin: clamp(24px, 3.5svh, 40px) auto 0;
+      background: var(--line);
+    }
+    html.js .about-page .family-rail > i {
+      display: block;
+      height: 100%;
+      background: var(--ecosystem-gradient);
+      transform-origin: 0 50%;
+      animation: jf-progress linear both;
+      animation-timeline: --about-family;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@keyframes about-slide {
+  to {
+    transform: translate3d(calc(-100% + 100cqw), 0, 0);
+  }
+}
+@keyframes about-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes about-chip {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---- Contact: the closing moment ------------------------------------------------------------ */
+.about-page .about-contact {
+  border-bottom: 0;
+}
+.about-page .contact-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(32px, 5.5vw, 80px);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius-xl) * 1.4);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  box-shadow: var(--edge-highlight), var(--shadow-lg);
+}
+.about-page .contact-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--ecosystem-gradient);
+  opacity: 0.8;
+}
+.about-page .contact-glows {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.about-page .contact-glows > i {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent);
+  pointer-events: none;
+}
+.about-page .contact-glows > i:nth-child(1) {
+  top: -35%;
+  left: -20%;
+}
+.about-page .contact-glows > i:nth-child(2) {
+  top: -35%;
+  right: -20%;
+}
+.about-page .contact-glows > i:nth-child(3) {
+  bottom: -40%;
+  left: 10%;
+}
+.about-page .contact-glows > i:nth-child(4) {
+  bottom: -40%;
+  right: -15%;
+}
+.about-page .contact-copy h2 {
+  max-width: 8em;
+  margin-top: var(--space-4);
+  font-size: var(--text-h1);
+  line-height: var(--leading-heading);
+}
+.about-page .contact-copy .lead {
+  max-width: 30em;
+  margin-top: var(--space-5);
+}
+.about-page .contact-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.about-page .contact-links > li {
+  display: flex;
+}
+.about-page .contact-links a {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 148px;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--bg) 55%, var(--surface));
+  box-shadow: var(--edge-highlight);
+  color: var(--text);
+  transition:
+    border-color var(--dur-base) var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+.about-page .contact-links a:hover {
+  border-color: var(--accent-edge);
+  background-color: color-mix(in oklab, var(--accent) 6%, var(--surface));
+  box-shadow:
+    var(--edge-highlight),
+    0 24px 50px -30px var(--accent-glow);
+}
+.about-page .contact-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+}
+.about-page .contact-link-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: var(--space-4);
+}
+.about-page .contact-link-text strong {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.about-page .contact-link-text small {
+  margin-top: var(--space-1);
+  color: var(--subtle);
+  font-size: var(--text-caption);
+  overflow-wrap: anywhere;
+}
+.about-page .contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--accent-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+/* ---- Responsive ----------------------------------------------------------------------------- */
+@media (max-width: 999px) {
+  /* the formation sits under the headline, as large as the column allows */
+  .about-page .about-hero {
+    min-height: 0;
+  }
+  .about-page .about-hero > .container {
+    order: 1;
+  }
+  .about-page .about-hero .page-hero-copy {
+    max-width: 54rem;
+  }
+  .about-page .about-formation {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    align-self: center;
+    width: min(100% - 2 * var(--gutter), 560px);
+    margin-top: clamp(40px, 7vw, 64px);
+  }
+  .about-page .about-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-page .about-author {
+    position: relative;
+    top: auto;
+  }
+  .about-page .contact-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .about-page .about-hero::before {
+    inset: 30% -40% -10% -20%;
+  }
+  .about-page .about-bento,
+  .about-page .family-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-page .about-principle:first-child {
+    grid-row: auto;
+  }
+  .about-page .about-principle:first-child .pr-stage {
+    min-height: 220px;
+  }
+  .about-page .about-author {
+    padding: var(--space-6);
+  }
+  .about-page .about-monogram {
+    width: 64px;
+    height: 64px;
+    font-size: 1.375rem;
+  }
+  .about-page .about-author-stats strong {
+    font-size: 1.625rem;
+  }
+  .about-page .about-manifesto {
+    margin-top: var(--space-8);
+    padding-left: var(--space-5);
+  }
+  .about-page .about-approach {
+    margin-top: var(--space-8);
+    padding-top: var(--space-7);
+  }
+  .about-page .about-approach p {
+    font-size: var(--text-body);
+  }
+  .about-page .contact-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-page .contact-links a {
+    min-height: 0;
+  }
+}

@@ -7,6 +7,23 @@ log versions the repository as a whole.
 
 ## [Unreleased]
 
+### Changed
+
+- **Ecosystem site motion redesign** (`apps/ecosystem`, branch `feat/motion-redesign`): new design
+  language and motion system without an animation library (reveal-on-scroll, kinetic headlines,
+  pointer spotlight, data beams, scroll timelines, cross-document view transitions, circular theme
+  reveal), redesigned shell, home, product pages, editorial pages and demos. Contract in
+  `apps/ecosystem/MOTION.md`; details, validation and limits in
+  `documentation/implementation/ecosystem-v03-motion.md`.
+- Per-locale font preloads (Geist and Geist Mono; cyrillic for RU, cyrillic + cyrillic-ext for
+  KZ) and `em` instead of `ch` measures: layout shift 0 on all 30 pages.
+- Terminal demo follows the product brief: agentless server metrics in the status bar, labels
+  marked as translated for the preview.
+
+### Fixed
+
+- Home and product bento styles no longer override each other (area-scoped class names).
+
 ## [0.1.0] - 2026-12-03
 
 Initial JAFARI ecosystem web platform.

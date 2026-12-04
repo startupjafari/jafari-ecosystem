@@ -1,0 +1,382 @@
+/*
+ * Motion primitives. API and rules: apps/ecosystem/MOTION.md.
+ * Everything that moves lives under `prefers-reduced-motion: no-preference`; the reduce block at
+ * the end is the calm alternative. Hiding before a reveal only happens under `html.motion-ready`
+ * (set by the client), so the server HTML and no-JS visits always show all content.
+ */
+
+/* ---- Keyframes ------------------------------------------------------------------------------ */
+@keyframes jf-rise {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+}
+@keyframes jf-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0);
+  }
+}
+@keyframes jf-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes jf-left {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--reveal-distance) * -1.2), 0, 0);
+  }
+}
+@keyframes jf-right {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--reveal-distance) * 1.2), 0, 0);
+  }
+}
+@keyframes jf-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes jf-blur {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate3d(0, calc(var(--reveal-distance) * 0.5), 0);
+  }
+}
+@keyframes jf-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, calc(var(--reveal-distance) * 0.6), 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes jf-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes jf-beam {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes jf-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+@keyframes jf-parallax {
+  from {
+    transform: translate3d(0, var(--parallax, 40px), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--parallax, 40px) * -1), 0);
+  }
+}
+@keyframes jf-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes jf-vt-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+@keyframes jf-vt-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+/* ---- Kinetic text (SplitText) --------------------------------------------------------------- */
+.kinetic-line {
+  display: block;
+}
+.kinetic-word {
+  display: inline-block;
+  overflow: clip;
+  /* room for descenders and diacritics (Ә, Қ, й) inside the mask, without changing the line box */
+  padding-block: 0.1em 0.16em;
+  margin-block: -0.1em -0.16em;
+}
+.kinetic-word > span {
+  display: inline-block;
+}
+
+/* ---- Spotlight (data-spotlight) ------------------------------------------------------------- */
+[data-spotlight]:not([data-spotlight='vars']) {
+  position: relative;
+}
+[data-spotlight]:not([data-spotlight='vars'])::before,
+[data-spotlight]:not([data-spotlight='vars'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+/* a soft light that follows the pointer */
+[data-spotlight]:not([data-spotlight='vars'])::before {
+  background: radial-gradient(
+    var(--spotlight-size, 420px) circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--accent) 9%, transparent),
+    transparent 65%
+  );
+}
+/* …and the hairline border lit near the pointer */
+[data-spotlight]:not([data-spotlight='vars'])::after {
+  padding: 1px;
+  background: radial-gradient(
+    calc(var(--spotlight-size, 420px) * 0.6) circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--accent) 75%, transparent),
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+[data-spotlight][data-pointer]::before,
+[data-spotlight][data-pointer]::after {
+  opacity: 1;
+}
+
+/* ---- Utility classes ------------------------------------------------------------------------ */
+/* Hairline with the four product colours, e.g. under a header or along a diagram edge. */
+.ecosystem-hairline {
+  height: 1px;
+  background: var(--ecosystem-gradient);
+  opacity: 0.6;
+}
+/* Grid texture for hero and diagram areas (never behind body text). */
+.grid-texture {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+}
+/* SVG data beam: <path class="beam" pathLength="100" /> over a static path. */
+.beam {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Kinetic headlines --------------------------------------------------------------------- */
+  /* trigger="load": CSS only, starts with the first paint (html.js is set before paint). */
+  html.js [data-kinetic='load'] .kinetic-word > span {
+    animation: jf-rise var(--dur-kinetic) var(--ease-out-expo)
+      calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--kinetic-step)) backwards;
+  }
+  /* trigger="reveal": words wait below their masks until the heading scrolls in. */
+  html.motion-ready [data-reveal='words']:not([data-revealed]) .kinetic-word > span {
+    transform: translate3d(0, 108%, 0);
+  }
+  html.motion-ready [data-reveal='words'][data-revealed='in'] .kinetic-word > span {
+    animation: jf-rise var(--dur-kinetic) var(--ease-out-expo)
+      calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--kinetic-step)) backwards;
+  }
+
+  /* ---- Reveal system ------------------------------------------------------------------------- */
+  html.motion-ready
+    [data-reveal]:not([data-reveal='words'], [data-reveal='draw']):not([data-revealed]),
+  html.motion-ready [data-reveal-stagger]:not([data-revealed]) > * {
+    opacity: 0;
+  }
+  html.motion-ready [data-reveal][data-revealed='in'],
+  html.motion-ready [data-reveal-stagger][data-revealed='in'] > * {
+    animation: jf-fade-up var(--dur-reveal) var(--ease-out-expo) var(--reveal-delay, 0ms) backwards;
+  }
+  html.motion-ready [data-reveal-stagger][data-revealed='in'] > * {
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--reveal-i, 0) * var(--stagger));
+  }
+  html.motion-ready [data-reveal='fade'][data-revealed='in'],
+  html.motion-ready [data-reveal-stagger='fade'][data-revealed='in'] > * {
+    animation-name: jf-fade;
+  }
+  html.motion-ready [data-reveal='mask'][data-revealed='in'],
+  html.motion-ready [data-reveal-stagger='mask'][data-revealed='in'] > * {
+    animation-name: jf-mask;
+  }
+  html.motion-ready [data-reveal='scale'][data-revealed='in'],
+  html.motion-ready [data-reveal-stagger='scale'][data-revealed='in'] > * {
+    animation-name: jf-scale;
+  }
+  html.motion-ready [data-reveal='blur'][data-revealed='in'],
+  html.motion-ready [data-reveal-stagger='blur'][data-revealed='in'] > * {
+    animation-name: jf-blur;
+    animation-timing-function: var(--ease-out);
+  }
+  html.motion-ready [data-reveal='left'][data-revealed='in'],
+  html.motion-ready [data-reveal-stagger='left'][data-revealed='in'] > * {
+    animation-name: jf-left;
+  }
+  html.motion-ready [data-reveal='right'][data-revealed='in'],
+  html.motion-ready [data-reveal-stagger='right'][data-revealed='in'] > * {
+    animation-name: jf-right;
+  }
+  html.motion-ready [data-reveal='words'][data-revealed='in'] {
+    animation: none;
+  }
+
+  /* ---- SVG path drawing: <svg data-reveal="draw"><path pathLength="1" …/></svg> --------------- */
+  html.motion-ready [data-reveal='draw'] [pathLength='1'] {
+    stroke-dasharray: 1;
+  }
+  html.motion-ready [data-reveal='draw']:not([data-revealed]) [pathLength='1'] {
+    stroke-dashoffset: 1;
+  }
+  html.motion-ready [data-reveal='draw'][data-revealed='in'] {
+    animation: none;
+  }
+  html.motion-ready [data-reveal='draw'][data-revealed='in'] [pathLength='1'] {
+    animation: jf-draw var(--dur-draw, 1.2s) var(--ease-in-out)
+      calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--stagger)) backwards;
+  }
+  /* the same, on load and without JS: <svg data-draw="load"> */
+  html.js [data-draw='load'] [pathLength='1'] {
+    stroke-dasharray: 1;
+    animation: jf-draw var(--dur-draw, 1.2s) var(--ease-in-out)
+      calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--stagger)) backwards;
+  }
+
+  /* ---- Data beams (loops pause off-screen: put data-loop on an ancestor) --------------------- */
+  .beam {
+    opacity: 1;
+    animation: jf-beam var(--beam-duration, 2.8s) linear var(--beam-delay, 0s) infinite;
+  }
+  .pulse {
+    animation: jf-pulse 2.4s var(--ease-in-out) infinite;
+  }
+  [data-loop]:not([data-inview]) *,
+  [data-loop]:not([data-inview])::before,
+  [data-loop]:not([data-inview])::after {
+    animation-play-state: paused !important;
+  }
+
+  /* ---- Pointer: magnetic and tilt (values from src/motion/pointer.ts) ------------------------- */
+  [data-magnetic] {
+    translate: calc(var(--magnetic-x, 0) * var(--magnetic-pull, 6px))
+      calc(var(--magnetic-y, 0) * var(--magnetic-pull, 6px));
+    transition: translate var(--dur-slower) var(--ease-spring);
+  }
+  [data-magnetic][data-pointer] {
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease-out);
+  }
+  [data-tilt] {
+    transform: perspective(1100px) rotateX(calc(var(--tilt-x, 0) * var(--tilt-max, 3deg)))
+      rotateY(calc(var(--tilt-y, 0) * var(--tilt-max, 3deg)));
+    transition: transform var(--dur-slower) var(--ease-spring-soft);
+  }
+  [data-tilt][data-pointer] {
+    transition-duration: var(--dur-base);
+  }
+
+  /* ---- Cross-document view transitions ------------------------------------------------------- */
+  /* The opt-in itself is top-level (below): nested in this @media block, Chromium sometimes
+     reports "opt-in disabled" on the incoming page and skips the transition. */
+  ::view-transition-old(root) {
+    animation: jf-vt-out var(--dur-base) var(--ease-exit) both;
+  }
+  ::view-transition-new(root) {
+    animation: jf-vt-in var(--dur-slow) var(--ease-out) both;
+  }
+  [data-vt='hero'] {
+    view-transition-name: page-hero;
+  }
+  ::view-transition-group(page-hero) {
+    animation-duration: 0s;
+  }
+  ::view-transition-old(page-hero) {
+    animation: jf-vt-out var(--dur-base) var(--ease-exit) both;
+  }
+  ::view-transition-new(page-hero) {
+    animation: jf-vt-in var(--dur-slower) var(--ease-out-expo) 60ms both;
+  }
+  /* Theme switch: the new theme grows as a circle from the toggle (src/motion/theme-transition.ts). */
+  html.theme-transition::view-transition-old(root),
+  html.theme-transition::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html.theme-transition::view-transition-new(root) {
+    z-index: 1;
+  }
+  html.theme-transition * {
+    view-transition-name: none !important;
+  }
+}
+
+/* Opt in to cross-document view transitions, except under reduced motion. */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* ---- Scroll-driven, only where supported (static fallback) ------------------------------------ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-parallax] {
+      animation: jf-parallax linear both;
+      animation-timeline: view();
+    }
+    .scroll-progress {
+      transform-origin: 0 50%;
+      animation: jf-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ---- Reduced motion: complete, calm alternative ----------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .beam {
+    opacity: 0;
+  }
+}

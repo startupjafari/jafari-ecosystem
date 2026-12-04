@@ -1,16 +1,40 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { locales, pages, render, seo, langTag, ORIGIN } from '../work/ecosystem-ssr/server.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
-const template = await readFile(resolve(dist, 'index.html'), 'utf8');
+const baseTemplate = await readFile(resolve(dist, 'index.html'), 'utf8');
+// Preload the Geist faces each locale renders above the fold, so the web fonts replace the
+// metric-matched fallback before the first paint as often as possible. Sans and mono (eyebrows,
+// labels) both appear in every hero. Latin everywhere; Cyrillic for RU and KZ; Kazakh letters
+// (ә ғ қ ң ө ұ ү һ) live in the cyrillic-ext subset, so KZ needs it too. The browser downloads
+// these files on every page of that locale anyway: preloading changes priority, not bytes.
+const assets = await readdir(resolve(dist, 'assets'));
+const face = (family, subset) =>
+  assets.find((f) => new RegExp(`^${family}-${subset}-wght-normal-.*\\.woff2$`).test(f));
+const subsets = {
+  en: ['latin'],
+  ru: ['latin', 'cyrillic'],
+  kz: ['latin', 'cyrillic', 'cyrillic-ext'],
+};
+const preload = (file) =>
+  file
+    ? `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`
+    : '';
+const templateFor = (locale) =>
+  baseTemplate.replace(
+    '<!--seo-->',
+    ['geist', 'geist-mono']
+      .flatMap((family) => subsets[locale].map((subset) => preload(face(family, subset))))
+      .join('') + '<!--seo-->',
+  );
 const langHref = (l, p = '') => `/${l}/${p ? p + '/' : ''}`;
 for (const locale of locales) {
   for (const page of pages) {
     const path = resolve(dist, locale, page, 'index.html');
     await mkdir(dirname(path), { recursive: true });
-    const html = template
+    const html = templateFor(locale)
       .replace('lang="en"', `lang="${langTag[locale]}"`)
       .replace('<!--seo-->', seo(locale, page))
       .replace('<!--app-->', render(locale, page));
@@ -19,7 +43,7 @@ for (const locale of locales) {
   const path = resolve(dist, locale, '404.html');
   await writeFile(
     path,
-    template
+    templateFor(locale)
       .replace('lang="en"', `lang="${langTag[locale]}"`)
       .replace('<!--seo-->', seo(locale, '404', false))
       .replace('<!--app-->', render(locale, '404', false)),
@@ -37,7 +61,7 @@ for (const page of pages.filter(Boolean)) {
 }
 await writeFile(
   resolve(dist, '404.html'),
-  template
+  templateFor('en')
     .replace('<!--seo-->', seo('en', '404', false))
     .replace('<!--app-->', render('en', '404', false)),
 );

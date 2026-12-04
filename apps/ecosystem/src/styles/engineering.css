@@ -1,0 +1,791 @@
+/*
+ * Engineering page. Loaded after editorial.css; every rule is scoped under .engineering-page.
+ * Tokens only. The page tells one story with one object: the four principles as an exploded
+ * stack of slabs (CSS 3D), annotated like a technical drawing.
+ *   hero     the slabs assemble, then separate; leader lines and a dimension line draw themselves;
+ *            a pointer tilt moves the drawing only (never a control)
+ *   scene    a sticky copy of the stack highlights the layer of the principle being read; a rail
+ *            in the four product colours fills up to it and a light travels down it with scroll
+ *   evidence cards with spotlight hairlines and the product's accent; numbers count up
+ *   closing  the stack collapses into one assembled block
+ * Server HTML, no JavaScript and reduced motion show the final, complete state.
+ */
+
+/* ---- The layer stack (shared by hero, scene and closing) ------------------------------------- */
+/* Every length inside is in cqi: 1cqi = 1 % of the drawing's width, so it scales as one piece. */
+.engineering-page .eng-stack {
+  --s: 44; /* slab edge */
+  --cx: 40; /* stack centre, x */
+  --cy: 50; /* stack centre, y */
+  --gap: 15; /* distance between slabs (exploded) */
+  --gap-tight: 2.6; /* distance between slabs (assembled) */
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 100 / 92;
+  pointer-events: none;
+  user-select: none;
+}
+/* a faint construction grid behind the drawing */
+.engineering-page .eng-stack::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 8cqi 8cqi;
+  background-position: center;
+  mask-image: radial-gradient(closest-side, var(--text) 30%, transparent);
+}
+/* the pointer tilt turns the whole (flattened) drawing */
+.engineering-page .eng-stack-tilt {
+  position: absolute;
+  inset: 0;
+  transform: perspective(360cqi) rotateX(calc(var(--ty, 0) * -5deg))
+    rotateY(calc(var(--tx, 0) * 7deg));
+}
+.engineering-page .eng-stage {
+  position: absolute;
+  left: calc((var(--cx) - var(--s) / 2) * 1cqi);
+  top: calc((var(--cy) - var(--s) / 2) * 1cqi);
+  width: calc(var(--s) * 1cqi);
+  height: calc(var(--s) * 1cqi);
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(-45deg);
+}
+/* soft light (dark) or shadow (light) under the stack */
+.engineering-page .eng-ground {
+  position: absolute;
+  inset: -26%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent);
+  transform: translateZ(calc((-1.5 * var(--gap) - 5) * 1cqi));
+}
+[data-theme='light'] .engineering-page .eng-ground {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--text) 10%, transparent),
+    transparent
+  );
+}
+.engineering-page .eng-layer {
+  --z: calc((1.5 - var(--i)) * var(--gap) * 1cqi);
+  --z-tight: calc((1.5 - var(--i)) * var(--gap-tight) * 1cqi);
+  --z-wide: calc((1.5 - var(--i)) * 15 * 1cqi);
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z));
+}
+.engineering-page .eng-slab {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--accent) 62%, transparent);
+  border-radius: calc(3.4 * 1cqi);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--accent) 16%, transparent), transparent 55%),
+    color-mix(in oklab, var(--surface) 80%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 10%, transparent),
+    0 0 calc(5 * 1cqi) calc(-0.5 * 1cqi) var(--accent-glow);
+}
+.engineering-page .eng-slab svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.engineering-page .eng-slab :is(path, rect, circle) {
+  vector-effect: non-scaling-stroke;
+}
+.engineering-page .eng-face-grid {
+  stroke: color-mix(in oklab, var(--accent) 26%, transparent);
+  stroke-width: 1;
+}
+.engineering-page .eng-face-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.engineering-page .eng-face-dot {
+  fill: var(--accent);
+}
+.engineering-page .eng-face-cell {
+  stroke: color-mix(in oklab, var(--accent) 55%, transparent);
+  stroke-width: 1;
+  fill: color-mix(in oklab, var(--accent) 8%, transparent);
+}
+.engineering-page .eng-face-fill {
+  fill: var(--accent);
+}
+.engineering-page .eng-face-mark {
+  fill: color-mix(in oklab, var(--accent) 18%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.engineering-page .eng-face-ring {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+/* Annotations: a flat overlay. The stage is orthographic, so the corners of slab i are at
+   x = cx ± 0.7071·s and y = cy − 0.866·(1.5 − i)·gap (all in cqi). */
+.engineering-page .eng-notes {
+  position: absolute;
+  inset: 0;
+}
+.engineering-page .eng-note {
+  --corner-l: calc(var(--cx) - var(--s) * 0.7071);
+  --corner-r: calc(var(--cx) + var(--s) * 0.7071);
+  position: absolute;
+  left: 0;
+  top: calc((var(--cy) - 0.866 * (1.5 - var(--i)) * var(--gap)) * 1cqi);
+  width: 100%;
+  height: 0;
+}
+/* leader line from the right corner of a slab; the label sits on it */
+.engineering-page .eng-callout-line {
+  position: absolute;
+  left: calc((var(--corner-r) + 1.4) * 1cqi);
+  top: 0;
+  width: calc((97 - var(--corner-r) - 1.4) * 1cqi);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in oklab, var(--accent) 22%, transparent)
+  );
+  transform-origin: 0 50%;
+}
+.engineering-page .eng-callout-dot {
+  position: absolute;
+  left: calc((var(--corner-r) + 1.4) * 1cqi - 3.5px);
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.engineering-page .eng-callout-text {
+  position: absolute;
+  left: calc((var(--corner-r) + 4) * 1cqi);
+  bottom: 7px;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.engineering-page .eng-callout-num {
+  color: var(--accent-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.engineering-page .eng-callout-name {
+  color: var(--text);
+  font-weight: 500;
+}
+/* extension line from the left corner of a slab to the dimension line */
+.engineering-page .eng-ext {
+  position: absolute;
+  left: calc((var(--corner-l) - 6.4) * 1cqi);
+  top: 0;
+  width: calc(5.4 * 1cqi);
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: 100% 50%;
+}
+.engineering-page .eng-dimension {
+  position: absolute;
+  left: calc((var(--cx) - var(--s) * 0.7071 - 5.2) * 1cqi);
+  top: calc((var(--cy) - 1.299 * var(--gap)) * 1cqi);
+  width: 1px;
+  height: calc(2.598 * var(--gap) * 1cqi);
+}
+.engineering-page .eng-dimension > i {
+  position: absolute;
+  inset: 0;
+  background: var(--muted);
+  transform-origin: 50% 100%;
+}
+/* ticks at both ends of the dimension line */
+.engineering-page .eng-dimension > i::before,
+.engineering-page .eng-dimension > i::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  width: 9px;
+  height: 1px;
+  background: var(--muted);
+}
+.engineering-page .eng-dimension > i::before {
+  top: 0;
+}
+.engineering-page .eng-dimension > i::after {
+  bottom: 0;
+}
+.engineering-page .eng-dimension-label {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--muted);
+  font-size: var(--text-micro);
+  white-space: nowrap;
+}
+.engineering-page .eng-figure {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--subtle);
+  font-size: var(--text-caption);
+}
+.engineering-page .eng-figure::before {
+  content: '';
+  width: calc(6 * 1cqi);
+  height: 1px;
+  background: var(--line-strong);
+}
+
+/* ---- Hero ------------------------------------------------------------------------------------- */
+.engineering-page .eng-hero-art {
+  pointer-events: none;
+}
+.engineering-page .eng-stack-hero .eng-stack-tilt {
+  transition: transform var(--dur-slower) var(--ease-out);
+}
+@media (min-width: 1000px) {
+  .engineering-page .eng-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(660px, 46vw, 840px);
+  }
+  .engineering-page .eng-hero > .page-hero-inner {
+    width: min(var(--container), 100% - 2 * var(--gutter));
+  }
+  .engineering-page .eng-hero .page-hero-copy {
+    max-width: min(54rem, 50%);
+  }
+  .engineering-page .eng-hero-art {
+    position: absolute;
+    z-index: -1;
+    top: calc(var(--header-h) + var(--space-6));
+    bottom: var(--space-6);
+    right: max(var(--gutter), calc((100% - var(--container)) / 2));
+    width: min(720px, 44vw);
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* ---- Principles: sticky stack + rail ---------------------------------------------------------- */
+.engineering-page .eng-scene-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.engineering-page .eng-scene-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-9));
+}
+.engineering-page .eng-stack-scene {
+  --cx: 38;
+}
+.engineering-page .eng-stack-scene :is(.eng-layer, .eng-slab, .eng-note) {
+  transition:
+    translate var(--dur-slower) var(--ease-spring-soft),
+    opacity var(--dur-slow) var(--ease-standard),
+    border-color var(--dur-slow) var(--ease-standard),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+/* the layer of the principle being read lifts and lights up; the others step back */
+.engineering-page .eng-stack[data-active] .eng-layer:not([data-current]) .eng-slab {
+  opacity: 0.4;
+}
+.engineering-page .eng-stack[data-active] .eng-note:not([data-current]) {
+  opacity: 0.5;
+}
+.engineering-page .eng-layer[data-current] {
+  translate: 0 0 calc(4 * 1cqi);
+}
+.engineering-page .eng-note[data-current] {
+  translate: 0 calc(-3.464 * 1cqi); /* the same lift, projected */
+}
+.engineering-page .eng-layer[data-current] .eng-slab {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 24%, transparent),
+    0 0 calc(9 * 1cqi) calc(-0.5 * 1cqi) color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+.engineering-page .eng-track {
+  --marker: 48px;
+  --step-pad: clamp(32px, 5vw, 72px);
+  position: relative;
+}
+.engineering-page .eng-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.engineering-page .eng-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker) minmax(0, 1fr);
+  gap: var(--space-7);
+  padding-block: var(--step-pad);
+}
+.engineering-page .eng-step + .eng-step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--marker) + var(--space-7));
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+/* the rail runs from the first marker to the last */
+.engineering-page .eng-rail {
+  position: absolute;
+  top: calc(var(--step-pad) + var(--marker) / 2);
+  bottom: calc(var(--step-pad) + var(--marker) / 2);
+  left: calc(var(--marker) / 2 - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--line);
+  overflow: clip;
+}
+.engineering-page .eng-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--charts), var(--storage), var(--nano), var(--terminal));
+  transform-origin: 50% 0;
+  transform: scaleY(var(--fill, 1));
+  transition: transform var(--dur-reveal) var(--ease-out-expo);
+}
+/* the travelling light: a short streak with a bright head, moved by scroll (see below) */
+.engineering-page .eng-rail-comet {
+  --comet: var(--text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 0,
+    color-mix(in oklab, var(--comet) 14%, transparent) 6%,
+    var(--comet) 11.6%,
+    transparent 12%
+  );
+  opacity: 0;
+}
+[data-theme='light'] .engineering-page .eng-rail-comet {
+  --comet: var(--brand);
+}
+.engineering-page .eng-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  font-size: 0.9375rem;
+  transition: box-shadow var(--dur-slow) var(--ease-standard);
+}
+.engineering-page .eng-step[data-state='active'] .eng-marker {
+  box-shadow:
+    0 0 0 6px var(--accent-soft),
+    0 10px 32px -6px var(--accent-glow);
+}
+.engineering-page .eng-step-body {
+  padding-top: var(--space-1);
+}
+.engineering-page .eng-step h3 {
+  max-width: 15em;
+  color: var(--text);
+  font-size: clamp(1.5rem, 1.08rem + 1.5vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
+  transition: color var(--dur-slow) var(--ease-standard);
+}
+.engineering-page .eng-track[data-spy] .eng-step[data-state='next'] h3 {
+  color: var(--muted);
+}
+.engineering-page .eng-step-text {
+  max-width: 30.35em; /* ≈ 46 Geist characters */
+  margin-top: var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-lead);
+  line-height: 1.65;
+}
+
+/* ---- Evidence --------------------------------------------------------------------------------- */
+.engineering-page .eng-evidence {
+  background: linear-gradient(180deg, var(--bg-subtle), var(--bg));
+}
+.engineering-page .eng-ev-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.engineering-page .eng-ev-card {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  padding: clamp(24px, 2.6vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--accent-soft), transparent 70%), var(--surface);
+  box-shadow: var(--edge-highlight);
+}
+/* the accent hairline along the top edge, with a soft glow under it */
+.engineering-page .eng-ev-glow {
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 24px 2px var(--accent-glow);
+  pointer-events: none;
+}
+.engineering-page .eng-ev-product {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+.engineering-page .eng-ev-value {
+  display: block;
+  margin-top: var(--space-9);
+  color: var(--accent-text);
+  font-size: clamp(2.5rem, 1.7rem + 2.2vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.engineering-page .eng-ev-value:not(:has(.eng-ev-unit)) {
+  font-size: clamp(1.875rem, 1.4rem + 1.3vw, 2.5rem);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.5; /* matches the line box of the numeric values */
+}
+.engineering-page .eng-ev-unit {
+  margin-left: 0.18em;
+  color: var(--muted);
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.engineering-page .eng-ev-card h3 {
+  margin-top: var(--space-5);
+  font-size: 1.0625rem;
+  letter-spacing: -0.015em;
+}
+.engineering-page .eng-ev-note {
+  flex: 1;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-small);
+}
+.engineering-page .eng-ev-conditions {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--subtle);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+.engineering-page .eng-ev-card .text-link {
+  align-self: flex-start;
+  margin-top: var(--space-5);
+  font-size: var(--text-small);
+}
+
+/* ---- Closing ---------------------------------------------------------------------------------- */
+.engineering-page .eng-closing {
+  padding-block: var(--section-y);
+}
+.engineering-page .eng-closing-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 72px);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius-xl) + 8px);
+  background:
+    radial-gradient(60% 90% at 20% 50%, var(--accent-soft), transparent 70%),
+    linear-gradient(160deg, var(--surface-2), var(--surface) 55%);
+  box-shadow: var(--edge-highlight), var(--shadow-lg);
+}
+.engineering-page .eng-closing-hairline {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.engineering-page .eng-stack-closing {
+  --cx: 50;
+  --cy: 50;
+  --s: 62;
+  --gap: var(--gap-tight);
+  aspect-ratio: 100 / 76;
+}
+/* the J lies on the top slab, turned to read along the isometric axis */
+.engineering-page .eng-stack-closing .eng-layer:first-of-type svg {
+  rotate: 45deg;
+}
+/* a light that runs over the assembled block once it locks */
+.engineering-page .eng-stack-closing .eng-layer:first-of-type .eng-slab::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  box-shadow:
+    0 0 calc(6 * 1cqi) var(--accent-glow),
+    inset 0 0 calc(4 * 1cqi) var(--accent-soft);
+  opacity: 0;
+}
+.engineering-page .eng-closing-copy h2 {
+  max-width: 15.6em; /* ≈ 23 Geist characters */
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-display);
+}
+.engineering-page .eng-closing-copy .eyebrow {
+  margin-bottom: var(--space-5);
+}
+.engineering-page .eng-closing-copy .lead {
+  max-width: 34em;
+  margin-top: var(--space-5);
+}
+.engineering-page .eng-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* ---- Motion ----------------------------------------------------------------------------------- */
+@keyframes eng-drop {
+  from {
+    translate: 0 0 calc(34 * 1cqi);
+  }
+}
+@keyframes eng-explode {
+  from {
+    transform: translateZ(var(--z-tight));
+  }
+}
+@keyframes eng-collapse {
+  from {
+    transform: translateZ(var(--z-wide));
+  }
+}
+@keyframes eng-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes eng-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes eng-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes eng-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes eng-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes eng-flash {
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes eng-comet {
+  from {
+    transform: translate3d(0, -12%, 0);
+  }
+  to {
+    transform: translate3d(0, 88%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero, on load (CSS only, from the first paint): drop in bottom-first, separate, annotate. */
+  html.js .engineering-page .eng-stack-hero {
+    --t-drop: var(--dur-base);
+    --t-explode: calc(var(--dur-slower) * 2);
+    --t-annotate: calc(var(--dur-slower) * 2 + var(--dur-kinetic));
+  }
+  html.js .engineering-page .eng-stack-hero .eng-layer {
+    animation:
+      eng-drop var(--dur-slower) var(--ease-out-expo)
+        calc(var(--t-drop) + (3 - var(--i)) * var(--stagger) * 2) backwards,
+      eng-explode calc(var(--dur-kinetic) * 1.3) var(--ease-spring-soft) var(--t-explode) backwards;
+  }
+  html.js .engineering-page .eng-stack-hero .eng-slab {
+    animation: eng-fade var(--dur-slow) var(--ease-out)
+      calc(var(--t-drop) + (3 - var(--i)) * var(--stagger) * 2) backwards;
+  }
+  html.js .engineering-page .eng-stack-hero .eng-ground {
+    animation: eng-fade var(--dur-kinetic) var(--ease-out) var(--t-explode) backwards;
+  }
+  html.js .engineering-page .eng-stack-hero :is(.eng-callout-line, .eng-ext) {
+    animation: eng-draw-x var(--dur-slower) var(--ease-out-expo)
+      calc(var(--t-annotate) + var(--i) * var(--stagger) * 2) backwards;
+  }
+  html.js .engineering-page .eng-stack-hero .eng-callout-dot {
+    animation:
+      eng-pop var(--dur-slow) var(--ease-spring)
+        calc(var(--t-annotate) + var(--i) * var(--stagger) * 2) backwards,
+      jf-pulse calc(var(--dur-slower) * 5) var(--ease-in-out)
+        calc(var(--t-annotate) + var(--dur-reveal) + var(--i) * var(--dur-slower)) infinite;
+  }
+  html.js .engineering-page .eng-stack-hero .eng-callout-text {
+    animation: eng-wipe var(--dur-slower) var(--ease-out-expo)
+      calc(var(--t-annotate) + var(--dur-base) + var(--i) * var(--stagger) * 2) backwards;
+  }
+  html.js .engineering-page .eng-stack-hero .eng-dimension > i {
+    animation: eng-draw-y var(--dur-reveal) var(--ease-out-expo)
+      calc(var(--t-annotate) + var(--stagger) * 8) backwards;
+  }
+  html.js .engineering-page .eng-stack-hero :is(.eng-dimension-label, .eng-figure) {
+    animation: eng-fade var(--dur-slower) var(--ease-out)
+      calc(var(--t-annotate) + var(--dur-reveal)) backwards;
+  }
+
+  /* Scene: only the current layer's anchor breathes (paused off-screen by data-loop). */
+  .engineering-page .eng-stack-scene .eng-note[data-current] .eng-callout-dot {
+    animation: jf-pulse calc(var(--dur-slower) * 4) var(--ease-in-out) infinite;
+  }
+
+  /* Closing: the exploded stack collapses into one block when it scrolls in. */
+  html.motion-ready .engineering-page .eng-closing-art[data-revealed='in'] .eng-layer {
+    animation: eng-collapse calc(var(--dur-kinetic) * 1.4) var(--ease-out-expo)
+      calc(var(--dur-slow) + (3 - var(--i)) * var(--stagger)) backwards;
+  }
+  html.motion-ready
+    .engineering-page
+    .eng-closing-art[data-revealed='in']
+    .eng-layer:first-of-type
+    .eng-slab::after {
+    animation: eng-flash calc(var(--dur-kinetic) * 1.6) var(--ease-in-out)
+      calc(var(--dur-slow) + var(--dur-kinetic)) both;
+  }
+  html.motion-ready .engineering-page .eng-closing-art[data-revealed='in'] .eng-ground {
+    animation: eng-fade var(--dur-kinetic) var(--ease-out) var(--dur-slower) backwards;
+  }
+}
+
+/* The travelling light: scroll-driven where supported (static rail elsewhere). Its head is at
+   the reading line (55 % of the viewport) from the first marker to the last. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .engineering-page .eng-track {
+      view-timeline: --eng-track block;
+    }
+    .engineering-page .eng-track[data-spy] .eng-rail-comet {
+      opacity: 1;
+      animation: eng-comet linear both;
+      animation-timeline: --eng-track;
+      animation-range: entry 45vh exit 45vh;
+    }
+  }
+}
+
+/* ---- Responsive ------------------------------------------------------------------------------- */
+@media (min-width: 1000px) {
+  /* each principle gets time on screen while the sticky stack follows */
+  .engineering-page .eng-step {
+    min-height: 44vh;
+  }
+}
+@media (max-width: 999px) {
+  /* the drawing follows the headline instead of sitting beside it */
+  .engineering-page .eng-hero {
+    display: flex;
+    flex-direction: column;
+  }
+  .engineering-page .eng-hero-art {
+    order: 1;
+    width: min(100% - 2 * var(--gutter), 600px);
+    margin: var(--space-9) auto 0;
+  }
+  .engineering-page .eng-scene-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .engineering-page .eng-scene-sticky {
+    display: none;
+  }
+  .engineering-page .eng-ev-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .engineering-page .eng-closing-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .engineering-page .eng-closing-art {
+    width: min(100%, 420px);
+  }
+}
+@media (max-width: 700px) {
+  .engineering-page .eng-track {
+    --marker: 40px;
+  }
+  .engineering-page .eng-step {
+    gap: var(--space-4);
+  }
+  .engineering-page .eng-step + .eng-step::before {
+    left: calc(var(--marker) + var(--space-4));
+  }
+  .engineering-page .eng-step-text {
+    font-size: var(--text-body);
+  }
+  .engineering-page .eng-ev-value {
+    margin-top: var(--space-6);
+  }
+}
+/* narrow drawings: a smaller stack further left, so the labels fit; no dimension line */
+@container (max-width: 480px) {
+  .engineering-page .eng-stack:not(.eng-stack-closing) .eng-stack-tilt {
+    --s: 40;
+    --cx: 29;
+  }
+  .engineering-page .eng-callout-text {
+    font-size: var(--text-micro);
+  }
+  .engineering-page :is(.eng-dimension, .eng-ext) {
+    display: none;
+  }
+}

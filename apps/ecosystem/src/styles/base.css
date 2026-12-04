@@ -1,0 +1,329 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+/* Base element styles, global backdrop and typographic utilities. */
+/*
+ * Metric-matched fallback for Geist Sans (values from packages/design-system/src/styles.css). Until the web font arrives, text is set in
+ * Arial (or a metric-compatible clone) scaled to Geist's advance widths and vertical
+ * metrics, so lines do not rewrap when Geist swaps in (layout shift / CLS).
+ * Measured in Chromium against Geist Variable 1.x: width ratio 1.026 at 400, 1.052
+ * at 500, 1.0 at 600+ (vs the bold face); ascent 1.005 em, descent 0.295 em.
+ * Overrides are divided by size-adjust because the browser applies both.
+ */
+@font-face {
+  font-family: 'Geist Fallback';
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'),
+    local('Arimo'), local('Helvetica'), local('Nimbus Sans'), local('NimbusSans-Regular');
+  font-weight: 100 450;
+  size-adjust: 102.6%;
+  ascent-override: 97.95%;
+  descent-override: 28.75%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'),
+    local('Arimo'), local('Helvetica'), local('Nimbus Sans'), local('NimbusSans-Regular');
+  font-weight: 451 549;
+  size-adjust: 105.2%;
+  ascent-override: 95.53%;
+  descent-override: 28.04%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+    local('LiberationSans-Bold'), local('Arimo Bold'), local('Helvetica Bold'),
+    local('Nimbus Sans Bold'), local('NimbusSans-Bold');
+  font-weight: 550 900;
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+:root {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 28px);
+  interpolate-size: allow-keywords;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Global backdrop: a faint construction grid and one cool light at the top of every page. */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(1080px, 135vh);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 55% 42% at 50% -6%,
+      color-mix(in oklab, var(--brand) 11%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 50% 0 / 56px 56px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 50% 0 / 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 78%);
+}
+/* Fine grain, only on the page background (surfaces cover it). */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+svg {
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+img,
+svg {
+  max-width: 100%;
+}
+button,
+select,
+summary,
+a,
+input {
+  outline-offset: 3px;
+}
+*:focus-visible {
+  outline: 2px solid var(--accent);
+}
+::selection {
+  background: color-mix(in oklab, var(--accent) 80%, transparent);
+  color: var(--on-accent);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  font-weight: 600;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--text-h1);
+  letter-spacing: var(--tracking-display);
+}
+h2 {
+  font-size: var(--text-h2);
+}
+h3 {
+  font-size: var(--text-h3);
+  letter-spacing: -0.025em;
+}
+p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.narrow {
+  max-width: 700px;
+}
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.7;
+}
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.fine {
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.subtle {
+  color: var(--muted);
+}
+/*
+ * Eyebrow: a small glass pill above a heading. Sentence case, a glowing accent dot and a
+ * hairline border that runs from the accent into the line colour. One style for the whole site.
+ */
+.eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 13px 4px 11px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background:
+    linear-gradient(var(--accent-soft), var(--accent-soft)) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(
+        115deg,
+        color-mix(in oklab, var(--accent) 70%, transparent),
+        var(--line) 46%,
+        color-mix(in oklab, var(--accent) 30%, var(--line))
+      )
+      border-box;
+  box-shadow:
+    var(--edge-highlight),
+    0 10px 28px -18px var(--accent-glow);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--text);
+}
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 0 10px 1px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+/* a light sheen crosses the pill once as it scrolls into view */
+.eyebrow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in oklab, var(--text) 14%, transparent) 50%,
+    transparent 70%
+  );
+  translate: -110% 0;
+  pointer-events: none;
+}
+@keyframes eyebrow-sheen {
+  to {
+    translate: 110% 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .eyebrow::after {
+      animation: eyebrow-sheen linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 30%;
+    }
+  }
+}
+/* Numbers of cards, steps and principles: a mono numeral in a small accent chip. */
+.num-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25em;
+  height: 1.9em;
+  padding: 0 0.55em;
+  border: 1px solid transparent;
+  border-radius: 0.6em;
+  background:
+    linear-gradient(var(--accent-soft), var(--accent-soft)) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(140deg, var(--accent), var(--accent-edge) 60%) border-box;
+  box-shadow: var(--edge-highlight);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+/* Quiet meta label (group titles, captions): sentence case, sans, muted. */
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.tiny-square {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  margin-right: 10px;
+  border-radius: 1px;
+}
+@media (max-width: 700px) {
+  .eyebrow {
+    font-size: 0.75rem;
+    min-height: 28px;
+  }
+}

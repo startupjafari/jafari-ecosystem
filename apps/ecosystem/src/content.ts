@@ -178,7 +178,7 @@ export const en: Copy = {
     home: 'JAFARI home',
   },
   home: {
-    eyebrow: 'INDEPENDENT TOOLS. SHARED DNA.',
+    eyebrow: 'Independent tools. Shared DNA.',
     headline: ['Build boldly.', 'Keep control.'],
     lead: 'Visualize your data. Store it on your terms. Run AI locally. Connect to your infrastructure. Four tools, built with one engineering mindset.',
     explore: 'Explore the ecosystem',
@@ -285,7 +285,8 @@ export const en: Copy = {
     terminalTitle: 'Your next connection, in focus.',
     terminalLead: 'Explore a sample workflow without connecting to a real server.',
     terminalSteps: ['Connect', 'Run command', 'View metrics', 'Transfer file'],
-    terminalNote: 'Simulated session. No SSH connection or real command is executed.',
+    terminalNote:
+      'Simulated session. Labels are translated for this preview: the app interface is in Russian today. No SSH connection or real command is executed.',
     terminalStatus: 'Demo environment',
     complete: 'Complete',
     replay: 'Replay',
@@ -412,7 +413,7 @@ export const en: Copy = {
   },
   products: {
     charts: {
-      category: 'DATA VISUALIZATION',
+      category: 'Data visualization',
       headline: 'Give your data a clear voice.',
       summary:
         'A self-contained React chart library. Its own math core, SVG and Canvas renderers, and accessibility built in.',
@@ -442,7 +443,7 @@ export const en: Copy = {
       start: 'Install the package, then follow the first example in the README.',
     },
     storage: {
-      category: 'OBJECT STORAGE',
+      category: 'Object storage',
       headline: 'Your data. On your terms.',
       summary:
         'S3-compatible object storage written in Rust. Run it on your own infrastructure, with control over every object.',
@@ -466,7 +467,7 @@ export const en: Copy = {
       start: 'Choose Docker, Helm, a Linux archive or a source build in the installation guide.',
     },
     nano: {
-      category: 'LOCAL AI ENGINE',
+      category: 'Local AI engine',
       headline: 'Small footprint. Useful intelligence.',
       summary:
         'A CPU-first local engine that tries algorithms, specialists and knowledge before escalating to compact models.',
@@ -491,7 +492,7 @@ export const en: Copy = {
         'Build from source on Linux x86_64. Model-backed requests also need the documented llama.cpp runtime and a registered GGUF model.',
     },
     terminal: {
-      category: 'INFRASTRUCTURE & DEVOPS',
+      category: 'Infrastructure & DevOps',
       headline: 'Every connection. One workspace.',
       summary:
         'Local terminals, SSH, SFTP and tunnels on one Rust core. A desktop workspace and CLI for your infrastructure.',
@@ -508,10 +509,13 @@ export const en: Copy = {
       steps: [
         ['Choose a host', 'Select a server and inspect its connection details.'],
         ['Start a session', 'Use a local shell or connect over SSH.'],
-        ['Keep tools nearby', 'Inspect metrics, transfer files and manage tunnels.'],
+        [
+          'Keep tools nearby',
+          'Watch agentless server metrics in the status bar, transfer files and manage tunnels.',
+        ],
       ],
       requirements:
-        'No published installers yet. Linux is tested; Windows and macOS have CI builds only. Builds are unsigned. Licence not chosen.',
+        'No published installers yet. Linux has automated tests; Windows and macOS have CI builds only. Builds are unsigned. Licence not chosen.',
       start:
         'Install the repository’s Rust, Node and platform dependencies, then run the desktop app from source.',
     },
@@ -535,7 +539,7 @@ export const ru: Copy = {
     home: 'Главная JAFARI',
   },
   home: {
-    eyebrow: 'САМОСТОЯТЕЛЬНЫЕ ИНСТРУМЕНТЫ. ОБЩИЕ ПРИНЦИПЫ.',
+    eyebrow: 'Самостоятельные инструменты. Общие принципы.',
     headline: ['Создавайте смело.', 'Управляйте сами.'],
     lead: 'Визуализируйте данные. Храните их на своих условиях. Запускайте ИИ локально. Подключайтесь к инфраструктуре. Четыре инструмента с единым подходом к разработке.',
     explore: 'Открыть экосистему',
@@ -648,7 +652,7 @@ export const ru: Copy = {
     terminalLead: 'Изучите пример рабочего процесса без подключения к реальному серверу.',
     terminalSteps: ['Подключение', 'Команда', 'Метрики', 'Передача файла'],
     terminalNote:
-      'Смоделированная сессия. SSH-подключение не создаётся, реальные команды не выполняются.',
+      'Смоделированная сессия; подписи упрощены для превью, интерфейс приложения — на русском. SSH-подключение не создаётся, реальные команды не выполняются.',
     terminalStatus: 'Демонстрационная среда',
     complete: 'Завершено',
     replay: 'Повторить',
@@ -783,7 +787,7 @@ export const ru: Copy = {
   },
   products: {
     charts: {
-      category: 'ВИЗУАЛИЗАЦИЯ ДАННЫХ',
+      category: 'Визуализация данных',
       headline: 'Дайте данным ясный голос.',
       summary:
         'Самостоятельная библиотека графиков для React. Собственное математическое ядро, отрисовка SVG и Canvas и встроенная доступность.',
@@ -813,7 +817,7 @@ export const ru: Copy = {
       start: 'Установите пакет и следуйте первому примеру в README.',
     },
     storage: {
-      category: 'ОБЪЕКТНОЕ ХРАНИЛИЩЕ',
+      category: 'Объектное хранилище',
       headline: 'Ваши данные. Ваши условия.',
       summary:
         'S3-совместимое объектное хранилище на Rust. Работает на вашей инфраструктуре и даёт контроль над каждым объектом.',
@@ -838,7 +842,7 @@ export const ru: Copy = {
         'Выберите Docker, Helm, архив Linux или сборку из исходного кода в руководстве по установке.',
     },
     nano: {
-      category: 'ДВИЖОК ЛОКАЛЬНОГО ИИ',
+      category: 'Движок локального ИИ',
       headline: 'Меньше ресурсов. Больше пользы.',
       summary:
         'Локальный движок с приоритетом CPU. Пробует алгоритмы, специалистов и знания до перехода к компактным моделям.',
@@ -872,7 +876,7 @@ export const ru: Copy = {
         'Соберите из исходного кода на Linux x86_64. Для запросов к модели также нужны описанный runtime llama.cpp и зарегистрированная модель GGUF.',
     },
     terminal: {
-      category: 'ИНФРАСТРУКТУРА И DEVOPS',
+      category: 'Инфраструктура и DevOps',
       headline: 'Все подключения. Одно рабочее место.',
       summary:
         'Локальные терминалы, SSH, SFTP и туннели на едином ядре Rust. Настольное приложение и CLI для вашей инфраструктуры.',
@@ -897,11 +901,11 @@ export const ru: Copy = {
         ['Начните сессию', 'Используйте локальную оболочку или подключитесь по SSH.'],
         [
           'Держите инструменты рядом',
-          'Смотрите метрики, передавайте файлы и управляйте туннелями.',
+          'Следите за метриками сервера без агента в строке состояния, передавайте файлы и управляйте туннелями.',
         ],
       ],
       requirements:
-        'Опубликованных установщиков пока нет. Linux проверен; для Windows и macOS есть только сборки CI. Сборки не подписаны. Лицензия не выбрана.',
+        'Опубликованных установщиков пока нет. Для Linux есть автотесты; для Windows и macOS — только сборки CI. Сборки не подписаны. Лицензия не выбрана.',
       start:
         'Установите зависимости Rust, Node и вашей платформы по инструкции репозитория, затем запустите приложение из исходного кода.',
     },
@@ -925,7 +929,7 @@ export const kz: Copy = {
     home: 'JAFARI басты беті',
   },
   home: {
-    eyebrow: 'ДЕРБЕС ҚҰРАЛДАР. ОРТАҚ ҚАҒИДАЛАР.',
+    eyebrow: 'Дербес құралдар. Ортақ қағидалар.',
     headline: ['Батыл жасаңыз.', 'Басқару өзіңізде.'],
     lead: 'Деректерді көрнекі көрсетіңіз. Өз шарттарыңызбен сақтаңыз. Жасанды интеллектіні жергілікті іске қосыңыз. Инфрақұрылымға қосылыңыз. Бір инженерлік ұстанымға негізделген төрт құрал.',
     explore: 'Экожүйені ашу',
@@ -1038,7 +1042,8 @@ export const kz: Copy = {
     terminalTitle: 'Келесі қосылым — назарда.',
     terminalLead: 'Нақты серверге қосылмай, жұмыс барысының үлгісін зерттеңіз.',
     terminalSteps: ['Қосылу', 'Команда', 'Көрсеткіштер', 'Файлды жіберу'],
-    terminalNote: 'Үлгіленген сессия. SSH қосылымы орнатылмайды, нақты командалар орындалмайды.',
+    terminalNote:
+      'Үлгіленген сессия. Белгілер осы көрсетілім үшін аударылған: қолданба интерфейсі әзірге тек орыс тілінде. SSH қосылымы орнатылмайды, нақты командалар орындалмайды.',
     terminalStatus: 'Көрсетілім ортасы',
     complete: 'Аяқталды',
     replay: 'Қайталау',
@@ -1170,7 +1175,7 @@ export const kz: Copy = {
   },
   products: {
     charts: {
-      category: 'ДЕРЕКТЕРДІ ВИЗУАЛДАУ',
+      category: 'Деректерді визуалдау',
       headline: 'Деректеріңізді анық көрсетіңіз.',
       summary:
         'React үшін дербес графиктер кітапханасы. Өз математикалық ядросы, SVG және Canvas арқылы көрсету және кіріктірілген қолжетімділік.',
@@ -1200,7 +1205,7 @@ export const kz: Copy = {
       start: 'Пакетті орнатып, README ішіндегі алғашқы мысалды орындаңыз.',
     },
     storage: {
-      category: 'НЫСАНДЫҚ САҚТАУ ЖҮЙЕСІ',
+      category: 'Нысандық сақтау жүйесі',
       headline: 'Өз деректеріңіз. Өз шарттарыңыз.',
       summary:
         'Rust тілінде жазылған S3-үйлесімді нысандық сақтау жүйесі. Өз инфрақұрылымыңызда жұмыс істеп, әр нысанды басқаруға мүмкіндік береді.',
@@ -1228,7 +1233,7 @@ export const kz: Copy = {
         'Орнату нұсқаулығынан Docker, Helm, Linux мұрағатын немесе бастапқы кодтан жинауды таңдаңыз.',
     },
     nano: {
-      category: 'ЖЕРГІЛІКТІ ЖИ ҚОЗҒАЛТҚЫШЫ',
+      category: 'Жергілікті ЖИ қозғалтқышы',
       headline: 'Аз ресурс. Көп пайда.',
       summary:
         'CPU-ға басымдық беретін жергілікті қозғалтқыш. Ықшам модельдерге өтпес бұрын алгоритмдерді, мамандарды және білімді қолданып көреді.',
@@ -1262,7 +1267,7 @@ export const kz: Copy = {
         'Linux x86_64 ортасында бастапқы кодтан жинаңыз. Модель сұраулары үшін сипатталған llama.cpp орындау ортасы мен тіркелген GGUF моделі де қажет.',
     },
     terminal: {
-      category: 'ИНФРАҚҰРЫЛЫМ ЖӘНЕ DEVOPS',
+      category: 'Инфрақұрылым және DevOps',
       headline: 'Барлық қосылым. Бір жұмыс кеңістігі.',
       summary:
         'Бір Rust ядросындағы жергілікті терминалдар, SSH, SFTP және туннельдер. Инфрақұрылымыңызға арналған үстелдік қолданба мен CLI.',
@@ -1284,11 +1289,11 @@ export const kz: Copy = {
         ['Сессияны бастаңыз', 'Жергілікті қабықшаны пайдаланыңыз немесе SSH арқылы қосылыңыз.'],
         [
           'Құралдарды жақын ұстаңыз',
-          'Көрсеткіштерді қараңыз, файл жіберіңіз және туннельдерді басқарыңыз.',
+          'Күй жолағындағы агентсіз сервер метрикаларын қараңыз, файл жіберіңіз және туннельдерді басқарыңыз.',
         ],
       ],
       requirements:
-        'Жарияланған орнатқыштар әлі жоқ. Linux тексерілген; Windows пен macOS үшін тек CI жинақтары бар. Жинақтарға қол қойылмаған. Лицензия таңдалмаған.',
+        'Жарияланған орнатқыштар әлі жоқ. Linux үшін автотесттер бар; Windows пен macOS үшін тек CI жинақтары бар. Жинақтарға қол қойылмаған. Лицензия таңдалмаған.',
       start:
         'Репозиторий нұсқаулығына сай Rust, Node және платформа тәуелділіктерін орнатып, қолданбаны бастапқы кодтан іске қосыңыз.',
     },
