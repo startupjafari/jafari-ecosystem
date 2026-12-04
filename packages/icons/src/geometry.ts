@@ -104,21 +104,6 @@ export function polylineOutline(points: readonly Point[], w: number): string {
   return polygon([...offset(1), ...offset(-1).reverse()]);
 }
 
-/**
- * Pointy-top regular hexagon band centred on (cx, cy). `r` is the circumradius
- * of the outer edge; the band is `w` thick measured perpendicular to the sides.
- * The inner contour runs the other way, so nonzero and evenodd both work.
- */
-function hexagonBand(cx: number, cy: number, r: number, w: number): string {
-  const vertices = (radius: number): Point[] =>
-    Array.from({ length: 6 }, (_, k) => {
-      const a = ((60 * k - 90) * Math.PI) / 180;
-      return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)] as const;
-    });
-  const inner = r - w / Math.cos(Math.PI / 6);
-  return `${polygon(vertices(r))} ${polygon(vertices(inner).reverse())}`;
-}
-
 // ---------------------------------------------------------------------------
 // The JAFARI monogram: an uppercase J whose top bar is split into a module and
 // a bar. Path = bar + stem + semicircular hook; module = the detached block.
@@ -143,68 +128,30 @@ function monogram(): MarkGeometry {
   return { path, ...moduleAt(left, top, s, MODULE_RADIUS * 0.75) };
 }
 
-// Charts: a rising polyline (the series) ending at the module (the latest data point).
+// Every product is a legible J. The hook carries its product character;
+// the detached top-left module and shared 24-unit grid unify the family.
 function charts(): MarkGeometry {
   return {
-    path: polylineOutline(
-      [
-        [3.25, 19.75],
-        [9, 14],
-        [13, 17.5],
-        [18.75, 10.75],
-      ],
-      STROKE,
-    ),
-    ...moduleAt(17, MARGIN, MODULE),
+    path: 'M10.5 2 H20 V15.5 L14 22 L4.5 17.5 V12 H8 V15.5 L13.5 18 L16.5 14.5 V5.5 H10.5 Z',
+    ...moduleAt(4.5, 2, 3.5, 0.65),
   };
 }
-
-// Storage: an open container (a bucket) with one object resting inside it.
 function storage(): MarkGeometry {
-  const s = STROKE;
-  const xl = MARGIN + s / 2; // centre line of the left wall
-  const xr = GRID - MARGIN - s / 2;
-  const top = 2.5;
-  const yb = GRID - MARGIN - s / 2 - 0.5; // centre line of the floor
-  const r = 5; // centre-line corner radius
-  const ro = r + s / 2;
-  const ri = r - s / 2;
-  const path =
-    `M${fmt(xl - s / 2)} ${fmt(top)} V${fmt(yb - r)} A${fmt(ro)} ${fmt(ro)} 0 0 0 ${fmt(xl + r)} ${fmt(yb + s / 2)} ` +
-    `H${fmt(xr - r)} A${fmt(ro)} ${fmt(ro)} 0 0 0 ${fmt(xr + s / 2)} ${fmt(yb - r)} V${fmt(top)} H${fmt(xr - s / 2)} ` +
-    `V${fmt(yb - r)} A${fmt(ri)} ${fmt(ri)} 0 0 1 ${fmt(xr - r)} ${fmt(yb - s / 2)} H${fmt(xl + r)} ` +
-    `A${fmt(ri)} ${fmt(ri)} 0 0 1 ${fmt(xl + s / 2)} ${fmt(yb - r)} V${fmt(top)} Z`;
-  const floor = yb - s / 2;
   return {
-    path,
-    ...moduleAt((GRID - MODULE) / 2, floor - 2 - MODULE, MODULE),
+    path: 'M10.5 2 H20 V17 Q20 22 15 22 H9 Q4 22 4 17 V12 H7.5 V17 Q7.5 18.5 9 18.5 H15 Q16.5 18.5 16.5 17 V5.5 H10.5 Z',
+    ...moduleAt(4, 2, 3.5, 0.65),
   };
 }
-
-// Nano: a compact compute core (the module) in a hexagon, the most compact cell
-// that tiles the plane: the most room for the least boundary.
 function nano(): MarkGeometry {
-  const c = GRID / 2;
   return {
-    // Vertices overshoot the safe margin by 0.5 so the hexagon looks as large as the others.
-    path: hexagonBand(c, c, c - MARGIN + 0.5, STROKE),
-    ...moduleAt(c - MODULE / 2, c - MODULE / 2, MODULE),
+    path: 'M10.5 2 H20 V17 L15 22 H9 L4 17 V12 H7.5 V15.5 L10.5 18.5 H13.5 L16.5 15.5 V5.5 H10.5 Z',
+    ...moduleAt(4, 2, 3.5, 0.65),
   };
 }
-
-// Terminal: the prompt chevron and a block cursor (the module) on the baseline.
 function terminal(): MarkGeometry {
   return {
-    path: polylineOutline(
-      [
-        [3.75, 5],
-        [10.75, 12],
-        [3.75, 19],
-      ],
-      STROKE,
-    ),
-    // The block cursor sits on the chevron's baseline (its lowest corner is at y ≈ 20.24).
-    ...moduleAt(15, 15, MODULE),
+    path: 'M10.5 2 H20 V22 H4 V12 H7.5 V18.5 H16.5 V5.5 H10.5 Z',
+    ...moduleAt(4, 2, 3.5, 0),
   };
 }
 

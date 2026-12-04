@@ -1,0 +1,20 @@
+{
+  "name": "@jafari/ecosystem",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner --host 0.0.0.0 --port 3001",
+    "build": "vite build --configLoader runner && vite build --configLoader runner --ssr src/server.tsx --outDir ../../work/ecosystem-ssr && node ../../scripts/build-ecosystem.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jafari/icons": "workspace:*",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@startupjafari/charts": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "lucide-react": "1.66.0"
+  }
+}

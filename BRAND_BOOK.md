@@ -162,30 +162,25 @@ an illustration of the system, not the logo.
 
 ### The construction system
 
-All five marks share one system, so they read as a family:
+All five marks must read as an uppercase **J**, including at 16 px. Colour supports identification but is never the only difference.
 
-| Rule           | Value                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------- |
-| Grid           | 24 × 24 units, 2-unit safe margin (artwork in 2–22)                                    |
-| Parts          | exactly **one path + one module**                                                      |
-| Stroke         | 3.5 units for product marks; 4 for the monogram                                        |
-| Module         | square, 5 units, corner radius 1 (monogram: 4 units, equal to its stroke, radius 0.75) |
-| Ends and turns | paths end flat (butt) and turn with sharp mitres                                       |
-| Curves         | circular arcs only; the only rounded corners are on the module                         |
-| Output         | filled outlines (no strokes), single colour, `fill-rule="evenodd"` for the path        |
+| Rule   | Value                                                   |
+| ------ | ------------------------------------------------------- |
+| Grid   | 24 × 24; artwork stays in 2–22                          |
+| Parts  | one continuous J outline + one detached top-left module |
+| Stroke | approximately 3.5 units for products; 4 for the parent  |
+| Module | 3.5 units for products; 4 for the parent                |
+| Output | single-colour filled outlines; even-odd fill on the J   |
 
-Optical rules: the hexagon's vertices overshoot the margin by 0.5 so it looks as large as the others;
-the Terminal cursor sits on the chevron's baseline.
+| Mark     | Hook character                               | Meaning                             |
+| -------- | -------------------------------------------- | ----------------------------------- |
+| JAFARI   | semicircular                                 | parent identity                     |
+| Charts   | angular, asymmetric data path                | a different perspective on data     |
+| Storage  | stable container with rounded bottom corners | control of stored objects           |
+| Nano     | compact chamfered base                       | efficient local computation         |
+| Terminal | square return                                | predictable commands and workspaces |
 
-### The marks
-
-| Mark                | Path                                                  | Module                                                                    | Meaning                                                                         |
-| ------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **JAFARI monogram** | bar, stem and semicircular hook of an uppercase J     | the detached first block of the top bar, aligned with the hook's terminal | the unit that starts every system; "what's next"                                |
-| **Charts**          | a rising polyline (the series)                        | the latest data point, top right                                          | data, understood at a glance                                                    |
-| **Storage**         | an open container (a bucket)                          | one object resting inside                                                 | your data in your space; not a cloud, not a cylinder                            |
-| **Nano**            | a hexagon, the most compact cell that tiles the plane | the compute core at the centre                                            | small footprint, the most room for the least boundary; not a robot, not a brain |
-| **Terminal**        | the prompt chevron `>`                                | a block cursor on the baseline                                            | one prompt, one control plane; the idea of the shipped `>_` icon                |
+The shared top bar, right stem and detached module make the family recognisable in monochrome. Product illustrations can still use chart lines, object blocks, a compute lattice and a cursor; these motifs do not replace the J in the logo. The source of truth is `packages/icons/src/geometry.ts`. Regenerate assets with `pnpm brand:assets` (or set `CHROMIUM_PATH` to an installed Chromium executable).
 
 ### Colour of the marks
 
@@ -537,3 +532,7 @@ Before anything ships, check:
 - [ ] Motion uses the tokens, explains a change, and is off under reduced motion.
 - [ ] No animation library, no video backgrounds, no layout shift from late fonts or images.
 - [ ] Social image (`og.png`) and favicons exist for the site and match this book.
+
+## Multilingual hosted ecosystem (v0.2)
+
+The consolidated website lives in `apps/ecosystem`. Public language routes are `/ru/`, `/kz/`, `/en/`; Kazakh uses standard `kk` / `kk-KZ` in language metadata, chart messages and number formatting. Product names and code identifiers remain untranslated. Every mark on the hosted platform contains J.

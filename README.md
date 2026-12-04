@@ -1,5 +1,33 @@
 # JAFARI ecosystem — web platform
 
+## Hosted multilingual ecosystem (v0.2)
+
+The current hosted experience is implemented in **`apps/ecosystem`**. It consolidates the parent and four product sites under one origin, with 30 prerendered pages:
+
+- `/ru/` — Русский
+- `/kz/` — Қазақша (standard language metadata: `kk` / `kk-KZ`)
+- `/en/` — English
+- Each locale has `/products/charts/`, `/products/storage/`, `/products/nano/`, `/products/terminal/`, `/about/`, `/engineering/`, `/docs/`, `/privacy/`, `/terms/`.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build                   # client + SSR + 30 static pages into root dist/
+pnpm dev                     # serve the built ecosystem; default port 3001
+pnpm dev:ecosystem            # Vite development server
+pnpm typecheck
+pnpm test
+```
+
+Set `PORT` or pass `--port` when serving. Localized links preserve the selected product and page. The unprefixed entry route uses the saved language, then browser preferences, with English as fallback. Language and appearance choices remain in local storage.
+
+J geometry is shared by every product logo, favicon, touch icon and social image. Rebuild brand assets with `CHROMIUM_PATH=/usr/bin/chromium pnpm brand:assets`; localized social images use `node scripts/brand/render-social.mjs`. Kazakh content is implemented but has not received independent native-editor review.
+
+The original separate-domain apps are retained for reference and deeper product examples. Use `pnpm dev:legacy`, `pnpm build:legacy`, `pnpm build:local` and `pnpm preview:legacy` for those apps. Their documentation below describes the original separate-domain deployment. The Sites manifest serves root `dist/` and retains its private audience.
+
+The storage, Nano and Terminal interactions are explicitly labelled browser illustrations. Storage does not read file contents or upload files. Nano does not call a model, and Terminal does not execute commands. The Charts demo uses the published JAFARI Charts package with localized chart messages.
+
+---
+
 The web layer of the JAFARI ecosystem: the brand, one shared design system and the five websites of
 the `jafari.tech` family. It is a pnpm monorepo of static, prerendered React sites (Vite 8,
 React 19, Tailwind CSS 4, TypeScript 5.9).
