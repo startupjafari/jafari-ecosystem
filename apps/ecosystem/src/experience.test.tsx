@@ -11,7 +11,10 @@ describe('ecosystem journeys', () => {
   it('persists explicit appearance changes and responds to preference changes', () => {
     const t = copy.ru;
     render(<App locale="ru" page="" />);
-    const group = screen.getAllByRole('group', { name: t.nav.theme })[0]!;
+    // The theme lives in the header's preferences menu (globe + locale code).
+    fireEvent.click(screen.getByRole('button', { name: /Язык: Русский/ }));
+    const prefs = screen.getByRole('dialog', { name: shell.ru.preferences });
+    const group = within(prefs).getByRole('group', { name: t.nav.theme });
     const light = within(group).getByRole('radio', { name: t.nav.light });
     fireEvent.click(light);
     expect(document.documentElement.dataset.theme).toBe('light');
@@ -26,7 +29,7 @@ describe('ecosystem journeys', () => {
     const t = copy.kz;
     render(<App locale="kz" page="products/nano" />);
     const nav = screen.getAllByRole('navigation', { name: shell.kz.mainNav })[0]!;
-    expect(within(nav).getByRole('link', { name: t.nav.products })).toHaveAttribute(
+    expect(within(nav).getByRole('button', { name: t.nav.products })).toHaveAttribute(
       'data-active',
       'true',
     );
@@ -40,6 +43,42 @@ describe('ecosystem journeys', () => {
       'aria-current',
       'true',
     );
+  });
+
+  it('opens the products menu from the header and closes it with Escape', () => {
+    const t = copy.en;
+    render(<App locale="en" page="about" />);
+    const trigger = screen.getByRole('button', { name: t.nav.products });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const menu = document.getElementById('products-menu')!;
+    expect(
+      within(menu)
+        .getAllByRole('link')
+        .map((a) => a.getAttribute('href')),
+    ).toEqual([
+      '/en/products/charts/',
+      '/en/products/storage/',
+      '/en/products/nano/',
+      '/en/products/terminal/',
+      '/en/#products',
+    ]);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('products-menu')).toBeNull();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('offers the same page in every language from the header preferences', () => {
+    render(<App locale="kz" page="docs" />);
+    fireEvent.click(screen.getByRole('button', { name: /Қазақша/ }));
+    const prefs = screen.getByRole('dialog', { name: shell.kz.preferences });
+    expect(
+      within(prefs)
+        .getAllByRole('link')
+        .map((a) => a.getAttribute('href')),
+    ).toEqual(['/ru/docs/', '/kz/docs/', '/en/docs/']);
   });
 
   it('renders a localized 404 with a way back and links to every product', () => {

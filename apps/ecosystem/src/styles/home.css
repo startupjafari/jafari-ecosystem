@@ -28,6 +28,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
+  padding-top: var(--header-h);
   border-bottom: 1px solid var(--line);
 }
 .home-hero::before {

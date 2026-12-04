@@ -43,7 +43,7 @@ export function LanguagePicker({ locale, page, t }: { locale: Locale; page: stri
 const themeIcons = { system: Monitor, dark: Moon, light: Sun } as const;
 
 /** Segmented System / Dark / Light control; a change reveals the new theme as a growing circle. */
-export function ThemePicker({ t }: { t: Copy }) {
+export function ThemePicker({ t, labeled = false }: { t: Copy; labeled?: boolean }) {
   const name = useId();
   const theme = useSyncExternalStore(
     subscribeThemePreference,
@@ -76,7 +76,7 @@ export function ThemePicker({ t }: { t: Copy }) {
     }, origin);
   };
   return (
-    <fieldset className="theme-picker" data-value={theme}>
+    <fieldset className={labeled ? 'theme-picker is-labeled' : 'theme-picker'} data-value={theme}>
       <legend className="sr-only">{t.nav.theme}</legend>
       <span className="theme-thumb" aria-hidden="true" />
       {(['system', 'dark', 'light'] as const).map((value) => {
@@ -91,7 +91,7 @@ export function ThemePicker({ t }: { t: Copy }) {
               onChange={(e) => choose(value, e.currentTarget.parentElement)}
             />
             <Icon size={15} aria-hidden="true" />
-            <span className="sr-only">{t.nav[value]}</span>
+            <span className={labeled ? 'theme-option-text' : 'sr-only'}>{t.nav[value]}</span>
           </label>
         );
       })}

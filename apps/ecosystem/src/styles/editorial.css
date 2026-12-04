@@ -10,7 +10,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(64px, 8vw, 120px) clamp(56px, 6.5vw, 96px);
+  padding-block: calc(var(--header-h) + clamp(64px, 8vw, 120px)) clamp(56px, 6.5vw, 96px);
   border-bottom: 1px solid var(--line);
 }
 /* one quiet accent light behind the drawing */
@@ -100,7 +100,7 @@
   color: var(--subtle);
 }
 .page-hero-compact {
-  padding-block: clamp(56px, 6.5vw, 96px) clamp(44px, 5vw, 72px);
+  padding-block: calc(var(--header-h) + clamp(56px, 6.5vw, 96px)) clamp(44px, 5vw, 72px);
 }
 
 @media (prefers-reduced-motion: no-preference) {

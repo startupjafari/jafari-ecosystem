@@ -223,12 +223,20 @@ site-header`) stays put.
 
 ### 4.9 The shell (what areas get for free)
 
-- **Header** (`src/layout/Header.tsx`): 64 px glass bar, sticky, named `site-header` for view
-  transitions. Where scroll timelines exist the glass fades in over the first 96 px of scroll.
-  Brand (and on product pages `| ◼ Product`), a centred pill navigation whose hover pill slides
-  between items (spring), the active section marked by a 4 px module, the language select
-  (customizable `base-select` dropdown where supported, native elsewhere), the segmented
-  System / Dark / Light picker and one call to action. Below 1000 px: brand + menu button.
+- **Header** (`src/layout/Header.tsx`): a floating glass island (max 1180 px, 54 px, 10 px from
+  the top) over a transparent sticky strip of `--header-h` (74 px). The strip has a negative
+  bottom margin, so the first section of every page runs under it: first sections add
+  `var(--header-h)` to their top padding. After 8 px of scroll the island tightens (1080 px,
+  48 px, denser glass, four-colour hairline). The island carries `view-transition-name:
+site-header` (not the strip: a transition name makes an element a backdrop root and kills the
+  blur). Inside: brand (and `| ◼ Product` on product pages), plain nav links with a sliding hover
+  pill, "Products" opens a mega menu (four product cards with accent, stage, category and
+  version; hover intent for a mouse, click, Escape returns focus, outside click closes; without
+  JS it stays a link to `#products`), a globe + locale code button opening Preferences
+  (language links to the same page, labelled System / Dark / Light picker), and one call to
+  action (product accent on product pages). Below 1000 px: brand + menu button.
+  Write only unprefixed `backdrop-filter`: with both forms, the minifier keeps just the
+  `-webkit-` one, which Chromium ignores.
 - **Mobile menu**: a modal `<dialog>` sheet from the right (`@starting-style` entry, exit with
   `allow-discrete`), items stagger in (`.mobile-item`, `--i`), products with stage, language and
   appearance under "Preferences". Escape, the close button and the backdrop close it.

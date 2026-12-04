@@ -249,72 +249,65 @@ svg[data-product] {
   color: var(--accent);
 }
 
-/* ---- Header ------------------------------------------------------------------------------- */
+/* ---- Header: a floating glass island ---------------------------------------------------- */
+/* The sticky strip itself is transparent and lets clicks through; only the island is solid. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--header-h);
+  padding-top: 10px;
   isolation: isolate;
-  view-transition-name: site-header;
-}
-/* glass layer */
-.site-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--header);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-}
-/* the four product colours as one hairline under the glass */
-.site-header::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: var(--ecosystem-gradient);
-  mask-image: linear-gradient(90deg, transparent 8%, #000 40%, #000 60%, transparent 92%);
-  opacity: 0.45;
+  /* the island floats over the first section: its backdrop runs up to the top of the page */
+  margin-bottom: calc(-1 * var(--header-h));
   pointer-events: none;
 }
-/* where scroll timelines exist, the glass and the hairline fade in over the first 96 px */
-@keyframes header-glass {
-  from {
-    background-color: transparent;
-    border-bottom-color: transparent;
-    backdrop-filter: blur(0) saturate(1);
-  }
-}
-@keyframes header-hairline {
-  from {
-    opacity: 0;
-  }
-}
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .site-header::before {
-      animation: header-glass linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 96px;
-    }
-    .site-header::after {
-      animation: header-hairline linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 96px;
-    }
-  }
-}
 .header-inner {
-  width: min(var(--container-wide), 100% - 2 * var(--gutter));
-  height: 100%;
+  position: relative;
+  pointer-events: auto;
+  /* named here, not on .site-header: a view-transition name makes an element a backdrop root,
+     which would leave the island's blur with nothing to blur */
+  view-transition-name: site-header;
+  width: min(1180px, 100% - 2 * var(--gutter));
+  height: 54px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+  padding: 0 7px 0 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--header);
+  box-shadow: var(--edge-highlight), var(--shadow-md);
+  backdrop-filter: blur(18px) saturate(1.6);
+  transition:
+    width var(--dur-slower) var(--ease-out),
+    height var(--dur-slow) var(--ease-out),
+    background-color var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+/* the four product colours as one hairline along the bottom of the island */
+.header-inner::after {
+  content: '';
+  position: absolute;
+  inset: auto 28px -1px;
+  height: 1px;
+  background: var(--ecosystem-gradient);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+/* once the page scrolls, the island tightens and becomes denser */
+.site-header[data-scrolled] .header-inner {
+  width: min(1080px, 100% - 2 * var(--gutter));
+  height: 48px;
+  background: color-mix(in oklab, var(--bg) 94%, transparent);
+  box-shadow: var(--edge-highlight), var(--shadow-lg);
+}
+.site-header[data-scrolled] .header-inner::after {
+  opacity: 0.55;
 }
 .header-start {
   display: flex;
@@ -326,14 +319,14 @@ svg[data-product] {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  min-height: 44px;
+  min-height: 40px;
   border-radius: var(--radius-sm);
 }
 .header-product {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 22px;
+  height: 20px;
   padding-left: 14px;
   border-left: 1px solid var(--line-strong);
   color: var(--text);
@@ -345,15 +338,14 @@ svg[data-product] {
   position: relative;
   display: flex;
   gap: 2px;
-  padding: 4px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-full);
-  background: color-mix(in oklab, var(--surface) 45%, transparent);
 }
 .desktop-nav a {
   position: relative;
   z-index: 1;
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
   border-radius: var(--radius-full);
   font-size: var(--text-small);
   font-weight: 500;
@@ -362,7 +354,8 @@ svg[data-product] {
   transition: color var(--dur-fast) var(--ease-standard);
 }
 .desktop-nav a:hover,
-.desktop-nav a[data-active] {
+.desktop-nav a[data-active],
+.desktop-nav a[aria-expanded='true'] {
   color: var(--text);
 }
 /* the active section is marked by the brand module under its label */
@@ -370,23 +363,28 @@ svg[data-product] {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: 1px;
+  bottom: 2px;
   width: 4px;
   height: 4px;
   margin-left: -2px;
   border-radius: 1px;
   background: var(--accent);
 }
+.nav-chevron {
+  transition: rotate var(--dur-slow) var(--ease-spring);
+}
+[aria-expanded='true'] > .nav-chevron {
+  rotate: 180deg;
+}
 .nav-pill {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 0;
+  bottom: 0;
   left: 0;
   width: var(--pill-w, 0);
   translate: var(--pill-x, 0) 0;
   border-radius: var(--radius-full);
-  background: var(--surface-2);
-  box-shadow: var(--edge-highlight);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
   opacity: 0;
   transition:
     translate var(--dur-slower) var(--ease-spring-soft),
@@ -400,12 +398,32 @@ svg[data-product] {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
+.prefs-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px 0 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+.prefs-trigger:hover,
+.prefs-trigger[aria-expanded='true'] {
+  color: var(--text);
+  background: color-mix(in oklab, var(--text) 7%, transparent);
+}
 .header-cta {
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: 40px;
+  padding: 6px 16px;
   font-size: 0.8125rem;
 }
 .menu-trigger {
@@ -425,6 +443,225 @@ svg[data-product] {
 }
 .menu-trigger:hover .menu-icon > i:last-child {
   translate: -3px 0;
+}
+
+/* ---- Header menus (products, preferences) ---------------------------------------------- */
+@keyframes header-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+@keyframes header-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.mega-menu,
+.prefs-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  z-index: 2;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklab, var(--surface) 97%, transparent);
+  box-shadow: var(--edge-highlight), var(--shadow-lg);
+  backdrop-filter: blur(22px) saturate(1.5);
+  animation: header-menu-in var(--dur-slow) var(--ease-spring-soft) both;
+}
+/* an invisible bridge over the gap, so the pointer can travel from the trigger to the menu */
+.mega-menu::before,
+.prefs-menu::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0 auto;
+  height: 12px;
+}
+.mega-menu {
+  left: 50%;
+  width: min(720px, 100vw - 2 * var(--gutter));
+  margin-left: calc(min(720px, 100vw - 2 * var(--gutter)) / -2);
+  padding: 10px;
+  transform-origin: top center;
+}
+.mega-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mega-grid > li {
+  animation: header-item-in var(--dur-slow) var(--ease-spring-soft) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 40ms);
+}
+.mega-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
+}
+.mega-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    180px 110px at var(--mx, 30%) var(--my, 0%),
+    var(--accent-soft),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+.mega-card:hover,
+.mega-card:focus-visible,
+.mega-card[aria-current] {
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+  border-color: var(--accent-edge);
+}
+.mega-card:hover::before,
+.mega-card:focus-visible::before {
+  opacity: 1;
+}
+.mega-tile {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+.mega-card:hover .mega-tile {
+  transform: translateY(-1px) rotate(-4deg);
+}
+.mega-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mega-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.mega-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--subtle);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.mega-version {
+  text-transform: none;
+  white-space: nowrap;
+}
+.mega-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 6px;
+  padding: 12px 12px 4px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.mega-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 500;
+}
+.mega-foot a svg {
+  transition: translate var(--dur-slow) var(--ease-spring);
+}
+.mega-foot a:hover svg {
+  translate: 3px 0;
+}
+.prefs-menu {
+  right: 6px;
+  width: 260px;
+  padding: 8px;
+  transform-origin: top right;
+}
+.prefs-label {
+  padding: 8px 10px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.prefs-langs {
+  margin: 0 0 6px;
+  padding: 0 0 6px;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.prefs-langs a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-small);
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+.prefs-langs a:hover,
+.prefs-langs a[aria-current] {
+  color: var(--text);
+}
+.prefs-langs a:hover {
+  background: color-mix(in oklab, var(--text) 6%, transparent);
+}
+.prefs-code {
+  width: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--subtle);
+}
+.prefs-check {
+  margin-left: auto;
+  color: var(--accent);
+}
+.prefs-menu .theme-picker {
+  margin: 0 2px 2px;
 }
 
 /* ---- Pickers ------------------------------------------------------------------------------ */
@@ -594,6 +831,30 @@ svg[data-product] {
 /* the thumb slides only when the visitor changes it (not when hydration restores a choice) */
 .theme-picker:is(:hover, :focus-within) .theme-thumb {
   transition: translate var(--dur-slow) var(--ease-spring);
+}
+
+.theme-picker.is-labeled {
+  display: grid;
+  grid-auto-columns: 1fr;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--text) 4%, transparent);
+}
+.theme-picker.is-labeled .theme-option {
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+}
+.theme-picker.is-labeled .theme-thumb {
+  width: calc((100% - 6px) / 3);
+  border-radius: var(--radius-sm);
+}
+.theme-picker.is-labeled[data-value='dark'] .theme-thumb {
+  translate: 100% 0;
+}
+.theme-picker.is-labeled[data-value='light'] .theme-thumb {
+  translate: 200% 0;
 }
 
 /* ---- Mobile menu (dialog) ----------------------------------------------------------------- */
@@ -938,10 +1199,10 @@ html:has(.mobile-dialog[open]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: min(760px, calc(100svh - var(--header-h)));
+  min-height: min(calc(760px + var(--header-h)), 100svh);
   display: grid;
   align-items: center;
-  padding-block: clamp(72px, 10vw, 140px);
+  padding-block: calc(var(--header-h) + clamp(72px, 10vw, 140px)) clamp(72px, 10vw, 140px);
   border-bottom: 1px solid var(--line);
 }
 .not-found-art {
@@ -1099,10 +1360,16 @@ html:has(.mobile-dialog[open]) {
   .header-inner {
     grid-template-columns: minmax(0, 1fr) auto;
   }
+  .header-inner,
+  .site-header[data-scrolled] .header-inner {
+    height: 52px;
+    padding-left: 16px;
+  }
   .desktop-nav,
   .header-cta,
-  .header-controls > .language-picker,
-  .header-controls > .theme-picker {
+  .prefs-trigger,
+  .mega-menu,
+  .prefs-menu {
     display: none;
   }
   .header-product {

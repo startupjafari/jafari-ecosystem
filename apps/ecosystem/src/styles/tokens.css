@@ -93,7 +93,7 @@
   --container-wide: 1360px;
   --gutter: clamp(20px, 4vw, 40px);
   --section-y: clamp(80px, 9vw, 136px);
-  --header-h: 64px;
+  --header-h: 74px;
 
   /* Radii: crisp, engineered */
   --radius-xs: 4px;
