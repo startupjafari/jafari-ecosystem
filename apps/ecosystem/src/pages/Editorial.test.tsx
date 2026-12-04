@@ -3,10 +3,11 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { copy, meta } from '../content';
-import { editorial } from '../copy/editorial';
+import { about } from '../copy/about';
 import { docs } from '../copy/docs';
+import { editorial } from '../copy/editorial';
 import { engineering } from '../copy/engineering';
-import { locales } from '../routing';
+import { ids, locales } from '../routing';
 
 /** A controllable IntersectionObserver: `fire()` runs every callback, as a crossing would. */
 const callbacks: (() => void)[] = [];
@@ -241,5 +242,36 @@ describe('first-run console', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Terminal' }));
     expect(visibleCommand()).toBe(meta.terminal.command);
     expect(screen.queryByRole('button', { name: docs.ru.pause })).toBeNull();
+  });
+});
+
+describe('about page', () => {
+  it.each(locales)('keeps the story, the family and the contact complete in %s', (locale) => {
+    const t = copy[locale];
+    render(<App locale={locale} page="about" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(t.about.title);
+    // The scroll-scrubbed statement is one paragraph with the full text, word spans inside.
+    const statement = document.querySelector('.about-statement')!;
+    expect(statement.textContent).toBe(t.about.body);
+    expect(statement.querySelectorAll('.about-word')).toHaveLength(t.about.body.split(' ').length);
+    // The hero formation is decorative.
+    expect(document.querySelector('.about-formation')).toHaveAttribute('aria-hidden', 'true');
+    // One link per product in the family band, to its page, with stage and version.
+    const family = screen.getByRole('list', { name: about[locale].familyList });
+    const cards = within(family).getAllByRole('link');
+    expect(cards.map((a) => a.getAttribute('href'))).toEqual(
+      ids.map((id) => `/${locale}/products/${id}/`),
+    );
+    cards.forEach((a, i) => {
+      const id = ids[i]!;
+      expect(a).toHaveTextContent(t.products[id].stage);
+      expect(a).toHaveTextContent(`v${meta[id].version}`);
+    });
+    // Contact: an issue link per product repository, flagged as opening a new tab.
+    for (const id of ids) {
+      const link = document.querySelector(`a[href="${meta[id].repo}/issues"]`)!;
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link).toHaveTextContent(editorial[locale].newTab);
+    }
   });
 });
