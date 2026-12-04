@@ -5,6 +5,7 @@ import { App } from '../App';
 import { copy, meta } from '../content';
 import { editorial } from '../copy/editorial';
 import { docs } from '../copy/docs';
+import { engineering } from '../copy/engineering';
 import { locales } from '../routing';
 
 /** A controllable IntersectionObserver: `fire()` runs every callback, as a crossing would. */
@@ -100,7 +101,36 @@ describe('engineering principles', () => {
     fire();
     // The line is at 55 % of the viewport: principle 3 (top 500) has crossed it.
     expect(steps()).toEqual(['done', 'done', 'active', 'next']);
+    // The sticky stack lights the matching layer and its label.
+    const scene = document.querySelector('.eng-stack-scene')!;
+    expect(scene).toHaveAttribute('data-active', '2');
+    expect(
+      [...scene.querySelectorAll('[data-current]')].map((el) =>
+        (el as HTMLElement).style.getPropertyValue('--i'),
+      ),
+    ).toEqual(['2', '2']);
   });
+
+  it.each(locales)(
+    'draws the principles as labelled layers in %s, hidden from assistive tech',
+    (locale) => {
+      render(<App locale={locale} page="engineering" />);
+      const hero = document.querySelector('.eng-stack-hero')!;
+      expect(hero).toHaveAttribute('aria-hidden', 'true');
+      expect(hero.querySelectorAll('.eng-layer')).toHaveLength(
+        copy[locale].engineering.principles.length,
+      );
+      expect([...hero.querySelectorAll('.eng-callout-name')].map((el) => el.textContent)).toEqual(
+        engineering[locale].layers,
+      );
+      // Every measurement is in the markup with its final value.
+      for (const [value] of copy[locale].engineering.benchmarks)
+        expect(document.querySelector('.eng-evidence')).toHaveTextContent(value);
+      expect(
+        screen.getByRole('heading', { level: 2, name: engineering[locale].closingTitle }),
+      ).toBeInTheDocument();
+    },
+  );
 
   it('stays complete and static under reduced motion', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
