@@ -433,17 +433,19 @@ function SectionNav({ labels, label }: { labels: Record<SectionId, string>; labe
   }, [active]);
   return (
     <div className="section-nav">
-      <nav className="container section-nav-inner" aria-label={label} ref={ref}>
-        {productSections.map((sid, i) => (
-          <a key={sid} href={`#${sid}`} aria-current={active === sid ? 'location' : undefined}>
-            <span className="mono" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            {labels[sid]}
-          </a>
-        ))}
-      </nav>
-      <span className="scroll-progress section-nav-progress" aria-hidden="true" />
+      <div className="section-nav-island">
+        <nav className="section-nav-inner" aria-label={label} ref={ref}>
+          {productSections.map((sid, i) => (
+            <a key={sid} href={`#${sid}`} aria-current={active === sid ? 'location' : undefined}>
+              <span className="mono" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              {labels[sid]}
+            </a>
+          ))}
+        </nav>
+        <span className="scroll-progress section-nav-progress" aria-hidden="true" />
+      </div>
     </div>
   );
 }
