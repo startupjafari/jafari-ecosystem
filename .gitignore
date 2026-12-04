@@ -13,3 +13,6 @@ blob-report/
 !.env.example
 
 work/
+
+# Agent worktrees (local only)
+.claude/worktrees/

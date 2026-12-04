@@ -114,7 +114,6 @@ export function ProductPage({
                   <Mark product={id} size={14} />
                   JAFARI {name(id)}
                 </span>
-                <span className="sample-label">{t.ui.sample}</span>
               </div>
               <div className="stage-body">
                 <Demo product={id} t={t} locale={locale} />

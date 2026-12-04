@@ -769,7 +769,7 @@ html:has(.mobile-dialog[open]) {
   background: currentColor;
 }
 .section-heading > h2 {
-  max-width: 24ch;
+  max-width: 16.3em; /* ≈ 24 Geist characters */
 }
 .section-heading > .lead {
   margin-top: 20px;
@@ -965,7 +965,7 @@ html:has(.mobile-dialog[open]) {
   font-size: 0.8125rem;
 }
 .not-found h1 {
-  max-width: 15ch;
+  max-width: 10.2em; /* ≈ 15 Geist characters */
   font-size: var(--text-h1);
   line-height: var(--leading-heading);
 }

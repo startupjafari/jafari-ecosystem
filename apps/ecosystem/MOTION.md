@@ -204,6 +204,14 @@ motion (the beam is hidden, the static path remains).
 site-header`) stays put.
 - Put `data-vt="hero"` on **one** hero element per page (the hero heading block) to give it its
   own entrance during navigation (`page-hero`). Never on two elements of one page.
+- The opt-in is a top-level `@view-transition` rule (switched off by a reduced-motion
+  `@view-transition { navigation: none }`), not nested in a media block. When a page is left from
+  further down, `MotionSetup` removes the name from an off-screen hero on `pageswap`, so its
+  snapshot does not flash over the visible content.
+- Known limit (Chromium 156, measured 2026-12-04): the incoming page often reports "opt-in
+  disabled" when the app bundle evaluates before `DOMContentLoaded`, and the browser then skips
+  the transition and navigates normally. Navigation is never blocked; see
+  `documentation/implementation/ecosystem-v03-motion.md`.
 - Theme switch: `transitionTheme(apply, originElement)` reveals the new theme as a circle growing
   from the toggle; `apply` must set `document.documentElement.dataset.theme` synchronously. The
   theme picker already uses it.
@@ -308,6 +316,14 @@ under your own root class (for example `.home-hero .hero-lead { … }`), or use 
    in both themes, nothing that only works on hover.
 8. **Long strings.** Kazakh and Russian are 15–40 % longer than English. Test every layout in
    `kz` at 390 px.
+9. **Measures in `em`, not `ch`.** `ch` is the width of "0", which is about 15 % narrower in the
+   metric-matched fallback than in Geist, so a `max-width: 17ch` box rewraps when the web font
+   arrives (measured CLS up to 0.26 with slow fonts). Geist's `1ch` is 0.66 em at 400, 0.67 em
+   at 500 and 0.68 em at 600; write the em value and note the character count in a comment.
+10. **Scope generic class names to your area root.** `.bento` / `.bento-card` existed in both the
+    home and the product stylesheet and leaked into each other (all four stylesheets ship on every
+    page). Home now uses `.home-bento`, product rules sit under `.product-page`, editorial under
+    `.editorial`.
 
 ### How to verify
 

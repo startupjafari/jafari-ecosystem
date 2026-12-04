@@ -305,9 +305,8 @@
   }
 
   /* ---- Cross-document view transitions ------------------------------------------------------- */
-  @view-transition {
-    navigation: auto;
-  }
+  /* The opt-in itself is top-level (below): nested in this @media block, Chromium sometimes
+     reports "opt-in disabled" on the incoming page and skips the transition. */
   ::view-transition-old(root) {
     animation: jf-vt-out var(--dur-base) var(--ease-exit) both;
   }
@@ -337,6 +336,16 @@
   }
   html.theme-transition * {
     view-transition-name: none !important;
+  }
+}
+
+/* Opt in to cross-document view transitions, except under reduced motion. */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
   }
 }
 

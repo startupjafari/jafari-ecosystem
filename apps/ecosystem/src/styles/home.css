@@ -497,18 +497,24 @@
   color: var(--subtle);
   font-size: var(--text-caption);
 }
-.eco-panel-visual {
-  height: 112px;
+/* The mini-graphic window, shared by the hero panel and the product bento: grid paper, one
+   hairline, the graphic centred. Only the height and the cell size differ. */
+.eco-panel-visual,
+.home-bento .bento-visual {
   display: grid;
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background-color: var(--bg-subtle);
+  background-color: color-mix(in oklab, var(--bg-subtle) 80%, transparent);
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-size: var(--grid-cell, 20px) var(--grid-cell, 20px);
+}
+.eco-panel-visual {
+  --grid-cell: 16px;
+  height: 112px;
 }
 .eco-panel-visual .mini-graphic {
   zoom: 0.6;
@@ -520,6 +526,15 @@
 .eco-panel-visual .mini-terminal {
   border: 0;
   background: none;
+}
+/* The panel is narrower than a bento card: five 44 px Nano stages would touch, so the route
+   spans the panel and its stages shrink to keep the track between them visible. */
+.eco-panel-visual .mini-route {
+  width: 100%;
+}
+.eco-panel-visual .mini-node {
+  width: 34px;
+  height: 34px;
 }
 
 /* ---- Numbers ------------------------------------------------------------------------------ */
@@ -555,19 +570,19 @@
   color: var(--text);
 }
 .stats-row span {
-  max-width: 14ch;
+  max-width: 9.25em; /* ≈ 14 Geist characters */
   color: var(--muted);
   font-size: var(--text-small);
   line-height: 1.45;
 }
 
 /* ---- Product bento ------------------------------------------------------------------------ */
-.bento {
+.home-bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-5);
 }
-.bento-card {
+.home-bento .bento-card {
   --tilt-max: 1.6deg;
   --spotlight-size: 520px;
   grid-column: span 6;
@@ -585,15 +600,15 @@
     border-color var(--dur-base) var(--ease-standard),
     box-shadow var(--dur-slow) var(--ease-standard);
 }
-.bento-charts,
-.bento-terminal {
+.home-bento .bento-charts,
+.home-bento .bento-terminal {
   grid-column: span 7;
 }
-.bento-storage,
-.bento-nano {
+.home-bento .bento-storage,
+.home-bento .bento-nano {
   grid-column: span 5;
 }
-.bento-glow {
+.home-bento .bento-glow {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -602,17 +617,17 @@
   opacity: 0.7;
   transition: opacity var(--dur-slow) var(--ease-standard);
 }
-.bento-card:is(:hover, :focus-within) {
+.home-bento .bento-card:is(:hover, :focus-within) {
   translate: 0 -4px;
   border-color: var(--accent-edge);
   box-shadow:
     var(--edge-highlight),
     0 30px 70px -32px var(--accent-glow);
 }
-.bento-card:is(:hover, :focus-within) .bento-glow {
+.home-bento .bento-card:is(:hover, :focus-within) .bento-glow {
   opacity: 1;
 }
-.bento-link {
+.home-bento .bento-link {
   position: relative;
   z-index: 1;
   display: grid;
@@ -623,24 +638,24 @@
   padding: var(--space-7);
   border-radius: inherit;
 }
-.bento-link:focus-visible {
+.home-bento .bento-link:focus-visible {
   outline-offset: -4px;
 }
-.bento-charts .bento-link,
-.bento-terminal .bento-link {
+.home-bento .bento-charts .bento-link,
+.home-bento .bento-terminal .bento-link {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   grid-template-rows: auto 1fr;
   grid-template-areas: 'top top' 'copy visual';
   column-gap: var(--space-7);
 }
-.bento-top {
+.home-bento .bento-top {
   grid-area: top;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
-.bento-open {
+.home-bento .bento-open {
   display: grid;
   place-items: center;
   width: 36px;
@@ -654,61 +669,51 @@
     border-color var(--dur-base) var(--ease-standard),
     rotate var(--dur-slow) var(--ease-spring);
 }
-.bento-card:is(:hover, :focus-within) .bento-open {
+.home-bento .bento-card:is(:hover, :focus-within) .bento-open {
   color: var(--on-accent);
   background: var(--accent);
   border-color: transparent;
   rotate: 45deg;
 }
-.bento-visual {
+.home-bento .bento-visual {
   grid-area: visual;
   position: relative;
-  display: grid;
-  place-items: center;
   min-height: 176px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background-color: color-mix(in oklab, var(--bg-subtle) 80%, transparent);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 20px 20px;
 }
-.bento-visual .mini-graphic {
+.home-bento .bento-visual .mini-graphic {
   width: 100%;
   margin: 0;
   transition: scale var(--dur-slower) var(--ease-out-expo);
 }
-.bento-visual .mini-terminal {
+.home-bento .bento-visual .mini-terminal {
   width: calc(100% - 2 * var(--space-5));
 }
-.bento-charts .bento-visual {
+.home-bento .bento-charts .bento-visual {
   align-items: end;
 }
-.bento-card:is(:hover, :focus-within) .bento-visual .mini-graphic {
+.home-bento .bento-card:is(:hover, :focus-within) .bento-visual .mini-graphic {
   scale: 1.03;
 }
-.bento-copy {
+.home-bento .bento-copy {
   grid-area: copy;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-.bento-copy > .eyebrow {
+.home-bento .bento-copy > .eyebrow {
   font-size: var(--text-micro);
   margin-bottom: var(--space-3);
 }
-.bento-copy h3 {
+.home-bento .bento-copy h3 {
   font-size: var(--text-h3);
   color: var(--text);
 }
-.bento-summary {
+.home-bento .bento-summary {
   margin-top: var(--space-3);
   font-size: 0.9375rem;
   line-height: 1.65;
 }
-.bento-meta {
+.home-bento .bento-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -717,7 +722,7 @@
   margin-top: auto;
   padding-top: var(--space-5);
 }
-.bento-meta .mono {
+.home-bento .bento-meta .mono {
   color: var(--subtle);
   font-size: var(--text-caption);
 }
@@ -922,7 +927,7 @@
 }
 .about-band h2 {
   margin-top: var(--space-4);
-  max-width: 16ch;
+  max-width: 10.9em; /* ≈ 16 Geist characters */
 }
 .about-band .text-link {
   margin-top: var(--space-4);
@@ -1268,7 +1273,7 @@ html.motion-ready .closing-art [data-reveal='draw'] [pathLength='1'] {
     gap: var(--space-10);
   }
   .home-hero h1 {
-    max-width: 14ch;
+    max-width: 9.5em; /* ≈ 14 Geist characters */
   }
   :lang(ru) .home-hero h1,
   :lang(kk) .home-hero h1 {
@@ -1278,20 +1283,20 @@ html.motion-ready .closing-art [data-reveal='draw'] [pathLength='1'] {
     width: min(100%, 640px);
     justify-self: center;
   }
-  .bento-card,
-  .bento-charts,
-  .bento-terminal,
-  .bento-storage,
-  .bento-nano {
+  .home-bento .bento-card,
+  .home-bento .bento-charts,
+  .home-bento .bento-terminal,
+  .home-bento .bento-storage,
+  .home-bento .bento-nano {
     grid-column: span 6;
   }
-  .bento-charts .bento-link,
-  .bento-terminal .bento-link {
+  .home-bento .bento-charts .bento-link,
+  .home-bento .bento-terminal .bento-link {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
     grid-template-areas: 'top' 'visual' 'copy';
   }
-  .bento-link {
+  .home-bento .bento-link {
     padding: var(--space-6);
     gap: var(--space-5);
   }
@@ -1419,25 +1424,25 @@ html.motion-ready .closing-art [data-reveal='draw'] [pathLength='1'] {
     max-width: none;
   }
 
-  .bento {
+  .home-bento {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
-  .bento-card,
-  .bento-charts,
-  .bento-terminal,
-  .bento-storage,
-  .bento-nano {
+  .home-bento .bento-card,
+  .home-bento .bento-charts,
+  .home-bento .bento-terminal,
+  .home-bento .bento-storage,
+  .home-bento .bento-nano {
     grid-column: auto;
   }
-  .bento-link {
+  .home-bento .bento-link {
     padding: var(--space-5);
     gap: var(--space-4);
   }
-  .bento-visual {
+  .home-bento .bento-visual {
     min-height: 136px;
   }
-  .bento-visual .mini-graphic {
+  .home-bento .bento-visual .mini-graphic {
     zoom: 0.85;
   }
 

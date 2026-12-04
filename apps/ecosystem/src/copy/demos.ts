@@ -36,6 +36,7 @@ export interface DemosCopy {
   connected: string;
   commandOutput: string;
   metricsLead: string;
+  metricsChannel: string;
   metricsDone: string;
   transferQueue: string;
   transferDone: string;
@@ -70,7 +71,8 @@ export const demosCopy: Record<Locale, DemosCopy> = {
     hostKey: 'Host key matches known_hosts',
     connected: 'Sample connection established',
     commandOutput: 'Sample command output',
-    metricsLead: 'Agentless metrics over the open SSH session',
+    metricsLead: 'Agentless server metrics in the status bar',
+    metricsChannel: 'Read over a separate channel of the open SSH session; shell history untouched',
     metricsDone: 'Sample resource metrics',
     transferQueue: 'SFTP transfer queue',
     transferDone: 'Sample file transfer complete',
@@ -103,7 +105,9 @@ export const demosCopy: Record<Locale, DemosCopy> = {
     hostKey: 'Ключ хоста совпадает с known_hosts',
     connected: 'Пример соединения установлен',
     commandOutput: 'Пример вывода команды',
-    metricsLead: 'Метрики без агента через открытую SSH-сессию',
+    metricsLead: 'Метрики сервера без агента — в строке состояния',
+    metricsChannel:
+      'Читаются по отдельному каналу открытой SSH-сессии; история оболочки не меняется',
     metricsDone: 'Пример метрик ресурсов',
     transferQueue: 'Очередь передачи SFTP',
     transferDone: 'Пример передачи файла завершён',
@@ -137,7 +141,8 @@ export const demosCopy: Record<Locale, DemosCopy> = {
     hostKey: 'Хост кілті known_hosts-пен сәйкес',
     connected: 'Үлгі қосылым орнатылды',
     commandOutput: 'Команда нәтижесінің үлгісі',
-    metricsLead: 'Ашық SSH-сессия арқылы агентсіз метрикалар',
+    metricsLead: 'Агентсіз сервер метрикалары — күй жолағында',
+    metricsChannel: 'Ашық SSH-сессияның бөлек арнасы арқылы оқылады; shell тарихы өзгермейді',
     metricsDone: 'Ресурс көрсеткіштерінің үлгісі',
     transferQueue: 'SFTP жіберу кезегі',
     transferDone: 'Үлгі файл жіберу аяқталды',

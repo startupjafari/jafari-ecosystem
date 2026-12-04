@@ -1117,6 +1117,46 @@ html.js .result-meta[data-shown] .result-chip:nth-child(3) {
 .nano-demo .demo-body > .button {
   width: 100%;
 }
+/* Wide stage (product page): route on the left, result and action on the right, so the
+   window has no empty half. Narrow frames keep the single column above. */
+@container demo (min-width: 860px) {
+  .nano-demo .demo-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'caption caption'
+      'options options'
+      'query result'
+      'route result'
+      'route action'
+      'note note';
+    grid-template-rows: auto auto auto auto 1fr auto;
+    column-gap: var(--space-10);
+  }
+  .nano-demo .demo-caption {
+    grid-area: caption;
+  }
+  .nano-demo .query-options {
+    grid-area: options;
+  }
+  .nano-demo .nano-query {
+    grid-area: query;
+  }
+  .nano-demo .nano-route {
+    grid-area: route;
+  }
+  .nano-demo .result-box {
+    grid-area: result;
+    margin-bottom: var(--space-3);
+  }
+  .nano-demo .demo-body > .button {
+    grid-area: action;
+    align-self: end;
+  }
+  .nano-demo .demo-note {
+    grid-area: note;
+  }
+}
 
 /* ================================================================================================
    Terminal demo: simulated session with a typed command, staged output and a cursor
@@ -1332,6 +1372,21 @@ html.js .result-meta[data-shown] .result-chip:nth-child(3) {
 .terminal-enc {
   margin-left: auto;
   white-space: nowrap;
+}
+/* Metrics stage: the agentless metric chips live in the status bar, as in the app. */
+.terminal-kpis {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.js .terminal-kpis {
+  animation: demo-in var(--dur-slow) var(--ease-out) var(--dur-base) backwards;
 }
 .terminal-note {
   padding: var(--space-4) var(--space-5);
@@ -1702,8 +1757,14 @@ html.js .terminal-run .terminal-metrics > div:nth-child(4) i {
   .terminal-env {
     display: none;
   }
+  .terminal-status:has(.terminal-kpis) .terminal-enc {
+    display: none;
+  }
 }
 @container demo (max-width: 400px) {
+  .terminal-kpi-extra {
+    display: none;
+  }
   .drop-hint {
     flex-basis: 100%;
     text-align: center;

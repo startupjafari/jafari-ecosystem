@@ -1,8 +1,8 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Code2, ExternalLink, Globe2 } from 'lucide-react';
 import { MARKS } from '../../../../packages/icons/src/geometry';
-import { copy, meta, type Copy } from '../content';
-import { href, ids, locales, type Locale, type ProductId } from '../routing';
+import { meta, type Copy } from '../content';
+import { href, ids, type Locale, type ProductId } from '../routing';
 import { Mark } from '../Logo';
 import { Code, Section } from '../components';
 import { external, org } from '../layout/Accent';
@@ -12,11 +12,6 @@ import { editorial, type EditorialCopy } from '../copy/editorial';
 const name = (id: ProductId) => id[0]!.toUpperCase() + id.slice(1);
 const pad = (n: number) => String(n).padStart(2, '0');
 const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties;
-
-/** The editorial strings for the locale of `t` (App passes only `t` to some pages). */
-function copyFor(t: Copy, locale?: Locale): EditorialCopy {
-  return editorial[locale ?? locales.find((l) => copy[l] === t) ?? 'en'];
-}
 
 /** Hint for assistive technology after a link that opens in a new tab. */
 function NewTab({ c }: { c: EditorialCopy }) {
@@ -171,7 +166,7 @@ function ModuleDiagram() {
 }
 
 export function About({ locale, t }: { locale: Locale; t: Copy }) {
-  const c = copyFor(t, locale);
+  const c = editorial[locale];
   return (
     <div className="editorial about-page">
       <PageHero eyebrow={t.nav.about} title={t.about.title} lead={t.about.lead} />
@@ -284,8 +279,8 @@ const evidence: { product: ProductId; source: string }[] = [
   { product: 'nano', source: meta.nano.repo + '/blob/main/docs/REPORT.md' },
 ];
 
-export function Engineering({ t, locale }: { t: Copy; locale?: Locale }) {
-  const c = copyFor(t, locale);
+export function Engineering({ locale, t }: { locale: Locale; t: Copy }) {
+  const c = editorial[locale];
   const reduced = useReducedMotion();
   const stepIds = t.engineering.principles.map((_, i) => `principle-${i + 1}`);
   // The step crossing the middle of the viewport is the current one; the rail fills up to it.
@@ -365,7 +360,7 @@ export function Engineering({ t, locale }: { t: Copy; locale?: Locale }) {
 }
 
 export function Docs({ locale, t }: { locale: Locale; t: Copy }) {
-  const c = copyFor(t, locale);
+  const c = editorial[locale];
   return (
     <div className="editorial docs-page">
       <PageHero eyebrow={t.nav.docs} title={t.docs.title} lead={t.docs.lead}>
@@ -451,16 +446,8 @@ export function Docs({ locale, t }: { locale: Locale; t: Copy }) {
   );
 }
 
-export function Legal({
-  kind,
-  t,
-  locale,
-}: {
-  kind: 'privacy' | 'terms';
-  t: Copy;
-  locale?: Locale;
-}) {
-  const c = copyFor(t, locale);
+export function Legal({ kind, t, locale }: { kind: 'privacy' | 'terms'; t: Copy; locale: Locale }) {
+  const c = editorial[locale];
   const sections = t.legal[kind];
   const sectionIds = sections.map((_, i) => `${kind}-${i + 1}`);
   const active = useScrollSpy(sectionIds, { line: 0.3 });

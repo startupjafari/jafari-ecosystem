@@ -85,7 +85,7 @@
   background: currentColor;
 }
 .page-hero h1 {
-  max-width: 17ch;
+  max-width: 11.55em; /* ≈ 17 Geist characters */
   margin-top: var(--space-6);
   font-size: var(--text-h1);
   line-height: var(--leading-heading);
@@ -235,7 +235,7 @@
   font-size: var(--text-small);
 }
 .about-statement {
-  max-width: 36ch;
+  max-width: 23.75em; /* ≈ 36 Geist characters */
   color: var(--text);
   font-size: clamp(1.25rem, 1.02rem + 0.85vw, 1.75rem);
   line-height: 1.5;
@@ -266,7 +266,7 @@
   border-top: 1px solid var(--line);
 }
 .about-approach p {
-  max-width: 60ch;
+  max-width: 39.6em; /* ≈ 60 Geist characters */
   margin-top: var(--space-4);
   font-size: var(--text-lead);
   line-height: 1.7;
@@ -278,7 +278,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
-.bento-cell {
+.editorial .bento-cell {
   display: flex;
   flex-direction: column;
   min-height: 232px;
@@ -289,30 +289,30 @@
   box-shadow: var(--edge-highlight);
   overflow: hidden;
 }
-.bento-cell:first-child {
+.editorial .bento-cell:first-child {
   grid-row: span 2;
   background: linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
 }
-.bento-index {
+.editorial .bento-index {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   color: var(--accent-text);
   font-size: var(--text-caption);
 }
-.bento-index::before {
+.editorial .bento-index::before {
   content: '';
   width: 6px;
   height: 6px;
   border-radius: 1px;
   background: currentColor;
 }
-.bento-cell h3 {
-  max-width: 18ch;
+.editorial .bento-cell h3 {
+  max-width: 12.25em; /* ≈ 18 Geist characters */
   margin-top: var(--space-9);
 }
-.bento-cell p {
-  max-width: 44ch;
+.editorial .bento-cell p {
+  max-width: 29em; /* ≈ 44 Geist characters */
   margin-top: var(--space-3);
 }
 .about-diagram {
@@ -531,7 +531,7 @@
   letter-spacing: var(--tracking-heading);
 }
 .eng-step p {
-  max-width: 46ch;
+  max-width: 30.35em; /* ≈ 46 Geist characters */
   margin-top: var(--space-3);
   font-size: var(--text-lead);
   line-height: 1.65;
@@ -835,7 +835,7 @@
   letter-spacing: 0;
 }
 .legal-section p {
-  max-width: 66ch;
+  max-width: 43.55em; /* ≈ 66 Geist characters */
   margin-top: var(--space-4);
   color: color-mix(in oklab, var(--text) 78%, var(--muted));
   font-size: 1.0625rem;
@@ -919,13 +919,13 @@
   .family-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .bento-cell:first-child {
+  .editorial .bento-cell:first-child {
     grid-row: auto;
   }
-  .bento-cell {
+  .editorial .bento-cell {
     min-height: 0;
   }
-  .bento-cell h3 {
+  .editorial .bento-cell h3 {
     margin-top: var(--space-6);
   }
   .about-story-grid > .about-author {

@@ -285,7 +285,8 @@ export const en: Copy = {
     terminalTitle: 'Your next connection, in focus.',
     terminalLead: 'Explore a sample workflow without connecting to a real server.',
     terminalSteps: ['Connect', 'Run command', 'View metrics', 'Transfer file'],
-    terminalNote: 'Simulated session. No SSH connection or real command is executed.',
+    terminalNote:
+      'Simulated session. Labels are translated for this preview: the app interface is in Russian today. No SSH connection or real command is executed.',
     terminalStatus: 'Demo environment',
     complete: 'Complete',
     replay: 'Replay',
@@ -508,10 +509,13 @@ export const en: Copy = {
       steps: [
         ['Choose a host', 'Select a server and inspect its connection details.'],
         ['Start a session', 'Use a local shell or connect over SSH.'],
-        ['Keep tools nearby', 'Inspect metrics, transfer files and manage tunnels.'],
+        [
+          'Keep tools nearby',
+          'Watch agentless server metrics in the status bar, transfer files and manage tunnels.',
+        ],
       ],
       requirements:
-        'No published installers yet. Linux is tested; Windows and macOS have CI builds only. Builds are unsigned. Licence not chosen.',
+        'No published installers yet. Linux has automated tests; Windows and macOS have CI builds only. Builds are unsigned. Licence not chosen.',
       start:
         'Install the repository’s Rust, Node and platform dependencies, then run the desktop app from source.',
     },
@@ -648,7 +652,7 @@ export const ru: Copy = {
     terminalLead: 'Изучите пример рабочего процесса без подключения к реальному серверу.',
     terminalSteps: ['Подключение', 'Команда', 'Метрики', 'Передача файла'],
     terminalNote:
-      'Смоделированная сессия. SSH-подключение не создаётся, реальные команды не выполняются.',
+      'Смоделированная сессия; подписи упрощены для превью, интерфейс приложения — на русском. SSH-подключение не создаётся, реальные команды не выполняются.',
     terminalStatus: 'Демонстрационная среда',
     complete: 'Завершено',
     replay: 'Повторить',
@@ -897,11 +901,11 @@ export const ru: Copy = {
         ['Начните сессию', 'Используйте локальную оболочку или подключитесь по SSH.'],
         [
           'Держите инструменты рядом',
-          'Смотрите метрики, передавайте файлы и управляйте туннелями.',
+          'Следите за метриками сервера без агента в строке состояния, передавайте файлы и управляйте туннелями.',
         ],
       ],
       requirements:
-        'Опубликованных установщиков пока нет. Linux проверен; для Windows и macOS есть только сборки CI. Сборки не подписаны. Лицензия не выбрана.',
+        'Опубликованных установщиков пока нет. Для Linux есть автотесты; для Windows и macOS — только сборки CI. Сборки не подписаны. Лицензия не выбрана.',
       start:
         'Установите зависимости Rust, Node и вашей платформы по инструкции репозитория, затем запустите приложение из исходного кода.',
     },
@@ -1038,7 +1042,8 @@ export const kz: Copy = {
     terminalTitle: 'Келесі қосылым — назарда.',
     terminalLead: 'Нақты серверге қосылмай, жұмыс барысының үлгісін зерттеңіз.',
     terminalSteps: ['Қосылу', 'Команда', 'Көрсеткіштер', 'Файлды жіберу'],
-    terminalNote: 'Үлгіленген сессия. SSH қосылымы орнатылмайды, нақты командалар орындалмайды.',
+    terminalNote:
+      'Үлгіленген сессия. Белгілер осы көрсетілім үшін аударылған: қолданба интерфейсі әзірге тек орыс тілінде. SSH қосылымы орнатылмайды, нақты командалар орындалмайды.',
     terminalStatus: 'Көрсетілім ортасы',
     complete: 'Аяқталды',
     replay: 'Қайталау',
@@ -1284,11 +1289,11 @@ export const kz: Copy = {
         ['Сессияны бастаңыз', 'Жергілікті қабықшаны пайдаланыңыз немесе SSH арқылы қосылыңыз.'],
         [
           'Құралдарды жақын ұстаңыз',
-          'Көрсеткіштерді қараңыз, файл жіберіңіз және туннельдерді басқарыңыз.',
+          'Күй жолағындағы агентсіз сервер метрикаларын қараңыз, файл жіберіңіз және туннельдерді басқарыңыз.',
         ],
       ],
       requirements:
-        'Жарияланған орнатқыштар әлі жоқ. Linux тексерілген; Windows пен macOS үшін тек CI жинақтары бар. Жинақтарға қол қойылмаған. Лицензия таңдалмаған.',
+        'Жарияланған орнатқыштар әлі жоқ. Linux үшін автотесттер бар; Windows пен macOS үшін тек CI жинақтары бар. Жинақтарға қол қойылмаған. Лицензия таңдалмаған.',
       start:
         'Репозиторий нұсқаулығына сай Rust, Node және платформа тәуелділіктерін орнатып, қолданбаны бастапқы кодтан іске қосыңыз.',
     },

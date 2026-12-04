@@ -21,9 +21,10 @@ export function App({ locale, page, valid = true }: AppProps) {
   else if (page.startsWith('products/'))
     body = <ProductPage product={page.split('/')[1] as ProductId} locale={locale} t={t} />;
   else if (page === 'about') body = <About locale={locale} t={t} />;
-  else if (page === 'engineering') body = <Engineering t={t} />;
+  else if (page === 'engineering') body = <Engineering locale={locale} t={t} />;
   else if (page === 'docs') body = <Docs locale={locale} t={t} />;
-  else if (page === 'privacy' || page === 'terms') body = <Legal kind={page} t={t} />;
+  else if (page === 'privacy' || page === 'terms')
+    body = <Legal kind={page} locale={locale} t={t} />;
   else body = <Home locale={locale} t={t} />;
   return (
     <>

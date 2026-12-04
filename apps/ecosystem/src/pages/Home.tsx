@@ -273,7 +273,7 @@ export function EcosystemVisual({ locale, t }: { locale: Locale; t: Copy }) {
 /** Bento of product cards: spotlight hairlines, accent glow, subtle tilt, staggered reveal. */
 export function ProductCards({ locale, t }: { locale: Locale; t: Copy }) {
   return (
-    <div className="bento" data-reveal-stagger>
+    <div className="home-bento" data-reveal-stagger>
       {ids.map((id) => (
         <article
           key={id}

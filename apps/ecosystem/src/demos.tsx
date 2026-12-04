@@ -850,12 +850,16 @@ function TerminalDemo({ t, locale }: { t: Copy; locale: Locale }) {
       ],
     },
     {
+      // Metrics are not typed into the shell: the app reads them over a separate exec channel of
+      // the open session and shows them in the status bar (see documentation/products/terminal.md).
       prompt: '$',
-      cmd: 'cat /proc/loadavg',
+      cmd: '',
       out: [
-        <p key="a">0.42 0.38 0.35 1/213 4821</p>,
-        <p key="b" className="terminal-dim">
+        <p key="a" className="terminal-dim">
           # {c.metricsLead}
+        </p>,
+        <p key="b" className="terminal-dim">
+          # {c.metricsChannel}
         </p>,
         <div key="c" className="terminal-metrics">
           {[
@@ -934,11 +938,13 @@ function TerminalDemo({ t, locale }: { t: Copy; locale: Locale }) {
           key={`${stage}-${run}`}
           style={{ '--chars': screen.cmd.length } as Vars}
         >
-          <p className="terminal-command">
-            <span className="terminal-prompt">{screen.prompt}</span>{' '}
-            <span className="typed">{screen.cmd}</span>
-            <span className="type-caret" aria-hidden="true" />
-          </p>
+          {screen.cmd && (
+            <p className="terminal-command">
+              <span className="terminal-prompt">{screen.prompt}</span>{' '}
+              <span className="typed">{screen.cmd}</span>
+              <span className="type-caret" aria-hidden="true" />
+            </p>
+          )}
           <div className="terminal-output" role="status">
             {screen.out.map((line, i) => (
               <div
@@ -964,10 +970,16 @@ function TerminalDemo({ t, locale }: { t: Copy; locale: Locale }) {
           <i aria-hidden="true" />
           deploy@demo.example
         </span>
-        <span className="terminal-env">
-          <TerminalIcon size={13} />
-          {t.demos.terminalStatus}
-        </span>
+        {stage === 2 ? (
+          <span className="mono terminal-kpis" key={run}>
+            CPU 34% · RAM 61%<span className="terminal-kpi-extra"> · {c.disk} 41%</span>
+          </span>
+        ) : (
+          <span className="terminal-env">
+            <TerminalIcon size={13} />
+            {t.demos.terminalStatus}
+          </span>
+        )}
         <span className="mono terminal-enc">UTF-8 · bash</span>
       </div>
       <p className="fine terminal-note">{t.demos.terminalNote}</p>

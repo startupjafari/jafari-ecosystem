@@ -5,11 +5,19 @@ import { locales, pages, render, seo, langTag, ORIGIN } from '../work/ecosystem-
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const baseTemplate = await readFile(resolve(dist, 'index.html'), 'utf8');
-// Preload the Geist text faces each locale needs first (Latin everywhere, Cyrillic for RU/KZ),
-// so the web font replaces the metric-matched fallback as early as possible.
+// Preload the Geist faces each locale renders above the fold, so the web fonts replace the
+// metric-matched fallback before the first paint as often as possible. Sans and mono (eyebrows,
+// labels) both appear in every hero. Latin everywhere; Cyrillic for RU and KZ; Kazakh letters
+// (ә ғ қ ң ө ұ ү һ) live in the cyrillic-ext subset, so KZ needs it too. The browser downloads
+// these files on every page of that locale anyway: preloading changes priority, not bytes.
 const assets = await readdir(resolve(dist, 'assets'));
-const face = (subset) =>
-  assets.find((f) => new RegExp(`^geist-${subset}-wght-normal-.*\\.woff2$`).test(f));
+const face = (family, subset) =>
+  assets.find((f) => new RegExp(`^${family}-${subset}-wght-normal-.*\\.woff2$`).test(f));
+const subsets = {
+  en: ['latin'],
+  ru: ['latin', 'cyrillic'],
+  kz: ['latin', 'cyrillic', 'cyrillic-ext'],
+};
 const preload = (file) =>
   file
     ? `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`
@@ -17,7 +25,9 @@ const preload = (file) =>
 const templateFor = (locale) =>
   baseTemplate.replace(
     '<!--seo-->',
-    preload(face('latin')) + (locale === 'en' ? '' : preload(face('cyrillic'))) + '<!--seo-->',
+    ['geist', 'geist-mono']
+      .flatMap((family) => subsets[locale].map((subset) => preload(face(family, subset))))
+      .join('') + '<!--seo-->',
   );
 const langHref = (l, p = '') => `/${l}/${p ? p + '/' : ''}`;
 for (const locale of locales) {
