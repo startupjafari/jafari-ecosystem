@@ -7,3 +7,5 @@ playwright-report
 tests/e2e/__screenshots__
 
 work/
+
+.deploy

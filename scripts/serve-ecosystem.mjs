@@ -4,10 +4,12 @@ import { resolve, extname, sep } from 'node:path';
 const root = resolve(new URL('../dist', import.meta.url).pathname);
 const portFlag = process.argv.indexOf('--port');
 const hostFlag = process.argv.indexOf('--host');
+// Static preview of the built site (root dist/). Loopback by default; `./deploy.sh up preview`
+// passes --host/--port from DEPLOY_HOST_BIND / DEPLOY_PORT_PREVIEW.
 const port = Number(
   (portFlag >= 0 ? process.argv[portFlag + 1] : null) || process.env.PORT || 3001,
 );
-const host = (hostFlag >= 0 ? process.argv[hostFlag + 1] : null) || '0.0.0.0';
+const host = (hostFlag >= 0 ? process.argv[hostFlag + 1] : null) || '127.0.0.1';
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -50,4 +52,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(500).end();
   }
-}).listen(port, host, () => console.log(`JAFARI preview on ${port}`));
+}).listen(port, host, () => console.log(`JAFARI preview on http://${host}:${port}`));

@@ -1,58 +1,108 @@
 # JAFARI ecosystem — web platform
 
-## Hosted multilingual ecosystem (v0.2)
-
-The current hosted experience is implemented in **`apps/ecosystem`**. It consolidates the parent and four product sites under one origin, with 30 prerendered pages:
+The web layer of the JAFARI ecosystem: the brand, the design system and the multilingual website.
+The website is one static, prerendered React app, **`apps/ecosystem`**, with 30 pages under one origin:
 
 - `/ru/` — Русский
 - `/kz/` — Қазақша (standard language metadata: `kk` / `kk-KZ`)
 - `/en/` — English
-- Each locale has `/products/charts/`, `/products/storage/`, `/products/nano/`, `/products/terminal/`, `/about/`, `/engineering/`, `/docs/`, `/privacy/`, `/terms/`.
+- Each locale has `/products/charts/`, `/products/storage/`, `/products/nano/`, `/products/terminal/`,
+  `/about/`, `/engineering/`, `/docs/`, `/privacy/`, `/terms/`.
 
-```bash
-pnpm install --frozen-lockfile
-pnpm build                   # client + SSR + 30 static pages into root dist/
-pnpm dev                     # serve the built ecosystem; default port 3001
-pnpm dev:ecosystem            # Vite development server
-pnpm typecheck
-pnpm test
-```
-
-Set `PORT` or pass `--port` when serving. Localized links preserve the selected product and page. The unprefixed entry route uses the saved language, then browser preferences, with English as fallback. Language and appearance choices remain in local storage.
-
-J geometry is shared by every product logo, favicon, touch icon and social image. Rebuild brand assets with `CHROMIUM_PATH=/usr/bin/chromium pnpm brand:assets`; localized social images use `node scripts/brand/render-social.mjs`. Kazakh content is implemented but has not received independent native-editor review.
-
-The original separate-domain apps are retained for reference and deeper product examples. Use `pnpm dev:legacy`, `pnpm build:legacy`, `pnpm build:local` and `pnpm preview:legacy` for those apps. Their documentation below describes the original separate-domain deployment. The Sites manifest serves root `dist/` and retains its private audience.
-
-The storage, Nano and Terminal interactions are explicitly labelled browser illustrations. Storage does not read file contents or upload files. Nano does not call a model, and Terminal does not execute commands. The Charts demo uses the published JAFARI Charts package with localized chart messages.
-
----
-
-The web layer of the JAFARI ecosystem: the brand, one shared design system and the five websites of
-the `jafari.tech` family. It is a pnpm monorepo of static, prerendered React sites (Vite 8,
-React 19, Tailwind CSS 4, TypeScript 5.9).
+The unprefixed entry route uses the saved language, then browser preferences, with English as
+fallback. The Storage, Nano and Terminal interactions are labelled browser illustrations: Storage
+does not read file contents or upload files, Nano does not call a model, Terminal does not execute
+commands. The Charts demo uses the published JAFARI Charts package. Kazakh content has not yet
+received independent native-editor review.
 
 The products themselves — Charts, Storage, Nano, Terminal — live in their **own repositories** and
-are not modified from here. This repository only describes and demonstrates them, using facts from
-the verified product briefs in [`documentation/products/`](documentation/products/).
+are not modified from here. Product facts come only from the verified briefs in
+[`documentation/products/`](documentation/products/). Status: **not deployed** — DNS and TLS for
+`jafari.tech` are not set up yet ([DEPLOYMENT.md](DEPLOYMENT.md)).
 
-Status: **v0.1.0, not deployed.** DNS, TLS and hosting for `*.jafari.tech` are not set up yet
-(see [DEPLOYMENT.md](DEPLOYMENT.md)).
+## Quick start
 
-## Ecosystem map
+Everything runs through `./deploy.sh`. It picks Node from `.nvmrc` through nvm by itself and
+installs dependencies with pnpm (`packageManager` in `package.json`) when needed.
 
-| Site                   | What it presents                                                            | App                  | Dev port |
-| ---------------------- | --------------------------------------------------------------------------- | -------------------- | -------- |
-| `jafari.tech`          | The company and the ecosystem: products, engineering, about, docs hub       | `apps/main`          | 5300     |
-| `charts.jafari.tech`   | JAFARI Charts — React data-visualisation library, with live demos           | `apps/charts`        | 5301     |
-| `storage.jafari.tech`  | JAFARI Storage — self-hosted S3-compatible object storage                   | `apps/storage`       | 5302     |
-| `nano.jafari.tech`     | JAFARI Nano — CPU-first local AI engine                                     | `apps/nano`          | 5303     |
-| `terminal.jafari.tech` | JAFARI Terminal — local-first terminal, SSH, SFTP and tunnels desktop + CLI | `apps/terminal`      | 5304     |
-| _internal_             | Living design-system documentation (not deployed publicly)                  | `apps/design-system` | 5310     |
+```bash
+./deploy.sh doctor        # tools, versions, free ports
+./deploy.sh up            # Vite dev server: http://127.0.0.1:3001/
+./deploy.sh status        # name  state  address
+./deploy.sh logs          # follow the dev server log (-n: print and exit)
+./deploy.sh down          # stop everything deploy.sh started
+```
 
-Planned platform services — reserved in the architecture, shown as _planned_, **never linked and
-without DNS records**: `account.jafari.tech` (one identity across products), `docs.jafari.tech`
-(unified documentation), `status.jafari.tech` (service health).
+The dev server listens on `127.0.0.1` only. To open it from another device on the LAN, set
+`DEPLOY_HOST_BIND=0.0.0.0` (in `deploy.env` or the environment).
+
+## deploy.sh
+
+| Command                                  | What it does                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `./deploy.sh help`                       | Commands and components                                                                          |
+| `./deploy.sh doctor`                     | Tools and versions (bash, git, curl, Node, pnpm; Docker, ssh, shellcheck optional), free ports   |
+| `./deploy.sh up [component]`             | Build if needed and start in the background (pid and log under `.deploy/`)                       |
+| `./deploy.sh down [component]`           | Stop what the script started; without a component, everything                                    |
+| `./deploy.sh restart [component]`        | `down` + `up`                                                                                    |
+| `./deploy.sh status`                     | `name  state  address` per component; exit 1 if nothing runs or a started component is unhealthy |
+| `./deploy.sh logs [component] [-n]`      | Tail the log, follows by default                                                                 |
+| `./deploy.sh reset [component] [--yes]`  | `down` + delete local data: log; `preview` also `dist/`, `work/`; `container` also its image     |
+| `./deploy.sh build`                      | Production build into `dist/`                                                                    |
+| `./deploy.sh test`                       | What CI runs: lint, format, types, unit tests, build, page/link/CSP checks, shellcheck           |
+| `./deploy.sh switch <ref>` / `switch -`  | Refuses a dirty tree; `down` → `git switch` → build → `up`; `-` returns to the previous ref      |
+| `./deploy.sh config`                     | Effective settings and their source (default, `deploy.env`, environment)                         |
+| `./deploy.sh seed` / `unseed`            | Exit 2: the site has no runtime data (demos use built-in sample values)                          |
+| `./deploy.sh server <action> [--host H]` | The Docker form on a host over ssh — see below                                                   |
+
+Components (default `site`):
+
+| Component   | What runs                                                            | Default address          |
+| ----------- | -------------------------------------------------------------------- | ------------------------ |
+| `site`      | Vite dev server of `apps/ecosystem` (hot reload)                     | `http://127.0.0.1:3001/` |
+| `preview`   | Production build of `dist/`, served by `scripts/serve-ecosystem.mjs` | `http://127.0.0.1:3002/` |
+| `container` | The server image (`deploy/docker`), built and run with Docker        | `http://127.0.0.1:8080/` |
+
+Server (`DEPLOY_HOST` or `--host user@host`; the ssh user needs Docker without sudo):
+
+| Action                         | What it does                                                                                               |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `server install [ref]`         | Ships `git archive <ref>` (default `origin/main`) to `~/jafari-ecosystem`, builds and starts the container |
+| `server update [ref\|version]` | Same for another branch, tag or commit; the previous sources stay in `src.prev` (static site: no data)     |
+| `server status`                | Container state, `/healthz`, deployed ref; exit 1 if not healthy                                           |
+| `server logs [-n]`             | Container log                                                                                              |
+| `server down`                  | Stops the container; sources stay                                                                          |
+| `server backup`                | Exit 2: nothing to back up, any version is rebuilt from git                                                |
+
+Add `--dry-run` to print the ssh commands instead of running them. The container serves plain HTTP
+on `127.0.0.1:8080` of the server; TLS is terminated in front of it ([DEPLOYMENT.md](DEPLOYMENT.md)).
+
+Settings: copy [`deploy.env.example`](deploy.env.example) to `deploy.env` (git-ignored) or export the
+`DEPLOY_*` variables; the environment wins. Exit codes: 0 success, 1 failure, 2 wrong call or not
+applicable.
+
+## Repository layout
+
+```
+jafari-ecosystem/
+├── deploy.sh             the single entry point (see above); deploy.env.example
+├── apps/ecosystem/       the website (RU/KZ/EN), motion contract in MOTION.md
+├── packages/
+│   ├── design-tokens/    colour, type, motion tokens (TS + tokens.css, --jf-*)
+│   ├── design-system/    React component library, site chrome, Tailwind theme
+│   ├── icons/            JAFARI logo, monogram, product marks (geometry used by the website)
+│   ├── animations/       motion tokens, Reveal, reduced-motion hooks
+│   └── shared-utils/     product registry, SEO head, theme, routing helpers
+├── documentation/        brand/, architecture/, design-system/, implementation/, products/
+├── tests/unit/           unit tests of the packages (Vitest); app tests live next to the code
+├── scripts/              prerender, static preview, page/link checker, CSP hashes, brand assets
+├── deploy/docker/        the server form: Dockerfile, compose.yaml, Caddyfile
+└── .github/              CI workflow, Dependabot
+```
+
+Brand assets: `pnpm brand:assets` (favicon, touch icon, brand sheets) and
+`node scripts/brand/render-social.mjs` (localized social images); both need Playwright's Chromium
+(`CHROMIUM_PATH=/usr/bin/chromium` to use a system one).
 
 ## Product repositories
 
@@ -66,67 +116,6 @@ recorded in `packages/shared-utils/src/products.ts`:
 | JAFARI Nano     | [startupjafari/jafari-nano](https://github.com/startupjafari/jafari-nano)         | v0.1.0-dev, in development, no release  | none chosen yet — all rights reserved |
 | JAFARI Terminal | [startupjafari/jafari-terminal](https://github.com/startupjafari/jafari-terminal) | v0.1.0 pre-release, not published       | none chosen yet — all rights reserved |
 
-## Quick start
-
-Requirements: Node 24 (`.nvmrc`) and pnpm 12.23 (`packageManager` in `package.json`).
-
-```bash
-nvm use                         # Node 24
-npm install -g pnpm@12.23.0     # if pnpm 12 is not installed yet
-pnpm install
-
-pnpm dev                        # every app at once: sites on 5300–5304, design-system docs on 5310
-pnpm dev:charts                 # one site (also dev:main, dev:storage, dev:nano, dev:terminal, dev:design)
-
-pnpm build                      # production build of the five sites → apps/<site>/dist (links to https://*.jafari.tech)
-pnpm preview                    # serve the built sites on http://localhost:5300–5304 (clean URLs, 404 page)
-```
-
-`pnpm build` writes production cross-site links. To click between the sites locally, build with
-local links instead: `pnpm build:local && pnpm preview` (never deploy that output). Dev servers
-bind to `127.0.0.1`.
-
-## Repository layout
-
-```
-jafari-ecosystem/
-├── apps/                 main, charts, storage, nano, terminal (static sites), design-system (internal docs)
-├── packages/
-│   ├── design-tokens/    colour, type, motion tokens (TS + tokens.css, --jf-*)
-│   ├── design-system/    React components, site chrome (header, footer, navigation), Tailwind theme
-│   ├── icons/            JAFARI logo, monogram, product marks, UI icons
-│   ├── animations/       motion tokens, Reveal, reduced-motion hooks
-│   ├── shared-utils/     product registry, site URLs, SEO head, theme, routing helpers
-│   └── shared-config/    Vite site factory, prerenderer (HTML per route, sitemap, robots)
-├── documentation/        brand/, architecture/, design-system/, products/ (verified product briefs)
-├── tests/                unit (Vitest) and e2e / a11y / SEO / visual (Playwright)
-├── scripts/              serve.mjs (static preview), csp-hash.mjs (CSP hash of the inline script)
-├── deploy/               Caddy, nginx, static-host and container examples (nothing deployed)
-└── .github/              CI workflow, Dependabot, disabled deploy example
-```
-
-Packages are source-only workspace packages (no build step); see [ARCHITECTURE.md](ARCHITECTURE.md)
-for the contracts between them.
-
-## Scripts
-
-| Script                             | What it does                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------- |
-| `pnpm dev`                         | All apps in dev mode (5300–5304, 5310)                                          |
-| `pnpm dev:<site>`                  | One app: `main`, `charts`, `storage`, `nano`, `terminal`, `design`              |
-| `pnpm build`                       | Production build of the five sites (client + SSR + prerender)                   |
-| `pnpm build:all`                   | `build` plus the internal design-system docs app                                |
-| `pnpm build:local`                 | Same with cross-site links to `localhost:5300–5304` (for local preview and e2e) |
-| `pnpm preview`                     | Static server for the built sites, behaving like production hosting             |
-| `pnpm lint` / `lint:fix`           | ESLint (zero warnings allowed) / with autofix                                   |
-| `pnpm format` / `format:check`     | Prettier write / check                                                          |
-| `pnpm typecheck`                   | TypeScript in the root and every package and app                                |
-| `pnpm test` / `test:watch`         | Unit and component tests (Vitest)                                               |
-| `pnpm test:e2e`                    | Playwright suites against the built sites (run `pnpm build:local` first)        |
-| `pnpm test:visual`                 | Visual screenshot comparison (`test:visual:update` refreshes baselines)         |
-| `pnpm check`                       | lint + format check + typecheck + unit tests + `build:all`                      |
-| `node scripts/csp-hash.mjs [site]` | Prints the CSP `'sha256-…'` source of the inline theme script of a build        |
-
 ## Documentation
 
 | Document                                                                                                                                   | Contents                                                                                                                                                                                                  |
@@ -136,8 +125,8 @@ for the contracts between them.
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)                                                                                           | Tracks, phases, site content plan, quality gates                                                                                                                                                          |
 | [BRAND_BOOK.md](BRAND_BOOK.md)                                                                                                             | Brand: logo, marks, colour, typography, voice                                                                                                                                                             |
 | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                                                                                                       | Tokens, components and their props, usage rules                                                                                                                                                           |
-| [DEPLOYMENT.md](DEPLOYMENT.md)                                                                                                             | Hosting options, DNS, TLS, security headers, release and rollback                                                                                                                                         |
-| [TESTING.md](TESTING.md)                                                                                                                   | Test suites, how to run them, baselines                                                                                                                                                                   |
+| [DEPLOYMENT.md](DEPLOYMENT.md)                                                                                                             | Server form, install, update and rollback, TLS, DNS, security headers                                                                                                                                     |
+| [TESTING.md](TESTING.md)                                                                                                                   | What `deploy.sh test` and CI check, where the tests are                                                                                                                                                   |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                                                                                                         | Workflow, code style, adding sites, pages and components, checklists                                                                                                                                      |
 | [CHANGELOG.md](CHANGELOG.md)                                                                                                               | Release history                                                                                                                                                                                           |
 | [documentation/products/](documentation/products/)                                                                                         | Verified product briefs: [Charts](documentation/products/charts.md), [Storage](documentation/products/storage.md), [Nano](documentation/products/nano.md), [Terminal](documentation/products/terminal.md) |

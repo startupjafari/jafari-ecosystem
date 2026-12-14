@@ -1,20 +1,21 @@
-# Local / example run of the container image. Nothing here is deployed.
-#
-#   docker compose -f deploy/docker/compose.yaml up --build
-#   curl -H 'Host: nano.jafari.tech' http://localhost:8080/
-#
-# With JAFARI_DOMAIN=localhost the sites open in a browser at http://localhost:8080,
-# http://charts.localhost:8080, … (*.localhost resolves to 127.0.0.1 in modern browsers).
+# The container form of the website. Driven by ./deploy.sh, which sets every variable below:
+#   ./deploy.sh up container            local run (project jafari-ecosystem-<DEPLOY_NAME>)
+#   ./deploy.sh server install|update   on a host over ssh (project jafari-ecosystem-<DEPLOY_NAME>)
+# The site is static: no volumes, nothing to lose on update. By hand (defaults shown):
+#   docker compose -p jafari-ecosystem-main -f deploy/docker/compose.yaml up -d --build
 services:
-  sites:
+  site:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile
-    image: jafari-sites:local
+    image: jafari-ecosystem-site:${DEPLOY_NAME:-main}
+    container_name: jafari-ecosystem-${DEPLOY_NAME:-main}-site
+    labels:
+      tech.jafari.project: jafari-ecosystem
+      tech.jafari.instance: ${DEPLOY_NAME:-main}
+      tech.jafari.ref: ${DEPLOY_REF:-unknown}
     ports:
-      - '127.0.0.1:8080:8080'
-    environment:
-      JAFARI_DOMAIN: ${JAFARI_DOMAIN:-jafari.tech}
+      - '${DEPLOY_HOST_BIND:-127.0.0.1}:${DEPLOY_PORT_CONTAINER:-8080}:8080'
     read_only: true
     tmpfs:
       - /var/lib/jafari:uid=10001,gid=10001,mode=0700
