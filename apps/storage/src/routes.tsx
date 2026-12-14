@@ -25,8 +25,8 @@ const softwareApplication = {
   codeRepository: REPO,
   sameAs: [REPO],
   author: {
-    '@type': 'Organization',
-    name: 'JAFARI',
+    '@type': 'Person',
+    name: 'Mehman Jafari',
     url: canonicalUrl('main', '/'),
     sameAs: [GITHUB_ORG],
   },
