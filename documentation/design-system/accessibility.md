@@ -103,8 +103,8 @@ ratio badge next to every colour.
 | `code-block.test.tsx`                                  | Highlighter is lossless and deterministic per language, SSR markup is stable, copy excludes line numbers. |
 
 Run them with `pnpm exec vitest run packages/design-system packages/design-tokens`. Manual checks go
-through the docs app (`pnpm dev:design`): keyboard-only navigation, both themes, 390 px and 1440 px widths,
-and 200 % zoom.
+through a consumer page (the website: `./deploy.sh up`): keyboard-only navigation, both themes, 390 px and
+1440 px widths, and 200 % zoom.
 
 ## Known gaps
 

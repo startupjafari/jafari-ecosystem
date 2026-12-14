@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   canonicalUrl,
@@ -35,13 +34,6 @@ describe('SITES registry', () => {
     const sites = Object.values(SITES);
     expect(new Set(sites.map((s) => s.domain)).size).toBe(sites.length);
     expect(new Set(sites.map((s) => s.port)).size).toBe(sites.length);
-  });
-
-  it('keeps the dev/preview ports in sync with scripts/serve.mjs', () => {
-    const serve = readFileSync(new URL('../../scripts/serve.mjs', import.meta.url), 'utf8');
-    for (const id of SITE_IDS) {
-      expect(serve).toMatch(new RegExp(`\\b${id}: ${SITES[id].port}\\b`));
-    }
   });
 });
 

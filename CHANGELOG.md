@@ -7,6 +7,38 @@ log versions the repository as a whole.
 
 ## [Unreleased]
 
+### Added
+
+- **`deploy.sh`** — the single entry point shared with the other Jafari repositories: `help`,
+  `doctor`, `up|down|restart|logs|reset [site|preview|container]`, `status`, `build`, `test`,
+  `switch <ref>|-`, `config`, `server install|update|status|logs|down` over ssh (with `--dry-run`);
+  `seed`/`unseed` and `server backup` exit 2 (the site has no data). Settings in `deploy.env`
+  (`deploy.env.example`), state in `.deploy/`. CI runs `shellcheck deploy.sh`.
+
+### Changed
+
+- The Vite dev server and the static preview bind to `127.0.0.1` by default; LAN exposure is
+  opt-in (`DEPLOY_HOST_BIND=0.0.0.0`). Port and address come from `DEPLOY_PORT_SITE` /
+  `DEPLOY_HOST_BIND`; `pnpm dev:ecosystem` still works on `127.0.0.1:3001`. `pnpm dev` now starts
+  the Vite dev server (the static server is `pnpm preview`).
+- The Docker form (`deploy/docker`) serves the website (`dist/`) instead of the five removed
+  sites: one site on `:8080` for any host, per-locale 404 pages, CSP hashes for the theme script
+  and the language redirects (checked by `pnpm check:site` in CI and in the image build);
+  `compose.yaml` takes the `DEPLOY_*` names, ports and labels.
+- CI: one job (lint, format, types, unit tests, build, page/link and CSP checks, shellcheck);
+  the e2e job against the removed sites is gone. `pnpm check` = the same gate.
+- README, DEPLOYMENT.md, TESTING.md and CONTRIBUTING.md describe the single app and `deploy.sh`.
+
+### Removed
+
+- The separate-domain apps kept for reference (`apps/main`, `apps/charts`, `apps/storage`,
+  `apps/nano`, `apps/terminal`), the design-system docs app (`apps/design-system`),
+  `packages/shared-config` (their Vite factory and prerenderer), `scripts/serve.mjs`, the Playwright
+  suites and config that targeted those sites, the per-site deploy variants (`deploy/caddy`,
+  `deploy/nginx`, `deploy/static`, `.github/workflows/deploy.yml.example`) and the scripts
+  `dev:<site>`, `dev:design`, `dev:legacy`, `build:local`, `build:legacy`, `build:design`,
+  `build:all`, `preview:legacy`, `test:e2e`, `test:visual*`, `test:smoke|a11y|perf`.
+
 ### Changed
 
 - **Ecosystem site motion redesign** (`apps/ecosystem`, branch `feat/motion-redesign`): new design

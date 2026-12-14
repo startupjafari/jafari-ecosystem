@@ -1,15 +1,14 @@
 #!/usr/bin/env node
 /**
  * Prints the Content-Security-Policy hash source ('sha256-…') for every inline
- * <script> in a built JAFARI site, so a strict `script-src` can allow the
- * theme boot script without 'unsafe-inline'. See DEPLOYMENT.md, "Security headers".
+ * <script> in the built site (theme boot script, language entry redirects), so a
+ * strict `script-src` works without 'unsafe-inline'. See DEPLOYMENT.md, "Security headers".
  *
- *   node scripts/csp-hash.mjs main             # one site: apps/main/dist
- *   node scripts/csp-hash.mjs                  # every site that has a dist folder
+ *   node scripts/csp-hash.mjs                  # the built site: root dist/
  *   node scripts/csp-hash.mjs path/to/dist     # any folder (or a single .html file)
- *   node scripts/csp-hash.mjs --json main      # machine-readable output
- *   node scripts/csp-hash.mjs --check deploy/caddy/Caddyfile --check deploy/static/_headers
- *                                              # fail if a config lacks a current hash
+ *   node scripts/csp-hash.mjs --json           # machine-readable output
+ *   node scripts/csp-hash.mjs --check deploy/docker/Caddyfile
+ *                                              # fail if the config lacks a current hash
  *
  * Only executable inline scripts are hashed (no `src`, type absent / JavaScript /
  * module / importmap). Data blocks such as JSON-LD are not subject to CSP and are
@@ -22,7 +21,6 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const SITES = ['main', 'charts', 'storage', 'nano', 'terminal'];
 const EXECUTABLE_TYPES = new Set([
   '',
   'module',
@@ -36,8 +34,8 @@ const EXECUTABLE_TYPES = new Set([
 function usage(message) {
   if (message) console.error(`csp-hash: ${message}\n`);
   console.error(
-    'usage: node scripts/csp-hash.mjs [--json] [--check <file>]... [site|path]...\n' +
-      `       sites: ${SITES.join(', ')} (default: every site with a dist folder)`,
+    'usage: node scripts/csp-hash.mjs [--json] [--check <file>]... [path]...\n' +
+      '       path: a built folder or .html file (default: dist)',
   );
   process.exit(2);
 }
@@ -59,9 +57,6 @@ function parseArgs(argv) {
 }
 
 function resolveTarget(target) {
-  if (SITES.includes(target)) {
-    return { name: target, path: join(root, 'apps', target, 'dist') };
-  }
   return { name: target, path: resolve(target) };
 }
 
@@ -164,8 +159,7 @@ const options = parseArgs(process.argv.slice(2));
 const targets =
   options.targets.length > 0
     ? options.targets.map(resolveTarget)
-    : SITES.map(resolveTarget).filter((target) => existsSync(target.path));
-if (targets.length === 0) usage('no built site found — run `pnpm build` first');
+    : [{ name: 'site', path: join(root, 'dist') }];
 
 let results;
 try {

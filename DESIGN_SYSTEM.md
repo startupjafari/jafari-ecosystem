@@ -1,16 +1,17 @@
 # JAFARI Design System
 
 The JAFARI design system is one set of tokens, one component library and one set of rules for every
-jafari.tech website. It lives in two workspace packages and one internal docs app:
+jafari.tech website. It lives in two workspace packages:
 
-| Package / app                                       | What it contains                                                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `@jafari/design-tokens` (`packages/design-tokens`)  | Design tokens: a TypeScript source of truth (`src/index.ts`) mirrored as CSS custom properties (`src/tokens.css`). |
-| `@jafari/design-system` (`packages/design-system`)  | React components, helpers (`cn`, highlighter, clipboard), the global stylesheet and the site chrome.               |
-| `@jafari/design-system-docs` (`apps/design-system`) | Living documentation: foundations, every component with its states, theme and accent switchers. Internal only.     |
+| Package                                            | What it contains                                                                                                   |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `@jafari/design-tokens` (`packages/design-tokens`) | Design tokens: a TypeScript source of truth (`src/index.ts`) mirrored as CSS custom properties (`src/tokens.css`). |
+| `@jafari/design-system` (`packages/design-system`) | React components, helpers (`cn`, highlighter, clipboard), the global stylesheet and the site chrome.               |
 
-Run the docs with `pnpm dev:design` and open <http://127.0.0.1:5310>. Use the header controls to switch the
-theme (system, light, dark) and the product accent.
+The live website (`apps/ecosystem`) has its own styles and components and does not import these
+packages; they are kept as the documented component library. The former living-docs app
+(`apps/design-system`) and the separate-domain sites that consumed the library were removed in
+December 2026 (CHANGELOG, Unreleased); review components in their tests and in a consumer app.
 
 Deeper reference pages:
 
@@ -852,16 +853,11 @@ use an accent border plus a 3 px `focus-ring` halo.
 2. Export it from `components/index.ts` in the right group.
 3. If it is interactive, add `<name>.test.tsx` next to it. Test roles and names, keyboard behaviour and
    states with Testing Library, and SSR output with `renderToString` when the markup is computed.
-4. Document it in the docs app:
-   - add a `<NameDocs />` section in `apps/design-system/src/pages/components/<group>.tsx`;
-   - render it in `ComponentsPage.tsx`;
-   - add the anchor to `apps/design-system/src/docs/nav.ts`;
-   - show every state (default, hover, focus, disabled, loading, error), a props table and accessibility
-     notes.
+4. Document every state (default, hover, focus, disabled, loading, error), the props and the
+   accessibility notes in the catalogue below.
 5. Add it to the catalogue in this file.
 6. Check the result:
-   - `pnpm typecheck`, `pnpm lint`, `pnpm exec vitest run packages/design-system`;
-   - review the docs page in dark and light at 1440 px and 390 px.
+   - `pnpm typecheck`, `pnpm lint`, `pnpm exec vitest run packages/design-system`.
 
 ### Add a product accent
 
@@ -890,17 +886,13 @@ use an accent border plus a 3 px `focus-ring` halo.
    `@theme inline` block in `packages/design-system/src/styles.css`.
 4. Run `pnpm exec vitest run packages/design-tokens`. The tests check the sync and every contrast pair for the
    new accent. If a ratio fails, adjust the colour rather than the threshold.
-5. The docs app picks the accent up automatically: the header switcher and the Foundations accent table read
-   `ACCENT_IDS`. Review both themes.
 
 ### Change a theme value
 
 1. Change the value in `index.ts` and in the matching `tokens.css` block. Keep the existing token names,
    because other packages and sites depend on them. Adding new tokens is fine.
 2. Run `pnpm exec vitest run packages/design-tokens`. Sync and contrast must stay green.
-3. Review the Foundations page (colour lists with ratios, contrast matrix) and the Components page in both
-   themes.
-4. Note the change in `CHANGELOG.md` when it is visible to users.
+3. Note the change in `CHANGELOG.md` when it is visible to users.
 
 ## 9. Versioning
 
@@ -928,5 +920,4 @@ From the repository root:
 pnpm typecheck
 pnpm lint
 pnpm exec vitest run packages/design-system packages/design-tokens
-pnpm build:design   # the docs app; root `pnpm build` builds only the five sites
 ```

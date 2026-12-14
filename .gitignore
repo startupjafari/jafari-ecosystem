@@ -16,3 +16,7 @@ work/
 
 # Agent worktrees (local only)
 .claude/worktrees/
+
+# deploy.sh: local state (pids, logs, refs) and local overrides
+.deploy/
+deploy.env

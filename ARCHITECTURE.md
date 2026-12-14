@@ -6,6 +6,12 @@ This repository is the **web layer** of the JAFARI ecosystem: the brand, one sha
 websites. The products themselves live in their own repositories and are **not** modified from here
 (see [PROJECT_DISCOVERY.md](PROJECT_DISCOVERY.md)).
 
+> **Update (Unreleased, December 2026).** The five separate-domain apps (`apps/main`, `apps/charts`,
+> `apps/storage`, `apps/nano`, `apps/terminal`), the design-system docs app and `packages/shared-config`
+> were removed. The live website is the single app `apps/ecosystem` (RU/KZ/EN under one origin); it is
+> run and deployed with `./deploy.sh` ([DEPLOYMENT.md](DEPLOYMENT.md)). Sections 2–3 describe the current
+> layout; decisions A8/A9 and the remaining sections about per-site subdomains are kept as history.
+
 ## 1. Decisions
 
 | #   | Decision                                                                                                                                                                                                                                                                                                        | Why                                                                                                                                                                                                                                             |
@@ -25,57 +31,54 @@ websites. The products themselves live in their own repositories and are **not**
 
 ```
 jafari-ecosystem/
+├── deploy.sh            the single entry point: run, build, test, switch, server (see README)
 ├── apps/
-│   ├── main/            jafari.tech             :5300
-│   ├── charts/          charts.jafari.tech      :5301
-│   ├── storage/         storage.jafari.tech     :5302
-│   ├── nano/            nano.jafari.tech        :5303
-│   ├── terminal/        terminal.jafari.tech    :5304
-│   └── design-system/   internal living docs    :5310 (not deployed publicly)
+│   └── ecosystem/       the website: /ru/, /kz/, /en/ — 30 prerendered pages
 ├── packages/
 │   ├── design-tokens/   TS tokens + tokens.css (--jf-*)
-│   ├── design-system/   React components, global site chrome, styles.css (Tailwind theme)
-│   ├── icons/           JAFARI logo, monogram, product marks, UI icon set
+│   ├── design-system/   React component library, site chrome, styles.css (not used by the website)
+│   ├── icons/           JAFARI logo, monogram, product marks (geometry used by the website)
 │   ├── animations/      motion tokens, Reveal, reduced-motion hooks, motion.css
-│   ├── shared-utils/    product registry, site URLs, SEO head, theme, route matching
-│   └── shared-config/   Vite site factory, prerenderer
+│   └── shared-utils/    product registry, SEO head, theme, route matching
 ├── documentation/
-│   ├── brand/  architecture/  design-system/
+│   ├── brand/  architecture/  design-system/  implementation/
 │   └── products/        verified product briefs — the only source of product claims
-├── tests/               unit (vitest) + e2e/a11y/visual (Playwright)
-├── scripts/             serve.mjs (static preview), asset generators
-└── deploy/              reverse-proxy / static-host examples
+├── tests/unit/          unit tests of the packages (vitest); app tests live next to the code
+├── scripts/             build-ecosystem.mjs (prerender), serve-ecosystem.mjs (static preview),
+│                        check-ecosystem.mjs (pages/links), csp-hash.mjs, brand/ asset generators
+└── deploy/docker/       the server form: Dockerfile, compose.yaml, Caddyfile
 ```
 
-Dependency direction (no cycles): `design-tokens ← shared-utils ← icons ← animations ← design-system ← apps`
-(`shared-config` is build-time only).
+Dependency direction (no cycles): `design-tokens ← shared-utils ← icons ← animations ← design-system`.
+The website imports only `packages/icons/src/geometry.ts`.
 
-## 3. Site anatomy (every app)
+## 3. Website anatomy (`apps/ecosystem`)
 
 ```
-apps/<site>/
-├── index.html            <!--app-head--> and <!--app-html--> placeholders
-├── vite.config.ts        defineSiteConfig({ site, accent })
-├── public/               favicon.svg, apple-touch-icon.png, og.png (brand-owned)
+apps/ecosystem/
+├── index.html            <!--seo--> and <!--app--> placeholders, theme boot script
+├── vite.config.ts        dev server address from DEPLOY_HOST_BIND / DEPLOY_PORT_SITE
+├── public/               favicon.svg, apple-touch-icon.png, social/<locale>-<page>.png
 └── src/
-    ├── entry-client.tsx  hydrateRoot (createRoot in dev)
-    ├── entry-server.tsx  exports site, routes, render(path) → { html, head }
-    ├── routes.tsx        [{ path, meta: PageMeta, component }]  — includes /404
-    ├── App.tsx           <SiteShell site=… subnav=…><Page/></SiteShell>
-    ├── pages/            one component per route
-    ├── sections/         page sections (site-specific UI)
-    └── styles.css        @import '@jafari/design-system/styles.css'; @source './';
+    ├── client.tsx        hydration
+    ├── server.tsx        exports locales, pages, render(locale, page), seo(locale, page)
+    ├── routing.ts        locales, page ids, href(), ORIGIN
+    ├── App.tsx           shell + page switch
+    ├── content.ts, copy/ all copy, RU/KZ/EN
+    ├── pages/, layout/   pages, header/footer
+    ├── demos.tsx         labelled browser illustrations (sample values only)
+    └── motion/, styles/  motion system (MOTION.md), CSS
 ```
 
-Build: `vite build` → `vite build --ssr src/entry-server.tsx --outDir dist-ssr` →
-`packages/shared-config/src/prerender.mjs` writes `dist/<route>/index.html`, `dist/404.html`,
-`dist/sitemap.xml`, `dist/robots.txt`. Output is plain static files.
+Build: `vite build` → `vite build --ssr src/server.tsx --outDir ../../work/ecosystem-ssr` →
+`scripts/build-ecosystem.mjs` writes `dist/<locale>/<page>/index.html`, per-locale `404.html`, language
+entry redirects, `sitemap.xml`, `robots.txt`. Output is plain static files in the root `dist/`.
 
 Rules for page code:
 
 - **SSR-safe**: no `window`/`document` during render; browser-only work goes in effects.
 - **Deterministic render**: no `Math.random()`/`Date.now()` in render output (hydration must match).
-- Internal links between pages are plain `<a href>`; links to other sites use `siteUrl(site, path)`.
+- Internal links between pages are plain `<a href>` built with `href(locale, page)`; external links are absolute.
 
 ## 4. Contracts
 
