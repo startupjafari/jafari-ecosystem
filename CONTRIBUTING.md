@@ -5,9 +5,9 @@ the contracts and the honesty rules every page follows.
 
 ## 1. Workflow
 
-- **Branches.** `main` is always releasable. Work on a short-lived branch named after the change —
-  `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `ci/<topic>`, `release/<version>` — and merge
-  into `main` through a pull request once CI is green.
+- **Branches.** Work on a short-lived branch named after the change — `feat/<topic>`,
+  `fix/<topic>`, `docs/<topic>`, `ci/<topic>`, `release/<version>` — started from `develop` and
+  merged into `develop` through a pull request once CI is green; see [Branches and releases](#1a-branches-and-releases).
 - **Commits** follow the Conventional Commits style already used in the product repositories:
   `type(scope): summary` in the imperative, lower case, no trailing period.
   Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
@@ -27,10 +27,24 @@ the contracts and the honesty rules every page follows.
   See [TESTING.md](TESTING.md).
 
 - **Releases** bump the root `package.json` version, add a [CHANGELOG.md](CHANGELOG.md) entry and
-  tag `vX.Y.Z` on `main`. Deployment is a separate step: `./deploy.sh server update vX.Y.Z`
+  tag `vX.Y.Z` on `main` after `develop` is merged into it. Deployment is a separate step: `./deploy.sh server update vX.Y.Z`
   ([DEPLOYMENT.md](DEPLOYMENT.md)).
 - **Dependencies** are added by the maintainer of the workspace (`pnpm add` changes the shared
   lockfile); propose them in the PR description.
+
+## 1a. Branches and releases
+
+| Branch or tag | What it holds               | How it changes                                                                                                                         |
+| ------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `develop`     | work under test             | pull requests from short-lived branches (`feat/…`, `fix/…`, `docs/…`, `ci/…`, `chore/…`); CI runs on every pull request and every push |
+| `main`        | tested code                 | only pull requests from `develop`, merged when every required CI check is green                                                        |
+| tag `vX.Y.Z`  | a release, the final result | tagged on `main`; the GitHub Release is created from the tag; deployment is `./deploy.sh server update vX.Y.Z`                         |
+
+- `develop` and `main` cannot be deleted or force-pushed, and `main` accepts changes only
+  through a pull request with green CI (GitHub rulesets of the repository).
+- Release tags never move and are never deleted: a fix for a release goes through `develop`
+  and `main` again and ships as a new patch version.
+- Start every change from `develop` and open the pull request into `develop`.
 
 ## 2. Code style
 
