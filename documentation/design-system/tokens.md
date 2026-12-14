@@ -180,9 +180,8 @@ Both are loaded from `@fontsource-variable/*`, so no third-party font requests a
 
 Font loading is tuned against layout shift (CLS):
 
-- Every built page preloads the Latin subsets of Geist Sans and Geist Mono
-  (`jafariFontPreload` in `packages/shared-config/src/vite.ts`), so on a normal connection the
-  first paint already uses Geist.
+- Every built page preloads the Geist Sans and Geist Mono subsets of its locale
+  (`scripts/build-ecosystem.mjs`), so on a normal connection the first paint already uses Geist.
 - `Geist Fallback` (`packages/design-system/src/styles.css`) is local Arial (or a
   metric-compatible clone: Liberation Sans, Arimo, Helvetica, Nimbus Sans) scaled with
   `size-adjust` and `ascent/descent-override` to Geist's metrics, so text set in the fallback

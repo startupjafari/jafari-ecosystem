@@ -3,13 +3,12 @@
  * Renders every JAFARI brand asset from one source of truth:
  *   packages/icons/src/geometry.ts         marks, wordmark, lockup
  *   packages/design-tokens/src/index.ts    colours
- *   packages/shared-utils/src/products.ts  product names, taglines, categories
+ *   packages/shared-utils/src/products.ts  product ids
  *
  * Writes
- *   apps/<site>/public/favicon.svg            adaptive (prefers-color-scheme) mark
- *   apps/<site>/public/apple-touch-icon.png   180×180
- *   apps/<site>/public/og.png                 1200×630 social preview
- *   apps/design-system/public/favicon.svg
+ *   apps/ecosystem/public/favicon.svg            adaptive (prefers-color-scheme) mark
+ *   apps/ecosystem/public/apple-touch-icon.png   180×180
+ *   (localized social previews: scripts/brand/render-social.mjs)
  *   documentation/brand/svg/**                logo, mark, wordmark, product marks, app icons
  *   documentation/brand/construction.svg      construction diagram
  *   documentation/brand/clear-space.svg       clear space and minimum sizes
@@ -32,10 +31,9 @@ const load = (path) => import(pathToFileURL(join(ROOT, path)).href);
 
 const G = await load('packages/icons/src/geometry.ts');
 const { colors, accents } = await load('packages/design-tokens/src/index.ts');
-const { PRODUCTS, PRODUCT_IDS } = await load('packages/shared-utils/src/products.ts');
+const { PRODUCT_IDS } = await load('packages/shared-utils/src/products.ts');
 
 const DARK = colors.dark;
-const SITES = ['main', ...PRODUCT_IDS];
 /** Accent of a mark per theme. The parent monogram is monochrome (text colour). */
 const ink = (id, theme) =>
   id === 'jafari' ? colors[theme].text : accents[theme][id === 'brand' ? 'brand' : id].accent;
@@ -296,89 +294,6 @@ function appleTouchHtml(id) {
   );
 }
 
-const HEADLINE_BREAKS = {
-  main: 'Engineering<br>what\u2019s next.',
-  charts: 'Data, beautifully<br>understood.',
-  storage: 'Your data. Your space.<br>Your control.',
-  nano: 'Small footprint.<br>Powerful intelligence.',
-  terminal: 'Your infrastructure.<br>One control plane.',
-};
-
-function ogHtml(site) {
-  const isMain = site === 'main';
-  const accent = isMain ? accents.dark.brand.accent : ink(site, 'dark');
-  const markId = isMain ? 'jafari' : site;
-  const product = isMain ? null : PRODUCTS[site];
-  const domain = isMain ? 'jafari.tech' : product.domain;
-  const sub = isMain
-    ? 'Technology that makes complex things simple.'
-    : `${product.category} · ${product.platform}`;
-  const lockup = isMain
-    ? logoSvg(DARK.text, { height: 36 })
-    : // Same proportions as <ProductLockup height={36}>: cap height = half the mark.
-      `${markSvg(site, accent, { size: 36 })}
-       <span class="group">${wordmarkSvg(DARK.text, { height: G.fmt((18 * G.WORDMARK.height) / G.CAP_HEIGHT) })}
-       <span class="pname">${product.shortName}</span></span>`;
-  const footer = isMain
-    ? PRODUCT_IDS.map(
-        (id) =>
-          `<span class="prod">${markSvg(id, ink(id, 'dark'), { size: 22 })}<span>${PRODUCTS[id].shortName}</span></span>`,
-      ).join('')
-    : `<span class="prod">Part of the JAFARI ecosystem</span>`;
-  const artColour = isMain ? DARK.text : accent;
-  const art = `<svg ${XMLNS} width="440" height="440" viewBox="-2 -2 28 28" overflow="visible">${constructionCell(
-    markId,
-    0,
-    0,
-    24,
-    { outline: true, colour: artColour, moduleColour: accent },
-  )}</svg>`;
-  // A soft light behind the module, the only solid accent area in the image.
-  const box = G.MARKS[markId].moduleBox;
-  const unit = 440 / 28; // art: 440 px for viewBox -2…26
-  const glowX = Math.round(1200 - 56 - 440 + (box.x + box.width / 2 + 2) * unit);
-  const glowY = Math.round(72 + (box.y + box.height / 2 + 2) * unit);
-  const spec = isMain
-    ? `grid 24 · stroke ${G.MONOGRAM_STROKE} · module ${G.MONOGRAM_STROKE}`
-    : `grid 24 · stroke ${G.STROKE} · module ${G.MODULE}`;
-
-  return page(
-    `<div class="og">
-      <div class="grid"></div>
-      <div class="glow"></div>
-      <div class="art">${art}<div class="spec">${spec}</div></div>
-      <div class="content">
-        <div class="lockup">${lockup}</div>
-        <div class="copy">
-          <h1>${HEADLINE_BREAKS[site]}</h1>
-          <p>${sub}</p>
-        </div>
-        <div class="foot"><span class="domain">${domain}</span><span class="rule"></span>${footer}</div>
-      </div>
-    </div>`,
-    `.og{position:relative;width:1200px;height:630px;overflow:hidden;background:${DARK.bg};font-family:'Geist',sans-serif;color:${DARK.text}}
-     .grid{position:absolute;inset:0;
-       background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-       background-size:48px 48px;background-position:-1px -1px;
-       -webkit-mask-image:radial-gradient(ellipse 62% 78% at 78% 50%,#000 20%,transparent 72%)}
-     .glow{position:absolute;left:${glowX - 210}px;top:${glowY - 210}px;width:420px;height:420px;
-       background:radial-gradient(closest-side,color-mix(in srgb,${accent} 20%,transparent),transparent)}
-     .art{position:absolute;right:56px;top:72px}
-     .spec{position:absolute;right:0;bottom:-6px;font:500 14px/1 'Geist Mono',monospace;color:${DARK.textTertiary};letter-spacing:.02em}
-     .content{position:absolute;left:72px;top:64px;bottom:60px;width:680px;display:flex;flex-direction:column;justify-content:space-between}
-     .lockup{display:flex;align-items:center;gap:15.12px;height:40px}
-     .group{display:inline-flex;align-items:center;gap:14.4px}
-     .group svg{display:block}
-     .pname{font-size:${G.fmt(18 / 0.719)}px;font-weight:500;letter-spacing:-.01em;line-height:1}
-     h1{font-size:62px;line-height:1.06;letter-spacing:-.035em;font-weight:600}
-     .copy p{margin-top:24px;font-size:23px;line-height:1.4;color:${DARK.textSecondary};letter-spacing:-.005em}
-     .foot{display:flex;align-items:center;gap:20px;font-size:17px;color:${DARK.textSecondary}}
-     .domain{font:500 17px/1 'Geist Mono',monospace;color:${DARK.text}}
-     .rule{width:1px;height:18px;background:${DARK.borderStrong}}
-     .prod{display:inline-flex;align-items:center;gap:8px;line-height:1}`,
-  );
-}
-
 function sizesHtml() {
   const ids = ['jafari', ...PRODUCT_IDS];
   const row = (theme) => {
@@ -549,14 +464,11 @@ function write(path, data) {
   written.push([path, Buffer.byteLength(data)]);
 }
 
-// Favicons
-for (const site of SITES) {
-  const id = site === 'main' ? 'jafari' : site;
-  write(`apps/${site}/public/favicon.svg`, faviconSvg(id, ink(id, 'light'), ink(id, 'dark')));
-}
+// Favicon of the website (the parent mark).
+const SITE_PUBLIC = 'apps/ecosystem/public';
 write(
-  'apps/design-system/public/favicon.svg',
-  faviconSvg('jafari', accents.light.brand.accent, accents.dark.brand.accent),
+  `${SITE_PUBLIC}/favicon.svg`,
+  faviconSvg('jafari', ink('jafari', 'light'), ink('jafari', 'dark')),
 );
 
 // Vector exports
@@ -595,11 +507,7 @@ async function shoot(html, width, height, path, selector) {
   write(path, optimisePng(png));
 }
 try {
-  for (const site of SITES) {
-    const id = site === 'main' ? 'jafari' : site;
-    await shoot(appleTouchHtml(id), 180, 180, `apps/${site}/public/apple-touch-icon.png`);
-    await shoot(ogHtml(site), 1200, 630, `apps/${site}/public/og.png`);
-  }
+  await shoot(appleTouchHtml('jafari'), 180, 180, `${SITE_PUBLIC}/apple-touch-icon.png`);
   await shoot(sizesHtml(), 1800, 800, `${B}/marks-at-sizes.png`, '.wrap');
 } finally {
   await browser.close();

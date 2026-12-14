@@ -15,3 +15,6 @@ tests/e2e/__screenshots__
 .env
 .env.*
 **/.DS_Store
+work
+.deploy
+deploy.env

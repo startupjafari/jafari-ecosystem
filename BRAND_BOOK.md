@@ -480,10 +480,9 @@ All components are SSR-safe and deterministic. Brand SVGs set `role="img"` and a
 | File                                                                            | What                                                                   |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `packages/icons/src/geometry.ts`                                                | the parametric construction of every mark, the wordmark and the lockup |
-| `apps/<site>/public/favicon.svg`                                                | adaptive favicon (`main`: monogram; products: product mark)            |
-| `apps/<site>/public/apple-touch-icon.png`                                       | 180 × 180 touch icon                                                   |
-| `apps/<site>/public/og.png`                                                     | 1200 × 630 social preview                                              |
-| `apps/design-system/public/favicon.svg`                                         | monogram in the brand accent (internal site)                           |
+| `apps/ecosystem/public/favicon.svg`                                             | adaptive favicon (monogram)                                            |
+| `apps/ecosystem/public/apple-touch-icon.png`                                    | 180 × 180 touch icon                                                   |
+| `apps/ecosystem/public/social/<locale>-<main\|product>.png`                     | 1200 × 630 social previews (`scripts/brand/render-social.mjs`)         |
 | `documentation/brand/svg/jafari-{logo,mark,wordmark}-on-{dark,light}.svg`       | vector logo files                                                      |
 | `documentation/brand/svg/<product>-mark-on-{dark,light}.svg`                    | product marks in their theme accents                                   |
 | `documentation/brand/svg/app-icons/<id>-app-icon.svg`                           | 1024 app icon tiles                                                    |

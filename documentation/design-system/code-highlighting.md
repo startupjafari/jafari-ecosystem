@@ -85,8 +85,7 @@ samples can use it too. Every colour meets 4.5:1 on `code-bg` in both themes (se
    language needs line or section modes.
 4. Add a sample to `SAMPLES` in `code-block.test.tsx`. The tests check that it is lossless and deterministic,
    and that its main token kinds are recognised.
-5. Add the language to the `CodeBlock` docs (`apps/design-system/src/pages/components/code.tsx`) and to the
-   table above.
+5. Add the language to the table above.
 
 If a site needs full grammars for many languages, use a build-time highlighter in that site rather than
 growing this one.

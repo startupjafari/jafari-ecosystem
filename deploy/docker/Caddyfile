@@ -1,11 +1,9 @@
 # Caddy configuration baked into the container image (deploy/docker/Dockerfile).
 #
-# The container serves plain HTTP on :8080 as a non-root user and routes by Host header.
-# TLS is terminated in front of it (a load balancer, a host-level Caddy/nginx, a PaaS edge).
-# For a single VPS without such a proxy, use deploy/caddy/Caddyfile on the host instead.
-#
-# JAFARI_DOMAIN changes the base domain, e.g. JAFARI_DOMAIN=localhost serves
-# http://localhost:8080, http://charts.localhost:8080, … for a local check in a browser.
+# The container serves the prerendered site (root dist/: /ru/, /kz/, /en/) as plain HTTP on :8080,
+# as a non-root user, for any Host header. TLS and the canonical host (jafari.tech, www redirect)
+# are handled in front of it: a host-level reverse proxy, a load balancer or a PaaS edge.
+# Run it with ./deploy.sh up container (local) or ./deploy.sh server install (remote host).
 {
 	admin off
 	auto_https off
@@ -16,9 +14,12 @@
 	}
 }
 
+# Response headers. The CSP hashes allow the inline scripts of the build (theme boot script and
+# the language entry redirects); `pnpm check:site` (CI) fails when they drift from dist/.
+# Recompute with `node scripts/csp-hash.mjs` after changing an inline script or a page path.
 (jafari_headers) {
 	header {
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-JbmAGT/FiKIy1pJjqdicpk7HyINp5tYQ51Ze9S4de5U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-zyG521vPXZAMA8zs0FG1KpIuwZIZbAbLKOswy/CDh7c=' 'sha256-S/2s/Qbf4rZ3TqHYrhpRTwNXucNZ7jfYX0G/Q2VeAcE=' 'sha256-DkLq36bNE+1/5kNaSA+1KdybjcerqWDnXekrjhTo9oU=' 'sha256-aNu7+2vJ1lBcsD7hHAkU6wDzIjyd/HfyJpqz1RW5HoI=' 'sha256-385GiR/re/M9I6Q29tQEkJy1CUnfmupj0tkBgaZuD2M=' 'sha256-yrXxXoRm95x6SChZY4wT6etqdKQvHrJCGcK/dxkS4Cg=' 'sha256-k79XJGA3OK44P4RQsTKtuHSLKtuyAntvR97rmnvz+sU=' 'sha256-YO34smBP6GDrkAT3QTOl3LPowyeCaQXFYARpFPusFBw=' 'sha256-oUdp0sSMLS2twlohfQvG11g94WnJgjrYs/VGPWpMzxI=' 'sha256-7zJuYP17OlonpaGfIEvdPuWbBo258G67Aiu4rR5gECA=' 'sha256-rOa8jyYU5ALMRYs1NAxwylyhIy2pVNeH4znEDrP7V0Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		# Browsers honour HSTS only over HTTPS, i.e. once the TLS proxy passes this through.
 		Strict-Transport-Security "max-age=86400"
 		X-Content-Type-Options "nosniff"
@@ -30,8 +31,10 @@
 	}
 }
 
-(jafari_site) {
-	root * /srv/jafari/{args[0]}
+:8080 {
+	respond /healthz "ok" 200
+
+	root * /srv/jafari/site
 	encode zstd gzip
 	import jafari_headers
 	# Hashed build output never changes; everything else (HTML, sitemap, icons) revalidates.
@@ -40,47 +43,24 @@
 	@revalidate not path /assets/*
 	header @revalidate Cache-Control "no-cache"
 
-	@trailing path_regexp trailing ^(.+)/$
-	redir @trailing {re.trailing.1}{?query} 301
+	# Pages live at /<locale>/<page>/index.html; file_server redirects /en/about to the canonical
+	# /en/about/ itself. _headers is the static-host header file the build also writes.
+	file_server {
+		hide _headers
+	}
 
-	try_files {path} {path}/index.html
-	file_server
-
-	# Error responses do not keep the headers above, so set them again.
+	# Error responses do not keep the headers above, so set them again. Each locale has its 404.
 	handle_errors 404 {
 		import jafari_headers
 		header Cache-Control "no-cache"
-		rewrite * /404.html
+		@ru path /ru/*
+		rewrite @ru /ru/404.html
+		@kz path /kz/*
+		rewrite @kz /kz/404.html
+		@en path /en/*
+		rewrite @en /en/404.html
+		@other not path /ru/* /kz/* /en/*
+		rewrite @other /404.html
 		file_server
 	}
-}
-
-http://{$JAFARI_DOMAIN:jafari.tech}:8080 {
-	import jafari_site main
-}
-
-http://www.{$JAFARI_DOMAIN:jafari.tech}:8080 {
-	redir https://{$JAFARI_DOMAIN:jafari.tech}{uri} 301
-}
-
-http://charts.{$JAFARI_DOMAIN:jafari.tech}:8080 {
-	import jafari_site charts
-}
-
-http://storage.{$JAFARI_DOMAIN:jafari.tech}:8080 {
-	import jafari_site storage
-}
-
-http://nano.{$JAFARI_DOMAIN:jafari.tech}:8080 {
-	import jafari_site nano
-}
-
-http://terminal.{$JAFARI_DOMAIN:jafari.tech}:8080 {
-	import jafari_site terminal
-}
-
-# Health check and unknown hosts.
-http://:8080 {
-	respond /healthz "ok" 200
-	respond "Unknown host" 421
 }

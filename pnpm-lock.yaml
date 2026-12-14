@@ -185,9 +185,6 @@ importers:
 
   .:
     devDependencies:
-      '@axe-core/playwright':
-        specifier: ^4.14.1
-        version: 4.14.1(playwright-core@1.64.1)
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0))
@@ -224,9 +221,6 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
-      axe-core:
-        specifier: ^4.14.1
-        version: 4.14.1
       eslint:
         specifier: ^10.16.0
         version: 10.16.0(jiti@2.7.0)
@@ -267,61 +261,6 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@24.19.4)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0))
 
-  apps/charts:
-    dependencies:
-      '@jafari/animations':
-        specifier: workspace:*
-        version: link:../../packages/animations
-      '@jafari/design-system':
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      '@jafari/design-tokens':
-        specifier: workspace:*
-        version: link:../../packages/design-tokens
-      '@jafari/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@jafari/shared-utils':
-        specifier: workspace:*
-        version: link:../../packages/shared-utils
-      '@startupjafari/charts':
-        specifier: 0.1.0
-        version: 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@jafari/shared-config':
-        specifier: workspace:*
-        version: link:../../packages/shared-config
-
-  apps/design-system:
-    dependencies:
-      '@jafari/animations':
-        specifier: workspace:*
-        version: link:../../packages/animations
-      '@jafari/design-system':
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      '@jafari/design-tokens':
-        specifier: workspace:*
-        version: link:../../packages/design-tokens
-      '@jafari/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@jafari/shared-utils':
-        specifier: workspace:*
-        version: link:../../packages/shared-utils
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-
   apps/ecosystem:
     dependencies:
       '@fontsource-variable/geist':
@@ -345,118 +284,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-
-  apps/main:
-    dependencies:
-      '@jafari/animations':
-        specifier: workspace:*
-        version: link:../../packages/animations
-      '@jafari/design-system':
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      '@jafari/design-tokens':
-        specifier: workspace:*
-        version: link:../../packages/design-tokens
-      '@jafari/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@jafari/shared-utils':
-        specifier: workspace:*
-        version: link:../../packages/shared-utils
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@jafari/shared-config':
-        specifier: workspace:*
-        version: link:../../packages/shared-config
-
-  apps/nano:
-    dependencies:
-      '@jafari/animations':
-        specifier: workspace:*
-        version: link:../../packages/animations
-      '@jafari/design-system':
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      '@jafari/design-tokens':
-        specifier: workspace:*
-        version: link:../../packages/design-tokens
-      '@jafari/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@jafari/shared-utils':
-        specifier: workspace:*
-        version: link:../../packages/shared-utils
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@jafari/shared-config':
-        specifier: workspace:*
-        version: link:../../packages/shared-config
-
-  apps/storage:
-    dependencies:
-      '@jafari/animations':
-        specifier: workspace:*
-        version: link:../../packages/animations
-      '@jafari/design-system':
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      '@jafari/design-tokens':
-        specifier: workspace:*
-        version: link:../../packages/design-tokens
-      '@jafari/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@jafari/shared-utils':
-        specifier: workspace:*
-        version: link:../../packages/shared-utils
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@jafari/shared-config':
-        specifier: workspace:*
-        version: link:../../packages/shared-config
-
-  apps/terminal:
-    dependencies:
-      '@jafari/animations':
-        specifier: workspace:*
-        version: link:../../packages/animations
-      '@jafari/design-system':
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      '@jafari/design-tokens':
-        specifier: workspace:*
-        version: link:../../packages/design-tokens
-      '@jafari/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@jafari/shared-utils':
-        specifier: workspace:*
-        version: link:../../packages/shared-utils
-      react:
-        specifier: ^19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@jafari/shared-config':
-        specifier: workspace:*
-        version: link:../../packages/shared-config
 
   packages/animations:
     dependencies:
@@ -538,24 +365,6 @@ importers:
         specifier: '>=19'
         version: 19.3.1
 
-  packages/shared-config:
-    dependencies:
-      '@jafari/design-tokens':
-        specifier: workspace:*
-        version: link:../design-tokens
-      '@jafari/shared-utils':
-        specifier: workspace:*
-        version: link:../shared-utils
-      '@tailwindcss/vite':
-        specifier: '>=4'
-        version: 4.3.4(vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0))
-      '@vitejs/plugin-react':
-        specifier: '>=6'
-        version: 6.3.0(vite@8.4.1(@types/node@24.19.4)(jiti@2.7.0))
-      vite:
-        specifier: '>=8'
-        version: 8.4.1(@types/node@24.19.4)(jiti@2.7.0)
-
   packages/shared-utils:
     dependencies:
       '@jafari/design-tokens':
@@ -566,12 +375,6 @@ packages:
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
-
-  '@axe-core/playwright@4.14.1':
-    resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      playwright-core: '>= 1.0.0'
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -1553,10 +1356,6 @@ packages:
   ast-v8-to-istanbul@1.0.8:
     resolution: {integrity: sha512-lPdpagk13ANXV+HClJEpCZM7kUsl5XcvgqKzZhaj6Ve1ZFICcY2sGhAN1n1vT0tML6EclT7bfVgTxqL57Gkpow==}
 
-  axe-core@4.14.1:
-    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
-    engines: {node: '>=4'}
-
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
@@ -2416,11 +2215,6 @@ packages:
 snapshots:
 
   '@adobe/css-tools@4.5.0': {}
-
-  '@axe-core/playwright@4.14.1(playwright-core@1.64.1)':
-    dependencies:
-      axe-core: 4.14.1
-      playwright-core: 1.64.1
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -3365,8 +3159,6 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       estree-walker: 3.0.3
       js-tokens: 10.0.2
-
-  axe-core@4.14.1: {}
 
   balanced-match@4.0.4: {}
 
