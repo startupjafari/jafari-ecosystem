@@ -139,7 +139,7 @@ export function SiteFooter({ site, currentPath, className }: SiteFooterProps) {
         </div>
 
         <div className="mt-12 flex flex-col-reverse items-start gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-fg-tertiary">© 2026 JAFARI</p>
+          <p className="text-sm text-fg-tertiary">© 2026 Mehman Jafari</p>
           <ThemeToggle />
         </div>
       </div>

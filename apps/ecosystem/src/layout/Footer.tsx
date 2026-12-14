@@ -81,7 +81,7 @@ export function Footer({ locale, page, t }: { locale: Locale; page: string; t: C
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 JAFARI</span>
+          <span>© 2026 Mehman Jafari</span>
           <nav aria-label={s.legal}>
             <a
               href={href(locale, 'privacy')}

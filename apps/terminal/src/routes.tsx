@@ -26,7 +26,7 @@ const softwareApplication = {
     codeRepository: terminal.repository,
     programmingLanguage: ['Rust', 'TypeScript'],
   },
-  publisher: { '@type': 'Organization', name: 'JAFARI', url: canonicalUrl('main', '/') },
+  publisher: { '@type': 'Person', name: 'Mehman Jafari', url: canonicalUrl('main', '/') },
 };
 
 export const routes: Route[] = [

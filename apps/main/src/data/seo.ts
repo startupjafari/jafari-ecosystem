@@ -19,7 +19,7 @@ export const WEBSITE_LD = {
   url: HOME,
   description:
     'JAFARI builds technology that makes complex things simple: Charts, Storage, Nano and Terminal.',
-  publisher: { '@type': 'Organization', name: 'JAFARI', url: HOME },
+  publisher: { '@type': 'Person', name: 'Mehman Jafari', url: HOME },
   inLanguage: 'en',
 } as const;
 

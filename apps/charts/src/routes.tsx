@@ -24,7 +24,7 @@ const softwareSourceCode = {
   version: charts.status.version,
   license: 'https://opensource.org/licenses/MIT',
   datePublished: '2026-11-27',
-  publisher: { '@type': 'Organization', name: 'JAFARI', url: canonicalUrl('main', '/') },
+  publisher: { '@type': 'Person', name: 'Mehman Jafari', url: canonicalUrl('main', '/') },
 };
 
 export const routes: Route[] = [

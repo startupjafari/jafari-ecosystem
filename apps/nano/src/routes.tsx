@@ -23,7 +23,7 @@ const softwareApplication = {
   softwareVersion: nano.status.version,
   codeRepository: nano.repository,
   sameAs: [nano.repository],
-  author: { '@type': 'Organization', name: 'JAFARI', url: canonicalUrl('main', '/') },
+  author: { '@type': 'Person', name: 'Mehman Jafari', url: canonicalUrl('main', '/') },
 } as const;
 
 export const routes: Route[] = [

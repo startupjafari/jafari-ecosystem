@@ -15,7 +15,7 @@ describe('SiteFooter', () => {
   it('shows the mission and the copyright line', () => {
     render(<SiteFooter site="main" />);
     expect(within(footer()).getByText("Engineering what's next.")).toBeInTheDocument();
-    expect(within(footer()).getByText('© 2026 JAFARI')).toBeInTheDocument();
+    expect(within(footer()).getByText('© 2026 Mehman Jafari')).toBeInTheDocument();
     expect(within(footer()).getByRole('group', { name: 'Theme' })).toBeInTheDocument();
   });
 
